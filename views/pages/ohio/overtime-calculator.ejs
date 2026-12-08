@@ -348,21 +348,21 @@ Net Take-Home per OT Hour = Incremental Net OT ($) ÷ Total Overtime Hours Worke
 (function () {
   var FED_2026 = {
     single: {
-      std: 15750,
+      std: 16100,
       brackets: [
         [12400, 0.10], [50400, 0.12], [105700, 0.22],
         [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
       ]
     },
     mfj: {
-      std: 31500,
+      std: 32200,
       brackets: [
         [24800, 0.10], [100800, 0.12], [211400, 0.22],
         [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]
       ]
     },
     hoh: {
-      std: 23625,
+      std: 24150,
       brackets: [
         [17700, 0.10], [67450, 0.12], [105700, 0.22],
         [201775, 0.24], [256200, 0.32], [640600, 0.35], [Infinity, 0.37]
@@ -380,7 +380,7 @@ Net Take-Home per OT Hour = Incremental Net OT ($) ÷ Total Overtime Hours Worke
       fed += (Math.min(rem, cap) - prev) * r;
       prev = cap;
     }
-    var ss = Math.min(annualGross, 176100) * 0.062;
+    var ss = Math.min(annualGross, 184500) * 0.062;
     var med = annualGross * 0.0145 + Math.max(0, annualGross - (filing === 'mfj' ? 250000 : 200000)) * 0.009;
     var fica = ss + med;
 

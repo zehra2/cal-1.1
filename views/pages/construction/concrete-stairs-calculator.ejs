@@ -1,0 +1,416 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-code-box { border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.86rem; line-height: 1.5; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; background: #f0fdf4; color: #14532d; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Concrete Stairs Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Concrete Stairs Calculator — Cubic Yards, 80lb Bags &amp; IRC R311.7 Check (US Imperial)</h1>
+    <p class="ac-lead">
+      Estimate exact concrete cubic yards, 60 lb and 80 lb bag counts, total rise/run footprint, and 2026 material cost for poured-in-place exterior concrete steps and top porch landings—with built-in IRC R311.7 riser/tread safety validation.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Concrete Stairs Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="cs-width">Stair Width (feet)</label>
+            <input type="number" id="cs-width" value="4" min="2" max="30" step="0.5">
+            <div class="ac-hint">IRC minimum width: 3.0 ft (36 in); front porch standard: 4–5 ft</div>
+          </div>
+          <div class="ac-field">
+            <label for="cs-steps">Number of Risers / Steps</label>
+            <input type="number" id="cs-steps" value="4" min="1" max="20" step="1">
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="cs-rise">Riser Height per Step (inches)</label>
+            <input type="number" id="cs-rise" value="7" min="4" max="9" step="0.25">
+            <div class="ac-hint">IRC R311.7.5.1 max riser: 7.75 in (ideal: 6.5"–7.5")</div>
+          </div>
+          <div class="ac-field">
+            <label for="cs-run">Tread Depth / Run per Step (inches)</label>
+            <input type="number" id="cs-run" value="11" min="8" max="24" step="0.5">
+            <div class="ac-hint">IRC min tread: 10 in (outdoor masonry ideal: 11"–12")</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="cs-land">Top Landing Depth (feet)</label>
+            <input type="number" id="cs-land" value="3" min="0" max="20" step="0.5">
+            <div class="ac-hint">Enter 0 if steps pour directly against an existing porch</div>
+          </div>
+          <div class="ac-field">
+            <label for="cs-waste">Form &amp; Subgrade Waste (%)</label>
+            <select id="cs-waste">
+              <option value="5">5% (Clean box forms)</option>
+              <option value="10" selected>10% (Standard contractor overage)</option>
+              <option value="15">15% (Uneven gravel subbase)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-field">
+          <label for="cs-fill">Backfill Core Option (Under Top Landing)</label>
+          <select id="cs-fill">
+            <option value="solid" selected>100% Solid Poured Concrete (Standard ≤5 Steps)</option>
+            <option value="rubble">Compacted Gravel/CMU Core Under Landing (Saves ~35% on Landing)</option>
+          </select>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" id="cs-calc-btn" class="ac-btn-primary">Calculate Concrete Steps</button>
+          <button type="button" id="cs-reset-btn" class="ac-btn-reset">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Total Concrete Volume Needed</div>
+          <div class="ac-kpi-value" id="out-yd">1.87 cu yd</div>
+          <div class="ac-kpi-sub" id="out-ft">50.60 cu ft total (including 10% overage)</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">80 lb Bags Needed</div>
+            <div class="val" id="out-b80">85 Bags</div>
+            <div class="note" id="out-b60">Or 113 bags of 60 lb mix</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. Material Cost</div>
+            <div class="val" id="out-cost">$550</div>
+            <div class="note" id="out-cost-note">Bagged @ $6.47/ea (Ready-mix ~$350 + short-load)</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Stair Geometry &amp; Volume Breakdown</h3>
+          <div class="ac-brow"><span>Steps Prism Volume (Raw)</span><strong id="bd-steps">18.00 cu ft</strong></div>
+          <div class="ac-brow"><span>Top Landing Platform Volume (Raw)</span><strong id="bd-land">28.00 cu ft</strong></div>
+          <div class="ac-brow"><span>Total Vertical Rise</span><strong id="bd-rise">28.0 in (2.33 ft)</strong></div>
+          <div class="ac-brow"><span>Total Horizontal Projection (Steps + Landing)</span><strong id="bd-run">6.67 ft (80 in)</strong></div>
+          <div class="ac-brow"><span>Estimated Wet Concrete Weight</span><strong id="bd-weight">~7,590 lbs (3.8 tons)</strong></div>
+        </div>
+
+        <div class="ac-code-box" id="out-irc">
+          <strong>IRC R311.7 Code Check: PASS</strong> — Width (48" ≥ 36"), Riser (7.0" ≤ 7.75"), and Tread (11.0" ≥ 10") comply with standard US residential stair code.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>Concrete Stairs Volume Formula &amp; IRC R311.7 Code Rules</h2>
+    <p>
+      Solid poured-in-place exterior concrete steps are modeled as a stack of rectangular prisms: step 1 rises 1×Riser, step 2 rises 2×Riser, up to the top step (and optional full-depth landing) at N×Riser. Using the arithmetic series identity <code>N(N + 1) ÷ 2</code> produces the exact step volume in one clean formula:
+    </p>
+    <div class="ac-formula">
+Steps Volume (cu ft)   = Width (ft) × (Rise in ÷ 12) × (Run in ÷ 12) × [Steps × (Steps + 1) ÷ 2]
+Landing Volume (cu ft) = Width (ft) × Landing Depth (ft) × [(Steps × Rise in) ÷ 12]
+Total Order (cu yd)    = [(Steps Volume + Landing Volume) × (1 + Waste% ÷ 100)] ÷ 27
+
+80 lb Bags (0.60 ft³)  = ceil(Adjusted Cu Ft ÷ 0.60)
+60 lb Bags (0.45 ft³)  = ceil(Adjusted Cu Ft ÷ 0.45)
+    </div>
+    <h3>Contractor Field Tips for Pouring Exterior Concrete Steps</h3>
+    <ul>
+      <li><strong>IRC R311.7 Dimensions:</strong> Maximum riser height is <strong>7-3/4 inches</strong>, minimum tread depth is <strong>10 inches</strong>, minimum stair width is <strong>36 inches</strong>, and top landings must extend at least 36 inches in the direction of travel. Keep riser variation under 3/8 inch so nobody trips on the first or last step.</li>
+      <li><strong>Pitch Treads 1/4" per Foot for Drainage:</strong> Slope exterior concrete treads slightly forward (~1/8"–1/4" across an 11" tread) so rainwater and winter snowmelt drain off instead of freezing into ice sheets.</li>
+      <li><strong>Use Stiff Concrete (3"–4" Slump):</strong> Wet, soupy concrete pushes out from underneath the bottom riser form as you fill the upper steps. Order a stiff 4,000 PSI air-entrained mix (3"–4" slump) and strip riser kick-boards early to hand-trowel and edge the riser faces.</li>
+      <li><strong>Void Fill on Tall Landings:</strong> Solid concrete weighs ~150 lbs/cu ft. For porches taller than 4–5 risers, build a hollow CMU block stem wall filled with compacted #57 stone and pour a reinforced 6-inch concrete cap + sloped stair throat to avoid pouring 4+ yards of unnecessary dead weight.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>Reference Table: Solid Concrete Stairs Volume (4 ft Wide, 7" Rise × 11" Tread)</h2>
+    <p>
+      Quick-reference concrete volumes (including 10% overage) for standard 4-foot-wide solid-poured US porch steps, shown both <strong>without a top landing</strong> and <strong>with a 3-foot deep landing</strong>:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Number of Steps</th>
+            <th>Total Rise</th>
+            <th>Steps Only (cu yd)</th>
+            <th>Steps Only (80 lb Bags)</th>
+            <th>With 3-ft Landing (cu yd)</th>
+            <th>With 3-ft Landing (80 lb Bags)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>2 Steps</strong></td><td>14 in</td><td>0.26 yd³</td><td>12 bags</td><td>0.83 yd³</td><td>38 bags</td></tr>
+          <tr><td><strong>3 Steps</strong></td><td>21 in</td><td>0.52 yd³</td><td>24 bags</td><td>1.38 yd³</td><td>62 bags</td></tr>
+          <tr><td><strong>4 Steps</strong></td><td>28 in</td><td>0.87 yd³</td><td>40 bags</td><td>2.02 yd³</td><td>91 bags</td></tr>
+          <tr><td><strong>5 Steps</strong></td><td>35 in</td><td>1.31 yd³</td><td>59 bags</td><td>2.74 yd³</td><td>123 bags</td></tr>
+          <tr><td><strong>6 Steps</strong></td><td>42 in</td><td>1.83 yd³</td><td>83 bags</td><td>3.54 yd³</td><td>160 bags</td></tr>
+          <tr><td><strong>7 Steps</strong></td><td>49 in</td><td>2.44 yd³</td><td>110 bags</td><td>4.44 yd³</td><td>200 bags</td></tr>
+          <tr><td><strong>8 Steps</strong></td><td>56 in</td><td>3.14 yd³</td><td>142 bags</td><td>5.42 yd³</td><td>244 bags</td></tr>
+          <tr><td><strong>10 Steps</strong></td><td>70 in</td><td>4.79 yd³</td><td>216 bags*</td><td>7.65 yd³</td><td>345 bags*</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ac-disclaimer">
+      *Stairs exceeding 5–6 steps are typically built over compacted gravel/CMU block cores or framed with sloped soffits rather than 100% solid concrete to cut material cost and prevent soil settlement.
+    </p>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Concrete Stair Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 3-Step Side Door Stoop (4 ft Wide, No Landing)</h3>
+        <p>
+          Pouring 3 solid steps (7" rise × 11" tread) directly against an existing concrete garage apron, 4 ft wide with 10% waste.
+        </p>
+        <ul>
+          <li><strong>Step Prism Series:</strong> 3 × (3 + 1) ÷ 2 = 6 step blocks</li>
+          <li><strong>Raw Volume:</strong> 4 ft × (7/12) × (11/12) × 6 = <strong>12.83 cu ft</strong></li>
+          <li><strong>With 10% Waste:</strong> 14.12 cu ft (0.52 cu yd) → <strong>24 bags of 80 lb concrete</strong> (~$155)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 4-Step Front Porch With 3-Foot Deep Landing (5 ft Wide)</h3>
+        <p>
+          Full-width front entry steps 5 ft wide, 4 risers at 7" (28" total height), 11" treads, and a 3 ft deep solid landing with 10% waste.
+        </p>
+        <ul>
+          <li><strong>Steps Volume (Raw):</strong> 5 × (7/12) × (11/12) × 10 = <strong>26.74 cu ft</strong></li>
+          <li><strong>Landing Volume (Raw):</strong> 5 × 3 × (28/12) = <strong>35.00 cu ft</strong></li>
+          <li><strong>Total (+10% Waste):</strong> 67.91 cu ft = <strong>2.52 cu yd</strong> → order <strong>2.75 cu yd ready-mix</strong> (~$480 + short-load fee)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Poured Concrete Stairs</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many bags of concrete do I need for 3 concrete steps?</h3>
+        <p>A standard 4-foot-wide, 3-step set of concrete stairs (7" rise × 11" tread, no landing) takes roughly <strong>24 bags of 80 lb concrete</strong> (or 32 bags of 60 lb concrete) including 10% waste.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. What are the IRC building code dimensions for exterior concrete stairs?</h3>
+        <p>Under IRC Section R311.7, maximum riser height is <strong>7-3/4 inches</strong>, minimum tread depth is <strong>10 inches</strong>, minimum stair width is <strong>36 inches</strong>, and handrails are required on flights with 4 or more risers.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. Should concrete steps be poured on a footing or directly on dirt?</h3>
+        <p>In freeze-thaw climates, heavy concrete steps should rest on a frost-depth footing or at least 6–8 inches of compacted crushed stone base, pinned with epoxy #4 dowels only if the footing matches the adjacent foundation's frost depth—otherwise frost heave will crack the joint.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. How do I prevent concrete from pushing out under the bottom step form?</h3>
+        <p>Order a stiff 3"–4" slump concrete mix, pour the bottom step first and let it stiffen for 15–20 minutes before loading the upper steps, and brace the riser forms diagonally to ground stakes.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. Do exterior concrete stairs need rebar reinforcement?</h3>
+        <p>Yes—place #4 rebar longitudinally along the stair throat and across each tread (12"–16" O.C.) with at least 2–3 inches of concrete cover to stop shrinkage cracks and edge spalling.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Calculations provide material estimates for rectangular poured steps. Verify frost footings, handrails (required at 4+ risers under IRC R311.7.8), and guardrails with your local US building official.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Concrete &amp; Stair Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/stair-calculator">
+        <strong>Wood Stair Stringer Calculator</strong>
+        <span>Layout framed deck and interior stair stringers to IRC code.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-bag-calculator">
+        <strong>Concrete Bag Calculator</strong>
+        <span>40, 60, and 80 lb concrete bags per cubic yard reference.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-slab-calculator">
+        <strong>Concrete Slab Calculator</strong>
+        <span>Estimate porch pads, sidewalks, and garage floors in cubic yards.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rebar-calculator">
+        <strong>Rebar Grid &amp; Weight Calculator</strong>
+        <span>Calculate #4 rebar sticks and steel weight for stairs and slabs.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size frost-protected footings under entry porches and stoops.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-block-calculator">
+        <strong>Concrete Block (CMU) Calculator</strong>
+        <span>Estimate CMU block cores under tall concrete entry landings.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function calculate() {
+    var wid = num('cs-width');
+    var steps = Math.max(1, Math.round(num('cs-steps')));
+    var riseIn = num('cs-rise');
+    var runIn = num('cs-run');
+    var landFt = num('cs-land');
+    var waste = num('cs-waste');
+    var fillMode = document.getElementById('cs-fill').value;
+
+    var stepVol = wid * (riseIn / 12) * (runIn / 12) * ((steps * (steps + 1)) / 2);
+    var totalRiseFt = (steps * riseIn) / 12;
+    var landVolRaw = wid * landFt * totalRiseFt;
+    var landVol = fillMode === 'rubble' ? landVolRaw * 0.65 : landVolRaw;
+
+    var rawCuFt = stepVol + landVol;
+    var adjCuFt = rawCuFt * (1 + waste / 100);
+    var adjYd = adjCuFt / 27;
+    var b80 = Math.ceil(adjCuFt / 0.60);
+    var b60 = Math.ceil(adjCuFt / 0.45);
+
+    var bagCost = Math.round(b80 * 6.47);
+    var rmCost = Math.round((Math.ceil(adjYd * 4) / 4) * 175);
+    var totalRunFt = ((steps * runIn) / 12) + landFt;
+    var weightLbs = Math.round(adjCuFt * 150);
+
+    document.getElementById('out-yd').textContent = adjYd.toFixed(2) + ' cu yd';
+    document.getElementById('out-ft').textContent = adjCuFt.toFixed(1) + ' cu ft total (including ' + waste + '% overage)';
+    document.getElementById('out-b80').textContent = b80.toLocaleString('en-US') + ' Bags';
+    document.getElementById('out-b60').textContent = 'Or ' + b60.toLocaleString('en-US') + ' bags of 60 lb mix';
+    document.getElementById('out-cost').textContent = '$' + bagCost.toLocaleString('en-US');
+    document.getElementById('out-cost-note').textContent = 'Bagged @ $6.47/ea (Ready-mix ~$' + rmCost + ' + short-load)';
+
+    document.getElementById('bd-steps').textContent = stepVol.toFixed(1) + ' cu ft';
+    document.getElementById('bd-land').textContent = landVol.toFixed(1) + ' cu ft' + (fillMode === 'rubble' ? ' (gravel core)' : '');
+    document.getElementById('bd-rise').textContent = (steps * riseIn).toFixed(1) + ' in (' + totalRiseFt.toFixed(2) + ' ft)';
+    document.getElementById('bd-run').textContent = totalRunFt.toFixed(2) + ' ft (' + Math.round(totalRunFt * 12) + ' in)';
+    document.getElementById('bd-weight').textContent = '~' + weightLbs.toLocaleString('en-US') + ' lbs (' + (weightLbs / 2000).toFixed(1) + ' tons)';
+
+    var issues = [];
+    if (wid * 12 < 36) issues.push('Width (' + (wid * 12).toFixed(0) + '" < 36" min)');
+    if (riseIn > 7.75) issues.push('Riser (' + riseIn + '" > 7.75" max)');
+    if (runIn < 10) issues.push('Tread (' + runIn + '" < 10" min)');
+    var ircEl = document.getElementById('out-irc');
+    if (issues.length === 0) {
+      ircEl.style.background = '#f0fdf4';
+      ircEl.style.borderColor = '#bbf7d0';
+      ircEl.style.borderLeftColor = '#16a34a';
+      ircEl.style.color = '#14532d';
+      ircEl.innerHTML = '<strong>IRC R311.7 Code Check: PASS</strong> — Width (' + (wid * 12).toFixed(0) + '" ≥ 36"), Riser (' + riseIn + '" ≤ 7.75"), and Tread (' + runIn + '" ≥ 10") meet US residential stair code.' + (steps >= 4 ? ' Note: Handrail required for 4+ risers.' : '');
+    } else {
+      ircEl.style.background = '#fef2f2';
+      ircEl.style.borderColor = '#fecaca';
+      ircEl.style.borderLeftColor = '#dc2626';
+      ircEl.style.color = '#7f1d1d';
+      ircEl.innerHTML = '<strong>IRC R311.7 Code Alert:</strong> Adjust ' + issues.join(', ') + ' to pass standard US residential inspection.';
+    }
+  }
+
+  ['cs-width', 'cs-steps', 'cs-rise', 'cs-run', 'cs-land', 'cs-waste', 'cs-fill'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('cs-calc-btn').addEventListener('click', calculate);
+  document.getElementById('cs-reset-btn').addEventListener('click', function () {
+    document.getElementById('cs-width').value = '4';
+    document.getElementById('cs-steps').value = '4';
+    document.getElementById('cs-rise').value = '7';
+    document.getElementById('cs-run').value = '11';
+    document.getElementById('cs-land').value = '3';
+    document.getElementById('cs-waste').value = '10';
+    document.getElementById('cs-fill').value = 'solid';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

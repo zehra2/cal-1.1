@@ -1,0 +1,482 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.15rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-marks-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-marks-box h3 { font-size: 0.86rem; color: #0f172a; margin: 0 0 0.45rem; font-weight: 700; }
+  .ac-marks-list { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #1e293b; line-height: 1.65; max-height: 112px; overflow-y: auto; background: #f8fafc; padding: 0.55rem 0.7rem; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Deck Baluster Spacing Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Deck Baluster Spacing Calculator — Level &amp; Stair Railing Layout (IRC 4-Inch Rule)</h1>
+    <p class="ac-lead">
+      Calculate exact baluster count, uniform edge-to-edge spindle spacing, on-center running tape-measure marks, and baluster cut length for US level deck guards and angled deck stair railings—verified against the IRC R312.1.3 4-inch sphere rule.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Deck Baluster Spacing Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="bl-mode">Railing Type</label>
+            <select id="bl-mode">
+              <option value="level" selected>Level Deck Railing (Flat Guard)</option>
+              <option value="stair">Angled Stair Railing (Deck Steps)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="bl-span">Clear Span Between Posts (inches)</label>
+            <input type="number" id="bl-span" value="92.5" min="12" max="144" step="0.25">
+            <div class="ac-hint">Inside-to-inside post distance (8' O.C. w/ 4×4 posts = 92.5")</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="bl-sections">Number of Identical Rail Sections</label>
+            <input type="number" id="bl-sections" value="4" min="1" max="50" step="1">
+            <div class="ac-hint">Total bays on deck (e.g., 4 sections ≈ 32 ft perimeter)</div>
+          </div>
+          <div class="ac-field">
+            <label for="bl-angle">Stair Angle (degrees — stair mode)</label>
+            <input type="number" id="bl-angle" value="34" min="20" max="45" step="0.5">
+            <div class="ac-hint">Typical IRC 7-1/4" × 10-1/2" deck stair ≈ 34.5°</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="bl-type">Baluster Material &amp; Width</label>
+            <select id="bl-type">
+              <option value="0.75|3.75" selected>3/4" Round / Square Aluminum (0.75" — Deckorators)</option>
+              <option value="1.5|1.85">2×2 Pressure-Treated Wood (1.50" actual)</option>
+              <option value="1.5|2.95">2×2 Western Red Cedar (1.50" actual)</option>
+              <option value="1.25|5.25">1-1/4" Composite Baluster (1.25" actual)</option>
+              <option value="1.0|4.25">1" Square Metal / Iron (1.00" actual)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="bl-width">Custom Spindle Width (inches)</label>
+            <input type="number" id="bl-width" value="0.75" min="0.25" max="4" step="0.0625">
+            <div class="ac-hint">Exact measured face width of one baluster</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="bl-maxgap">Max Allowed Clear Gap (inches)</label>
+            <input type="number" id="bl-maxgap" value="3.875" min="2" max="4.375" step="0.125">
+            <div class="ac-hint">Use 3.875" (3-7/8") so wood shrinkage never breaks 4" IRC</div>
+          </div>
+          <div class="ac-field">
+            <label for="bl-height">Guard Height &amp; Rail Mount</label>
+            <select id="bl-height">
+              <option value="36|between" selected>36" IRC Guard (Between 2×4 Top &amp; Bottom Rails)</option>
+              <option value="42|between">42" Commercial / High-Deck Guard (Between Rails)</option>
+              <option value="36|face">36" Guard (Face-Mounted to Rim &amp; Top Rail)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-field">
+          <label for="bl-price">Price Per Baluster ($ USD)</label>
+          <input type="number" id="bl-price" value="3.75" min="0.50" max="25" step="0.25">
+          <div class="ac-hint">2026 US avg: $1.75–$2.25 PT wood · $3.25–$4.50 aluminum · $5–$7 composite</div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="bl-calc-btn">Calculate Baluster Spacing</button>
+          <button type="button" class="ac-btn-reset" id="bl-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Balusters Per Section &amp; Exact Clear Gap</div>
+          <div class="ac-kpi-value" id="out-count">21 Balusters @ 3-1/2" Gap</div>
+          <div class="ac-kpi-sub" id="out-sub">3.489" edge-to-edge clear gap · 4.239" on-center pitch</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-code">
+          IRC R312.1.3 PASS: Clear opening (3.49") is strictly under the 4.00" sphere limit.
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Total Deck Order (+5%)</div>
+            <div class="val" id="out-total">89 Balusters</div>
+            <div class="note" id="out-cost">~$334 material (4 sections = 84 net)</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Baluster Cut Length</div>
+            <div class="val" id="out-cut">29-1/2"</div>
+            <div class="note" id="out-cut-note">For 36" guard w/ 3-1/2" bottom sweep</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Precision Framing &amp; Post Layout Details</h3>
+          <div class="ac-brow"><span>Spaces / Gaps Per Section</span><strong id="bd-gaps">22 equal spaces</strong></div>
+          <div class="ac-brow"><span>On-Center Spacing (O.C.)</span><strong id="bd-oc">4-1/4" (4.239")</strong></div>
+          <div class="ac-brow"><span>Spacer Block Width to Cut</span><strong id="bd-block">3-1/2" (cut 2 scrap blocks)</strong></div>
+          <div class="ac-brow"><span>Estimated Rail Posts (4×4)</span><strong id="bd-posts">5 posts (for 4 continuous sections)</strong></div>
+          <div class="ac-brow"><span>Baluster Connectors / Screws</span><strong id="bd-conn">168 connectors (2 per spindle)</strong></div>
+        </div>
+
+        <div class="ac-marks-box">
+          <h3>Running Tape-Measure Marks (Hook Inside of Post #1 → Center of Each Baluster)</h3>
+          <div class="ac-marks-list" id="out-marks">Loading layout marks...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How Deck Baluster Spacing &amp; Cut Lengths Are Calculated</h2>
+    <p>
+      To avoid having one awkward narrow gap at the end of a railing, US carpenters never just nail spindles at a fixed 4-inch gap and hope the last one lands evenly. Instead, you divide the exact <strong>inside-to-inside clear span</strong> between posts to find the minimum integer baluster count that keeps every opening under <strong>4 inches</strong> (IRC R312.1.3), then solve for the exact uniform gap.
+    </p>
+    <div class="ac-formula">
+Level Clear Span (L)  = Inside face of Post 1 to inside face of Post 2 (in inches)
+Baluster Count (N)    = ceil((L − MaxGap) ÷ (BalusterWidth + MaxGap))
+Equal Spaces          = N + 1
+Exact Clear Gap (G)   = (L − (N × BalusterWidth)) ÷ (N + 1)
+On-Center Pitch (OC)  = G + BalusterWidth
+First Center Mark     = G + (BalusterWidth ÷ 2)   |   Mark k = FirstMark + (k − 1) × OC
+
+Stair Railing Mode    : Horizontal Run = Sloped Rail Length × cos(Stair Angle)
+                        Solve N &amp; G on Horizontal Run, then Sloped O.C. = Horizontal O.C. ÷ cos(Angle)
+    </div>
+
+    <h3>How to Calculate Baluster Length for a 36" or 42" Deck Guard</h3>
+    <ul>
+      <li><strong>Standard 36" Residential Guard (Between 2×4 Rails):</strong> Start with <code>36"</code> finished height. Subtract <code>1-1/2"</code> for the flat 2×4 or 5/4×6 drink cap, subtract <code>1-1/2"</code> for the top 2×4 rail, subtract <code>1-1/2"</code> for the bottom 2×4 rail, and subtract a <code>3-1/2"</code> sweep space underneath (must stay strictly under 4"). Remaining clear opening = <strong>28" to 29-1/2"</strong> (buy standard <strong>26"</strong> aluminum balusters for 36" rails with connectors or trim <strong>36" wood 2×2s</strong> to exact site measurement).</li>
+      <li><strong>42" Commercial / California / Elevated Deck Guard:</strong> Follow the same subtraction from 42" → clear baluster height is <strong>34" to 35-1/2"</strong> (buy standard <strong>32"</strong> aluminum/composite kits or cut from 42" stock).</li>
+      <li><strong>IRC R312.1.3 Stair Railing Rules:</strong> On angled deck stairs, the clear opening between vertical balusters is measured horizontally (perpendicular to the spindles) and must pass the <strong>4-3/8" max sphere rule</strong> under IRC R312.1.3 Exception 2 (we default to 3-7/8" so it passes both level and strict local stair inspections). The triangular opening formed by the stair tread, riser, and bottom rail cannot pass a <strong>6-inch sphere</strong>.</li>
+      <li><strong>Why Running Tape Marks Beat Spacer Blocks:</strong> A scrap-wood spacer block that is just 1/16" too wide adds <strong>1-3/8 inches of cumulative creep</strong> across 22 balusters—ruining the final gap. Hook your tape on the inside of Post #1 and transfer the cumulative center marks above directly onto both the top and bottom rails at the same time.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>Deck Baluster Count Quick-Reference Table (Wood 2×2 vs. 3/4" Aluminum)</h2>
+    <p>
+      Exact per-section counts and edge-to-edge clear gaps for common US railing spans (measured <strong>inside-to-inside</strong> between 4×4 posts at 3-1/2" actual width) staying strictly under the IRC <strong>4-inch sphere rule</strong>.
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Post O.C. Span</th>
+            <th>Clear Opening</th>
+            <th>2×2 Wood (1.5") Qty</th>
+            <th>2×2 Clear Gap</th>
+            <th>3/4" Alum. (0.75") Qty</th>
+            <th>3/4" Alum. Gap</th>
+            <th>Typical Deck Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>4 ft O.C.</strong></td><td>44.5"</td><td>9 balusters</td><td>3.10"</td><td>10 balusters</td><td>3.36"</td><td>Short landing / stair turn</td></tr>
+          <tr><td><strong>5 ft O.C.</strong></td><td>56.5"</td><td>11 balusters</td><td>3.33"</td><td>13 balusters</td><td>3.34"</td><td>Compact porch bay</td></tr>
+          <tr><td><strong>6 ft O.C.</strong></td><td>68.5"</td><td>13 balusters</td><td>3.50"</td><td>15 balusters</td><td>3.58"</td><td>Composite rail standard max</td></tr>
+          <tr><td><strong>6 ft Clear</strong></td><td>72.0"</td><td>14 balusters</td><td>3.40"</td><td>16 balusters</td><td>3.53"</td><td>Pre-cut 6' rail kit</td></tr>
+          <tr><td><strong>7 ft O.C.</strong></td><td>80.5"</td><td>15 balusters</td><td>3.63"</td><td>18 balusters</td><td>3.53"</td><td>Mid-span wood guard</td></tr>
+          <tr><td><strong>8 ft O.C.</strong></td><td>92.5"</td><td>18 balusters</td><td>3.45"</td><td>21 balusters</td><td>3.49"</td><td>Standard 8' PT/cedar rail</td></tr>
+          <tr><td><strong>8 ft Clear</strong></td><td>96.0"</td><td>18 balusters</td><td>3.63"</td><td>21 balusters</td><td>3.65"</td><td>Full 8-ft clear opening</td></tr>
+          <tr><td><strong>9 ft Clear</strong></td><td>108.0"</td><td>21 balusters</td><td>3.48"</td><td>24 balusters</td><td>3.60"</td><td>Wide wood bay w/ center foot</td></tr>
+          <tr><td><strong>10 ft Clear</strong></td><td>120.0"</td><td>23 balusters</td><td>3.56"</td><td>27 balusters</td><td>3.56"</td><td>Porch rail (needs mid support)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Deck Baluster Layout Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: Standard 8-Foot Level Deck Rail (3/4" Round Aluminum)</h3>
+        <p>
+          Two 4×4 posts (3-1/2" actual) set 8 feet (96") on center leave a <strong>92.5" clear opening</strong>. Installing 0.75" black aluminum balusters targeting a max gap of 3-7/8" (3.875").
+        </p>
+        <ul>
+          <li><strong>Baluster Count:</strong> ceil((92.5 − 3.875) ÷ (0.75 + 3.875)) = ceil(19.16) = <strong>20 balusters</strong> (or <strong>21</strong> for tighter 3-1/2" look)</li>
+          <li><strong>With 20 Balusters:</strong> (92.5 − 20 × 0.75) ÷ 21 spaces = <strong>3.69" (3-11/16") exact gap</strong></li>
+          <li><strong>On-Center Mark Pitch:</strong> 3.69" + 0.75" = <strong>4.44" (4-7/16") O.C.</strong> across the entire rail</li>
+          <li><strong>Material Cost (@ $3.75 each):</strong> <strong>~$75 per 8-ft section</strong> (excl. connectors)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: Angled Deck Stair Railing (72" Sloped Rail @ 34.5° Pitch)</h3>
+        <p>
+          Sloped handrail between top and bottom stair posts measures <strong>72.0" along the rail</strong> at a <strong>34.5° stair angle</strong>, using 1-1/2" (`2×2`) cedar balusters.
+        </p>
+        <ul>
+          <li><strong>Horizontal Projected Span:</strong> 72.0 × cos(34.5°) = <strong>59.34" horizontal clear span</strong></li>
+          <li><strong>Baluster Count:</strong> ceil((59.34 − 3.875) ÷ (1.5 + 3.875)) = <strong>11 balusters</strong> (12 horizontal gaps)</li>
+          <li><strong>Horizontal Clear Gap:</strong> (59.34 − 16.5) ÷ 12 = <strong>3.57"</strong> (passes IRC 4" &amp; 4-3/8" stair code)</li>
+          <li><strong>Sloped O.C. Tape Spacing:</strong> (3.57 + 1.50) ÷ cos(34.5°) = <strong>6.15" (6-1/8")</strong> along the angled rail</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Deck Baluster Spacing</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many balusters do I need for an 8-foot deck railing?</h3>
+        <p>For a standard 8-foot rail section (92.5" clear opening between 4×4 posts), you need <strong>18 wood 2×2 balusters</strong> (1.5" wide, 3.45" clear gap) or <strong>20 to 21 aluminum 3/4" balusters</strong> (3.49"–3.69" clear gap) to stay safely under the 4-inch IRC code limit.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. What is the maximum legal spacing between deck balusters?</h3>
+        <p>Under <strong>IRC Section R312.1.3</strong>, the clear edge-to-edge opening between balusters on level deck guards must not allow a <strong>4-inch diameter sphere</strong> to pass through. Aim for <strong>3-1/2" to 3-7/8"</strong> on wood spindles so seasonal lumber shrinkage never widens a gap past 4 inches.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How do you calculate baluster spacing on angled deck stairs?</h3>
+        <p>Multiply the sloped clear length between stair posts by <code>cos(stair angle)</code> to get the true horizontal run, calculate the baluster count and gap on that horizontal run so gaps stay under 4 inches, and divide the horizontal on-center pitch by <code>cos(stair angle)</code> to mark along the sloped rail.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. How long should balusters be for a 36-inch high deck railing?</h3>
+        <p>For a standard 36-inch IRC residential guard with 2×4 top/bottom rails and a 3-1/2" bottom sweep gap, balusters installed <strong>between</strong> the rails cut to roughly <strong>28" to 29-1/2"</strong> (pre-made aluminum kits use 26" spindles with connectors). Face-mounted balusters spanning the rim joist typically cut to <strong>36"–40"</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. What is the maximum post spacing for deck railings?</h3>
+        <p>Most US building codes and deck lumber spans allow a maximum of <strong>6 feet on center</strong> for composite/vinyl railing kits (some allow 8 ft with metal reinforcement) and <strong>6 to 8 feet on center</strong> for 2×4 pressure-treated or cedar rails.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Spacing follows 2021/2024 International Residential Code (IRC R312.1) residential guardrail standards (200-lb concentrated top-rail load, 36" residential guard height, 4" sphere rule). Always verify local amendments—such as 42" guard heights in California or commercial decks—with your local inspector.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Deck, Stair &amp; Framing Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/deck-board-calculator">
+        <strong>Deck Board Calculator</strong>
+        <span>Calculate 5/4×6 PT, cedar, and composite deck boards &amp; screws.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/stair-calculator">
+        <strong>Stair Stringer Calculator</strong>
+        <span>Calculate IRC R311.7 deck stair rise, run, angle &amp; 2×12 stringers.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/floor-joist-calculator">
+        <strong>Floor &amp; Deck Joist Calculator</strong>
+        <span>Check IRC clear spans, joist count, rim boards &amp; hangers.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/sonotube-concrete-calculator">
+        <strong>Sonotube Concrete Calculator</strong>
+        <span>Estimate 80 lb concrete bags for round deck footing piers.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/fence-calculator">
+        <strong>Fence Material Calculator</strong>
+        <span>Calculate privacy fence pickets, 4×4 posts, rails &amp; post concrete.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/board-foot-calculator">
+        <strong>Board Foot Calculator</strong>
+        <span>Convert cedar and hardwood railing orders into board feet.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function toFracIn(inches) {
+    var whole = Math.floor(inches);
+    var sixteenths = Math.round((inches - whole) * 16);
+    if (sixteenths === 16) { whole += 1; sixteenths = 0; }
+    if (sixteenths === 0) return whole + '"';
+    var n = sixteenths, d = 16;
+    while (n % 2 === 0 && d % 2 === 0) { n /= 2; d /= 2; }
+    return whole + '-' + n + '/' + d + '"';
+  }
+
+  document.getElementById('bl-type').addEventListener('change', function (e) {
+    var parts = e.target.value.split('|');
+    document.getElementById('bl-width').value = parts[0];
+    document.getElementById('bl-price').value = parts[1];
+    calculate();
+  });
+
+  function calculate() {
+    var mode = document.getElementById('bl-mode').value;
+    var rawSpan = Math.max(10, num('bl-span'));
+    var sections = Math.max(1, Math.round(num('bl-sections')));
+    var angleDeg = Math.max(15, Math.min(50, num('bl-angle') || 34));
+    var bWidth = Math.max(0.25, num('bl-width') || 0.75);
+    var maxGap = Math.max(1.5, num('bl-maxgap') || 3.875);
+    var heightOpt = document.getElementById('bl-height').value.split('|');
+    var guardH = parseInt(heightOpt[0], 10) || 36;
+    var mountType = heightOpt[1] || 'between';
+    var unitPrice = num('bl-price');
+
+    var cosA = mode === 'stair' ? Math.cos(angleDeg * Math.PI / 180) : 1;
+    var effSpan = rawSpan * cosA; // horizontal projected clear span
+
+    var count = Math.max(1, Math.ceil((effSpan - maxGap) / (bWidth + maxGap)));
+    var gaps = count + 1;
+    var clearGap = (effSpan - count * bWidth) / gaps;
+    var ocHoriz = clearGap + bWidth;
+    var ocMark = ocHoriz / cosA; // equals ocHoriz on level, sloped pitch on stairs
+    var firstCenter = (clearGap + bWidth / 2) / cosA;
+
+    var netTotal = count * sections;
+    var orderTotal = Math.ceil(netTotal * 1.05);
+    var totalCost = orderTotal * unitPrice;
+    var posts = sections + 1;
+
+    var cutIn = mountType === 'between' ? (guardH - 6.5) : (guardH + 3.5);
+    var cutNote = mountType === 'between'
+      ? 'For ' + guardH + '" guard w/ 2×4 rails & 3-1/2" bottom sweep (26"/32" prefab kits)'
+      : 'Face-mounted to rim joist & top rail (+3-1/2" lap)';
+
+    var codeLimit = mode === 'stair' ? 4.375 : 4.0;
+    var codePass = clearGap < codeLimit;
+
+    document.getElementById('out-count').textContent = count + ' Balusters @ ' + toFracIn(clearGap) + ' Gap';
+    document.getElementById('out-sub').textContent =
+      clearGap.toFixed(3) + '" edge-to-edge clear gap · ' + ocMark.toFixed(3) + '" O.C.' + (mode === 'stair' ? ' (along sloped rail)' : '');
+
+    var codeEl = document.getElementById('out-code');
+    if (codePass) {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = mode === 'stair'
+        ? 'IRC R312.1.3 STAIR PASS: Horizontal clear gap (' + clearGap.toFixed(2) + '") passes the 4-3/8" stair & 4.0" strict limit (sloped O.C. = ' + toFracIn(ocMark) + ').'
+        : 'IRC R312.1.3 PASS: Clear opening (' + clearGap.toFixed(2) + '") is strictly under the 4.00" sphere limit.';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'CODE WARNING: Clear gap (' + clearGap.toFixed(2) + '") exceeds the IRC ' + codeLimit.toFixed(2) + '" maximum—lower Max Allowed Gap to 3.875".';
+    }
+
+    document.getElementById('out-total').textContent = orderTotal + ' Balusters';
+    document.getElementById('out-cost').textContent =
+      '~$' + Math.round(totalCost).toLocaleString('en-US') + ' (' + sections + ' sections = ' + netTotal + ' net + 5%)';
+    document.getElementById('out-cut').textContent = toFracIn(cutIn);
+    document.getElementById('out-cut-note').textContent = cutNote;
+
+    document.getElementById('bd-gaps').textContent = gaps + ' equal spaces';
+    document.getElementById('bd-oc').textContent = toFracIn(ocMark) + ' (' + ocMark.toFixed(3) + '")';
+    document.getElementById('bd-block').textContent = toFracIn(clearGap / cosA) + (mode === 'stair' ? ' (cut @ ' + angleDeg + '° bevel)' : ' (cut 2 scrap blocks)');
+    document.getElementById('bd-posts').textContent = posts + ' posts (for ' + sections + ' continuous sections)';
+    document.getElementById('bd-conn').textContent = (netTotal * 2) + ' connectors / screws (2 per spindle)';
+
+    var marks = [];
+    for (var i = 0; i < Math.min(count, 40); i++) {
+      var m = firstCenter + i * ocMark;
+      marks.push('#' + (i + 1) + ': ' + toFracIn(m));
+    }
+    if (count > 40) marks.push('... (+' + (count - 40) + ' more)');
+    document.getElementById('out-marks').textContent = marks.join('  |  ');
+  }
+
+  ['bl-mode', 'bl-span', 'bl-sections', 'bl-angle', 'bl-width', 'bl-maxgap', 'bl-height', 'bl-price'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('bl-calc-btn').addEventListener('click', calculate);
+  document.getElementById('bl-reset-btn').addEventListener('click', function () {
+    document.getElementById('bl-mode').value = 'level';
+    document.getElementById('bl-span').value = '92.5';
+    document.getElementById('bl-sections').value = '4';
+    document.getElementById('bl-angle').value = '34';
+    document.getElementById('bl-type').value = '0.75|3.75';
+    document.getElementById('bl-width').value = '0.75';
+    document.getElementById('bl-maxgap').value = '3.875';
+    document.getElementById('bl-height').value = '36|between';
+    document.getElementById('bl-price').value = '3.75';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

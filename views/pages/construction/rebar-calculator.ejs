@@ -1,0 +1,424 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Rebar Grid &amp; Weight Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Rebar Grid &amp; Weight Calculator — #3, #4, #5 &amp; #6 Sticks (ASTM A615 US Imperial)</h1>
+    <p class="ac-lead">
+      Calculate total rebar linear feet, 20-foot stick counts, 40d lap-splice overage, tie wire intersections, rebar chair counts, ASTM A615 steel weight in pounds and short tons, and 2026 material cost for concrete slabs, driveways, and retaining walls.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Rebar Grid and Weight Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rb-len">Slab / Grid Length (feet)</label>
+            <input type="number" id="rb-len" value="24" min="2" max="1000" step="1">
+          </div>
+          <div class="ac-field">
+            <label for="rb-wid">Slab / Grid Width (feet)</label>
+            <input type="number" id="rb-wid" value="24" min="2" max="1000" step="1">
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rb-space">On-Center Grid Spacing (inches)</label>
+            <select id="rb-space">
+              <option value="12">12 in O.C. (Heavy Commercial / Pool Shell)</option>
+              <option value="16">16 in O.C. (RV Pad / Heavy Workshop)</option>
+              <option value="18" selected>18 in O.C. (Standard Driveway &amp; Garage)</option>
+              <option value="24">24 in O.C. (Light Residential Patio)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="rb-size">ASTM A615 Bar Size</label>
+            <select id="rb-size">
+              <option value="3">#3 Rebar — 3/8" dia (0.376 lb/ft)</option>
+              <option value="4" selected>#4 Rebar — 1/2" dia (0.668 lb/ft)</option>
+              <option value="5">#5 Rebar — 5/8" dia (1.043 lb/ft)</option>
+              <option value="6">#6 Rebar — 3/4" dia (1.502 lb/ft)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rb-stick">Stock Bar Length (feet)</label>
+            <select id="rb-stick">
+              <option value="20" selected>20 ft (Standard Supply House Stick)</option>
+              <option value="10">10 ft (Home Center / Pickup Truck Length)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="rb-cover">Edge Setback / Concrete Cover (in)</label>
+            <input type="number" id="rb-cover" value="3" min="1.5" max="6" step="0.5">
+            <div class="ac-hint">ACI 318 earth-cast edge clearance: 3 in typical</div>
+          </div>
+        </div>
+
+        <div class="ac-field">
+          <label for="rb-price">Price per Stick ($ USD)</label>
+          <input type="number" id="rb-price" value="12.50" min="2" max="100" step="0.25">
+          <div class="ac-hint">2026 typical 20-ft stick: #3 ~$8.50 | #4 ~$12.50 | #5 ~$19.50 | #6 ~$29.00</div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" id="rb-calc-btn" class="ac-btn-primary">Calculate Rebar Grid</button>
+          <button type="button" id="rb-reset-btn" class="ac-btn-reset">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label" id="out-stick-lbl">20-Foot #4 Rebar Sticks Needed</div>
+          <div class="ac-kpi-value" id="out-sticks">45 Sticks</div>
+          <div class="ac-kpi-sub" id="out-sub">886 total linear feet (includes 40d lap splices)</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Total Steel Weight</div>
+            <div class="val" id="out-weight">601 lbs</div>
+            <div class="note" id="out-tons">0.30 US short tons</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Estimated Rebar Cost</div>
+            <div class="val" id="out-cost">$563</div>
+            <div class="note" id="out-cost-note">45 sticks × $12.50/ea (excl. chairs &amp; ties)</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Rebar Grid &amp; Hardware Takeoff</h3>
+          <div class="ac-brow"><span>Bars Running Lengthwise × Widthwise</span><strong id="bd-grid">17 × 17 bars</strong></div>
+          <div class="ac-brow"><span>Lap Splice Length (40 × Bar Diameter)</span><strong id="bd-lap">20 inches (1.67 ft)</strong></div>
+          <div class="ac-brow"><span>Grid Intersections (16-ga Tie Wires)</span><strong id="bd-ties">289 intersections (1 roll tie wire)</strong></div>
+          <div class="ac-brow"><span>Rebar Support Chairs (Every 3–4 ft)</span><strong id="bd-chairs">~64 plastic chairs / dobies</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>Rebar Grid Formulas &amp; ASTM A615 Weight Rules</h2>
+    <p>
+      US rebar numbering represents the bar diameter in <strong>eighths of an inch</strong>: #3 is 3/8", #4 is 4/8" (1/2"), #5 is 5/8", and #6 is 6/8" (3/4"). Whenever a slab dimension exceeds the stock 20-foot bar length, contractors must add <strong>40d lap splices</strong> (40 times bar diameter) where sticks overlap—not just raw perimeter-to-perimeter footage.
+    </p>
+    <div class="ac-formula">
+Effective Run Length = Slab Length − (2 × Edge Cover ÷ 12)
+Effective Run Width  = Slab Width − (2 × Edge Cover ÷ 12)
+
+Bars Along Length    = floor((Effective Width × 12) ÷ Spacing) + 1
+Bars Along Width     = floor((Effective Length × 12) ÷ Spacing) + 1
+Lap Splice (ft)      = (40 × Nominal Diameter in inches) ÷ 12
+Total Linear Feet    = [Bars_L × (Eff_L + Splices_L × Lap)] + [Bars_W × (Eff_W + Splices_W × Lap)]
+
+Sticks Needed        = ceil((Total Linear Feet × 1.05 cut waste) ÷ Stock Stick Length)
+Total Weight (lbs)   = Sticks Needed × Stock Stick Length × ASTM Weight per Foot
+    </div>
+    <h3>Practical US Concrete Reinforcement Standards</h3>
+    <ul>
+      <li><strong>Edge Cover Is Mandatory (ACI 318):</strong> Stop rebar ends <strong>3 inches back</strong> from earth-cast slab edges (2 inches from wood-formed exposed faces). Steel touching soil rusts, expands up to 6× its original volume, and blows the concrete corners right off.</li>
+      <li><strong>Support Rebar on Chairs—Never Pull It Up During the Pour:</strong> Set rebar mats on 2-inch plastic slab chairs or concrete dobies spaced every 3–4 feet so steel sits in the middle-to-upper third of the slab. "Hooking" flat-lying rebar up with a rake mid-pour leaves 80% of the mat sitting uselessly on the gravel base.</li>
+      <li><strong>10-Foot vs. 20-Foot Sticks:</strong> Buying 10-foot sticks at big-box stores doubles the number of lap splices and typically costs 25%–40% more per linear foot than ordering 20-foot sticks from a local steel or concrete supply yard.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>ASTM A615 Standard US Rebar Weight &amp; Lap-Splice Chart (#3 to #8)</h2>
+    <p>
+      Official ASTM A615 nominal dimensions, linear weights, 20-foot stick weights, and standard 40d lap splice lengths for US Grade 60 deformed reinforcing steel:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>US Bar Size</th>
+            <th>Nominal Diameter</th>
+            <th>Cross-Sectional Area</th>
+            <th>Weight per Foot</th>
+            <th>20-ft Stick Weight</th>
+            <th>40d Lap Splice</th>
+            <th>Common US Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>#3 Rebar</strong></td><td>0.375 in (3/8")</td><td>0.11 sq in</td><td>0.376 lb/ft</td><td>7.52 lbs</td><td>15 in</td><td>Patios, sidewalks, footing stirrups</td></tr>
+          <tr><td><strong>#4 Rebar</strong></td><td>0.500 in (1/2")</td><td>0.20 sq in</td><td>0.668 lb/ft</td><td>13.36 lbs</td><td>20 in</td><td>Driveways, garage slabs, house footings</td></tr>
+          <tr><td><strong>#5 Rebar</strong></td><td>0.625 in (5/8")</td><td>0.31 sq in</td><td>1.043 lb/ft</td><td>20.86 lbs</td><td>25 in</td><td>Retaining walls, heavy beams, RV slabs</td></tr>
+          <tr><td><strong>#6 Rebar</strong></td><td>0.750 in (3/4")</td><td>0.44 sq in</td><td>1.502 lb/ft</td><td>30.04 lbs</td><td>30 in</td><td>Commercial foundations, deep grade beams</td></tr>
+          <tr><td><strong>#7 Rebar</strong></td><td>0.875 in (7/8")</td><td>0.60 sq in</td><td>2.044 lb/ft</td><td>40.88 lbs</td><td>35 in</td><td>Structural piers, multi-story columns</td></tr>
+          <tr><td><strong>#8 Rebar</strong></td><td>1.000 in (1")</td><td>0.79 sq in</td><td>2.670 lb/ft</td><td>53.40 lbs</td><td>40 in</td><td>Bridges, heavy industrial slabs</td></tr>
+          <tr><td><strong>#9 Rebar</strong></td><td>1.128 in (1-1/8")</td><td>1.00 sq in</td><td>3.400 lb/ft</td><td>68.00 lbs</td><td>45 in</td><td>High-load commercial mat foundations</td></tr>
+          <tr><td><strong>#10 Rebar</strong></td><td>1.270 in (1-1/4")</td><td>1.27 sq in</td><td>4.303 lb/ft</td><td>86.06 lbs</td><td>51 in</td><td>Heavy civil engineering structures</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Rebar Grid Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 24×24 ft 2-Car Garage Slab (#4 Rebar @ 18" O.C.)</h3>
+        <p>
+          Reinforcing a 576 sq ft garage floor with #4 Grade 60 rebar on 18-inch centers using 20-foot sticks and 3-inch edge clearance.
+        </p>
+        <ul>
+          <li><strong>Effective Span Each Way:</strong> 24 ft − 0.5 ft cover = <strong>23.5 ft</strong> (requires 1 lap splice of 20" per bar)</li>
+          <li><strong>Grid Count:</strong> 16 spaces + 1 = <strong>17 bars each direction</strong> (289 tie intersections)</li>
+          <li><strong>Total Length + 5% Cut Waste:</strong> ~897 lin ft → buy <strong>45 twenty-foot #4 sticks</strong> (601 lbs, ~$563)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 12×50 ft Concrete Driveway (#4 Rebar @ 16" O.C.)</h3>
+        <p>
+          Reinforcing a long single-car driveway subject to heavy pickup/delivery truck loads using tighter 16-inch spacing.
+        </p>
+        <ul>
+          <li><strong>Longitudinal Runs (50 ft):</strong> 9 bars across 11.5 ft width, each needing 2 lap splices (3.33 ft) = <strong>476 lin ft</strong></li>
+          <li><strong>Transverse Runs (12 ft):</strong> 38 bars along 49.5 ft length × 11.5 ft = <strong>437 lin ft</strong></li>
+          <li><strong>Order Total (+5%):</strong> ~959 lin ft → buy <strong>48 twenty-foot #4 sticks</strong> (~641 lbs total steel)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Rebar Grids &amp; Weights</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How much does a 20-foot stick of #4 rebar weigh?</h3>
+        <p>Per ASTM A615, #4 (1/2-inch) rebar weighs <strong>0.668 pounds per linear foot</strong>, so one standard 20-foot stick weighs <strong>13.36 pounds</strong> (about 150 sticks per US short ton).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. Should I use #3 or #4 rebar for a residential driveway or garage?</h3>
+        <p>Use <strong>#4 (1/2-inch) Grade 60 rebar on 16" or 18" centers</strong> for driveways and garage floors. #3 (3/8-inch) bar is best reserved for light pedestrian patios, sidewalks, or footing stirrups.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How far should I overlap rebar sticks when splicing?</h3>
+        <p>The standard US contractor rule of thumb is <strong>40 bar diameters (40d)</strong>: 15 inches for #3 rebar, <strong>20 inches for #4 rebar</strong>, and 25 inches for #5 rebar, secured tightly with two 16-gauge wire ties.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. How many rebar chairs do I need for a concrete slab?</h3>
+        <p>Place rebar chairs every <strong>3 to 4 feet</strong> in both directions (roughly 1 chair per 9–12 square feet of slab) so the mat does not sag under workers' boots during the pour.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. Do I need to wire-tie every single rebar intersection?</h3>
+        <p>No—on residential slabs, tie every perimeter intersection and every <strong>second interior intersection</strong> in a checkerboard pattern using 16-gauge annealed tie wire so the grid stays rigid during placement.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Rebar counts and weights reflect ASTM A615 Grade 60 specifications for standard flatwork planning. Structural retaining walls, suspended slabs, and seismic foundations require stamped engineering drawings.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Concrete &amp; Structural Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/concrete-slab-calculator">
+        <strong>Concrete Slab Calculator</strong>
+        <span>Calculate ready-mix cubic yards, gravel subbase, and slab cost.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Estimate continuous strip foundation footings and 2-bar runs.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-block-calculator">
+        <strong>Concrete Block (CMU) Calculator</strong>
+        <span>Size block walls, Type S mortar bags, and grouted rebar cells.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-stairs-calculator">
+        <strong>Concrete Stairs Calculator</strong>
+        <span>Estimate concrete cubic yards and IRC R311.7 step layout.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/sonotube-concrete-calculator">
+        <strong>Sonotube &amp; Column Calculator</strong>
+        <span>Calculate pier concrete volume for deck and porch columns.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-bag-calculator">
+        <strong>Concrete Bag Calculator</strong>
+        <span>Convert small slabs and footings into 40, 60, or 80 lb bags.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  var SPECS = {
+    3: { dia: 0.375, lbFt: 0.376, price20: 8.50 },
+    4: { dia: 0.500, lbFt: 0.668, price20: 12.50 },
+    5: { dia: 0.625, lbFt: 1.043, price20: 19.50 },
+    6: { dia: 0.750, lbFt: 1.502, price20: 29.00 }
+  };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  document.getElementById('rb-size').addEventListener('change', function (e) {
+    var sz = parseInt(e.target.value, 10) || 4;
+    var stickLen = parseInt(document.getElementById('rb-stick').value, 10) || 20;
+    var base = SPECS[sz].price20 * (stickLen === 10 ? 0.62 : 1);
+    document.getElementById('rb-price').value = base.toFixed(2);
+    calculate();
+  });
+
+  document.getElementById('rb-stick').addEventListener('change', function (e) {
+    var sz = parseInt(document.getElementById('rb-size').value, 10) || 4;
+    var stickLen = parseInt(e.target.value, 10) || 20;
+    var base = SPECS[sz].price20 * (stickLen === 10 ? 0.62 : 1);
+    document.getElementById('rb-price').value = base.toFixed(2);
+    calculate();
+  });
+
+  function calculate() {
+    var len = num('rb-len');
+    var wid = num('rb-wid');
+    var spacing = Math.max(4, num('rb-space'));
+    var sz = parseInt(document.getElementById('rb-size').value, 10) || 4;
+    var stickLen = parseInt(document.getElementById('rb-stick').value, 10) || 20;
+    var coverIn = num('rb-cover');
+    var priceStick = num('rb-price');
+
+    var spec = SPECS[sz];
+    var effL = Math.max(0.5, len - (2 * coverIn) / 12);
+    var effW = Math.max(0.5, wid - (2 * coverIn) / 12);
+
+    var barsAlongL = Math.floor((effW * 12) / spacing) + 1;
+    var barsAlongW = Math.floor((effL * 12) / spacing) + 1;
+
+    var lapIn = 40 * spec.dia;
+    var lapFt = lapIn / 12;
+
+    var splicesL = Math.max(0, Math.ceil(effL / stickLen) - 1);
+    var splicesW = Math.max(0, Math.ceil(effW / stickLen) - 1);
+
+    var rawLinFt = (barsAlongL * (effL + splicesL * lapFt)) + (barsAlongW * (effW + splicesW * lapFt));
+    var adjLinFt = rawLinFt * 1.05;
+    var sticks = Math.ceil(adjLinFt / stickLen);
+    var weightLbs = sticks * stickLen * spec.lbFt;
+    var cost = sticks * priceStick;
+    var intersections = barsAlongL * barsAlongW;
+    var chairs = Math.max(4, Math.ceil((len * wid) / 9));
+
+    document.getElementById('out-stick-lbl').textContent = stickLen + '-Foot #' + sz + ' Rebar Sticks Needed';
+    document.getElementById('out-sticks').textContent = sticks.toLocaleString('en-US') + ' Sticks';
+    document.getElementById('out-sub').textContent = Math.round(adjLinFt).toLocaleString('en-US') + ' total linear ft (incl. 40d lap splices & 5% waste)';
+    document.getElementById('out-weight').textContent = Math.round(weightLbs).toLocaleString('en-US') + ' lbs';
+    document.getElementById('out-tons').textContent = (weightLbs / 2000).toFixed(2) + ' US short tons';
+    document.getElementById('out-cost').textContent = '$' + Math.round(cost).toLocaleString('en-US');
+    document.getElementById('out-cost-note').textContent = sticks + ' sticks × $' + priceStick.toFixed(2) + '/ea (excl. chairs & ties)';
+
+    document.getElementById('bd-grid').textContent = barsAlongL + ' × ' + barsAlongW + ' bars';
+    document.getElementById('bd-lap').textContent = lapIn.toFixed(0) + ' inches (' + lapFt.toFixed(2) + ' ft)';
+    document.getElementById('bd-ties').textContent = intersections.toLocaleString('en-US') + ' intersections (' + Math.max(1, Math.ceil(intersections / 350)) + ' roll tie wire)';
+    document.getElementById('bd-chairs').textContent = '~' + chairs.toLocaleString('en-US') + ' plastic chairs / dobies';
+  }
+
+  ['rb-len', 'rb-wid', 'rb-space', 'rb-cover', 'rb-price'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('rb-calc-btn').addEventListener('click', calculate);
+  document.getElementById('rb-reset-btn').addEventListener('click', function () {
+    document.getElementById('rb-len').value = '24';
+    document.getElementById('rb-wid').value = '24';
+    document.getElementById('rb-space').value = '18';
+    document.getElementById('rb-size').value = '4';
+    document.getElementById('rb-stick').value = '20';
+    document.getElementById('rb-cover').value = '3';
+    document.getElementById('rb-price').value = '12.50';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

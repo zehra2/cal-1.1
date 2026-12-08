@@ -1,222 +1,391 @@
 <%- include('../../partials/header') %>
 <style>
-.asp-wrap{max-width:1100px;margin:0 auto;padding:2rem 1.25rem 3.5rem;font-family:system-ui,-apple-system,sans-serif;}
-.asp-bc{font-size:.82rem;color:#64748b;margin-bottom:1.25rem;}
-.asp-bc a{color:#2563eb;text-decoration:none;}
-.asp-hero{background:linear-gradient(135deg,#18181b 0%,#27272a 100%);color:#fff;border-radius:16px;padding:2.5rem 2rem;margin-bottom:2rem;}
-.asp-hero h1{font-size:2rem;font-weight:800;margin:0 0 .75rem;}
-.asp-hero p{font-size:1rem;color:#d4d4d8;line-height:1.6;margin:0;max-width:720px;}
-.asp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem;}
-.asp-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:2rem;box-shadow:0 4px 16px rgba(0,0,0,.04);}
-.asp-card h2{font-size:1.25rem;color:#0f172a;margin:0 0 1.25rem;font-weight:700;}
-.asp-form-group{margin-bottom:1.25rem;}
-.asp-form-group label{display:block;font-size:.875rem;font-weight:600;color:#334155;margin-bottom:.4rem;}
-.asp-form-group input,.asp-form-group select{width:100%;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;color:#0f172a;}
-.asp-btn{display:inline-block;width:100%;padding:12px;background:#ea580c;color:#fff;font-weight:700;font-size:1rem;border:none;border-radius:8px;cursor:pointer;transition:background .15s;}
-.asp-btn:hover{background:#c2410c;}
-.asp-res-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;}
-.asp-stat-highlight{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:1.25rem;text-align:center;}
-.asp-stat-val{font-size:2.2rem;font-weight:800;color:#c2410c;}
-.asp-stat-lbl{font-size:.825rem;text-transform:uppercase;letter-spacing:.05em;color:#7c2d12;font-weight:600;}
-.asp-res-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #e2e8f0;font-size:.95rem;}
-.asp-content-section{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:2rem;margin-bottom:2rem;line-height:1.75;color:#334155;}
-.asp-content-section h2{font-size:1.4rem;color:#0f172a;margin:0 0 1rem;font-weight:800;border-bottom:2px solid #fff7ed;padding-bottom:.5rem;}
-.asp-content-section h3{font-size:1.15rem;color:#1e293b;margin:1.5rem 0 .75rem;font-weight:700;}
-.asp-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.92rem;}
-.asp-table th,.asp-table td{padding:10px 14px;border:1px solid #e2e8f0;text-align:left;}
-.asp-table th{background:#f1f5f9;color:#0f172a;font-weight:700;}
-.asp-faq-item{margin-bottom:1rem;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;}
-.asp-faq-q{background:#f8fafc;padding:1rem 1.25rem;font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
-.asp-faq-a{padding:1.25rem;color:#475569;line-height:1.7;background:#fff;}
-@media(max-width:768px){.asp-grid{grid-template-columns:1fr;}}
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
 </style>
 
-<main id="main-content">
-<div class="asp-wrap">
-  <div class="asp-bc"><a href="/">Home</a> &rsaquo; <a href="/construction/">Construction</a> &rsaquo; Asphalt Calculator</div>
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Asphalt Paving Tonnage Calculator</span>
+  </nav>
 
-  <div class="asp-hero">
-    <h1>Asphalt Paving Tonnage Calculator</h1>
-    <p>Calculate total tons of hot mix asphalt, cubic yards, and material cost estimates for driveways, roadways, and parking areas based on compacted depth and area dimensions.</p>
-  </div>
+  <header class="ac-hero">
+    <h1>Asphalt Paving Tonnage &amp; Cost Calculator — Hot Mix Tons &amp; 2026 Driveway Pricing</h1>
+    <p class="ac-lead">
+      Calculate hot-mix asphalt (HMA) tonnage, cubic yards, loose laydown thickness before rolling, required crushed aggregate subbase, and 2026 US raw material vs. turnkey contractor installation cost for residential driveways, overlays, and commercial parking lots.
+    </p>
+  </header>
 
-  <div class="asp-grid">
-    <div class="asp-card">
-      <h2>Project Measurements</h2>
-      <form method="POST">
-        <div class="asp-form-group">
-          <label for="length">Paved Area Length (feet):</label>
-          <input type="number" step="any" id="length" name="length" required value="<%= post.length ?? '60' %>">
-        </div>
-        <div class="asp-form-group">
-          <label for="width">Paved Area Width (feet):</label>
-          <input type="number" step="any" id="width" name="width" required value="<%= post.width ?? '12' %>">
-        </div>
-        <div class="asp-form-group">
-          <label for="depth">Compacted Asphalt Thickness (inches):</label>
-          <input type="number" step="0.25" id="depth" name="depth" required value="<%= post.depth ?? '3' %>">
-          <small style="color:#64748b;font-size:.8rem;">Residential driveways typically use 2.5 to 3 inches compacted.</small>
-        </div>
-        <div class="asp-form-group">
-          <label for="price_per_ton">Asphalt Material Price per Ton ($):</label>
-          <input type="number" step="any" id="price_per_ton" name="price_per_ton" value="<%= post.price_per_ton ?? '100' %>">
-          <small style="color:#64748b;font-size:.8rem;">US average hot mix material cost ranges from $85 to $130 per ton.</small>
-        </div>
-        <button type="submit" class="asp-btn">Calculate Asphalt Tonnage</button>
-      </form>
-    </div>
+  <%- adAboveHero() %>
 
-    <div class="asp-card">
-      <h2>Material Estimate Summary</h2>
-      <% if (result) { %>
-      <div class="asp-res-box">
-        <div class="asp-stat-highlight">
-          <div class="asp-stat-val"><%= result.tons %> Tons</div>
-          <div class="asp-stat-lbl">Net Hot Mix Asphalt Required</div>
+  <section class="ac-calc-card" aria-label="Asphalt Paving Tonnage Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <form method="POST" id="asp-form" onsubmit="return false;">
+          <div class="ac-form-row">
+            <div class="ac-field">
+              <label for="asp-len">Paved Area Length (feet)</label>
+              <input type="number" id="asp-len" name="length" value="<%= (typeof post !== 'undefined' && post && post.length) ? post.length : '60' %>" min="1" max="5000" step="0.5">
+              <div class="ac-hint">Typical single-car driveway: 40–60 ft</div>
+            </div>
+            <div class="ac-field">
+              <label for="asp-wid">Paved Area Width (feet)</label>
+              <input type="number" id="asp-wid" name="width" value="<%= (typeof post !== 'undefined' && post && post.width) ? post.width : '12' %>" min="1" max="1000" step="0.5">
+              <div class="ac-hint">Single-car: 10–12 ft; two-car: 20–24 ft</div>
+            </div>
+          </div>
+
+          <div class="ac-form-row">
+            <div class="ac-field">
+              <label for="asp-depth">Compacted Asphalt Depth (inches)</label>
+              <input type="number" id="asp-depth" name="depth" value="<%= (typeof post !== 'undefined' && post && post.depth) ? post.depth : '3' %>" min="1" max="12" step="0.25">
+              <div class="ac-hint">Overlay: 2"; residential driveway: 3"; RV/commercial: 4"</div>
+            </div>
+            <div class="ac-field">
+              <label for="asp-density">Compacted Mix Density (lb/cu ft)</label>
+              <select id="asp-density">
+                <option value="145" selected>Standard Dense-Graded HMA (145 lb/ft³)</option>
+                <option value="142">Recycled RAP / Light Mix (142 lb/ft³)</option>
+                <option value="148">Heavy Commercial Superpave (148 lb/ft³)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ac-form-row">
+            <div class="ac-field">
+              <label for="asp-waste">Edge &amp; Subgrade Overage (%)</label>
+              <select id="asp-waste">
+                <option value="0">0% — Exact Theoretical Tonnage</option>
+                <option value="5" selected>5% — Standard Paving Allowance</option>
+                <option value="10">10% — Uneven Subgrade / Curves</option>
+              </select>
+            </div>
+            <div class="ac-field">
+              <label for="asp-price">Plant Material Price per Ton ($)</label>
+              <input type="number" id="asp-price" name="price_per_ton" value="<%= (typeof post !== 'undefined' && post && post.price_per_ton) ? post.price_per_ton : '130' %>" min="50" max="400" step="5">
+              <div class="ac-hint">2026 US hot-mix plant average: $100–$170/ton</div>
+            </div>
+          </div>
+
+          <div class="ac-field">
+            <label for="asp-installed">Turnkey Installed Rate ($ / sq ft)</label>
+            <input type="number" id="asp-installed" value="5.50" min="1" max="25" step="0.25">
+            <div class="ac-hint">2026 US contractor turnkey average: $3.50–$7.00/sq ft (new 3" driveway)</div>
+          </div>
+
+          <div class="ac-btn-row">
+            <button type="button" class="ac-btn-primary" id="asp-calc-btn">Calculate Asphalt</button>
+            <button type="button" class="ac-btn-reset" id="asp-reset-btn">Reset Defaults</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="ac-outputs">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Hot Mix Asphalt Order Quantity</div>
+          <div class="ac-kpi-value" id="out-tons">—</div>
+          <div class="ac-kpi-sub" id="out-sub">Calculating compacted asphalt tonnage...</div>
         </div>
-        <div class="asp-res-row">
-          <span>Surface Coverage Area:</span>
-          <strong><%= result.sq_ft %> sq ft</strong>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Raw HMA Material Cost</div>
+            <div class="val" id="out-matcost">—</div>
+            <div class="note" id="out-matnote">Plant material only</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. Turnkey Installed</div>
+            <div class="val" id="out-instcost">—</div>
+            <div class="note" id="out-instnote">Includes crew, paver &amp; roller</div>
+          </div>
         </div>
-        <div class="asp-res-row">
-          <span>Volume (Cubic Yards):</span>
-          <strong><%= result.cubic_yards %> yd&sup3;</strong>
-        </div>
-        <div class="asp-res-row">
-          <span>Recommended Order (with 5% buffer):</span>
-          <strong style="color:#c2410c;"><%= result.tons_with_waste %> Tons</strong>
-        </div>
-        <div class="asp-res-row">
-          <span>Estimated Material Cost:</span>
-          <strong>$<%= result.cost %></strong>
+
+        <div class="ac-breakdown">
+          <h3>Paving &amp; Subbase Engineering Breakdown</h3>
+          <div class="ac-brow"><span>Paved Surface Area</span><strong id="bd-area">—</strong></div>
+          <div class="ac-brow"><span>Compacted Volume (Cubic Yards)</span><strong id="bd-yd">—</strong></div>
+          <div class="ac-brow"><span>Loose Laydown Depth (Pre-Roller)</span><strong id="bd-loose">—</strong></div>
+          <div class="ac-brow"><span>Recommended 6" Crusher Run Base</span><strong id="bd-base">—</strong></div>
+          <div class="ac-brow"><span>Hot-Mix Dump Truck Loads (20t Tri-Axle)</span><strong id="bd-trucks">—</strong></div>
         </div>
       </div>
-      <% } else { %>
-      <div class="asp-res-box" style="text-align:center;padding:3rem 1.5rem;color:#64748b;">
-        <p style="margin:0 0 1rem;font-size:1.1rem;font-weight:600;color:#0f172a;">Instant Material Calculation</p>
-        <p style="margin:0;font-size:.92rem;">Enter your project dimensions and click calculate to view exact tonnage, cubic yardage, and material pricing.</p>
-      </div>
-      <% } %>
     </div>
-  </div>
+  </section>
 
-  <div class="asp-content-section">
-    <h2>How to Calculate Asphalt for Any Paving Project</h2>
-    <p>Hot Mix Asphalt (HMA), often called blacktop or bituminous asphalt, is sold by weight (short tons = 2,000 lbs) rather than liquid volume. Because paving equipment compacts the material during roll-out, calculators must factor in the compacted density of dense-graded asphalt pavement, which averages <strong>145 pounds per cubic foot (2.025 tons per cubic yard)</strong>.</p>
+  <%- adMidContent1() %>
 
-    <h3>The Mathematical Asphalt Tonnage Formula</h3>
-    <p>To calculate the exact tonnage required for any rectangular area:</p>
-    <div style="background:#f1f5f9;padding:1rem 1.5rem;border-left:4px solid #ea580c;font-family:monospace;font-size:1.05rem;margin:1rem 0;color:#0f172a;">
-      Tons = [ Length(ft) &times; Width(ft) &times; (Thickness(in) / 12) ] &times; 145 &divide; 2,000
+  <section class="ac-section">
+    <h2>How Hot Mix Asphalt Tonnage Is Calculated</h2>
+    <p>
+      Asphalt batch plants sell Hot Mix Asphalt (HMA) strictly by the <strong>US short ton (2,000 lbs)</strong>. Under standard US DOT and National Asphalt Pavement Association (NAPA) estimating practice, compacted dense-graded asphalt weighs <strong>145 lbs per cubic foot</strong>—which equals <strong>3,915 lbs (1.96 short tons) per cubic yard</strong>, or roughly <strong>110 lbs per square yard per inch of compacted thickness</strong>.
+    </p>
+    <div class="ac-formula">
+Paved Area (sq ft)  = Length (ft) × Width (ft)
+Compacted Cu Ft     = Paved Area × (Compacted Depth in inches ÷ 12)
+Compacted Cu Yd     = Compacted Cu Ft ÷ 27
+Net Asphalt Tons    = (Compacted Cu Ft × 145 lb/ft³) ÷ 2,000
+Order Tonnage       = Net Asphalt Tons × (1 + Overage% ÷ 100)
+Loose Laydown Depth = Compacted Depth × 1.25  (20%–25% roller compaction)
     </div>
-    <p>Or alternatively using cubic yards:</p>
-    <div style="background:#f1f5f9;padding:1rem 1.5rem;border-left:4px solid #ea580c;font-family:monospace;font-size:1.05rem;margin:1rem 0;color:#0f172a;">
-      Cubic Yards = [ Square Footage &times; (Thickness(in) / 12) ] &divide; 27<br>
-      Asphalt Tons = Cubic Yards &times; 2.025
-    </div>
-
-    <h3>Recommended Asphalt Thickness by Application</h3>
-    <table class="asp-table">
-      <thead>
-        <tr>
-          <th>Application Type</th>
-          <th>Compacted Thickness</th>
-          <th>Gravel Sub-Base (Aggregate)</th>
-          <th>Typical Lifespan</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Resurfacing / Overlay</strong></td>
-          <td>1.5 &ndash; 2.0 inches</td>
-          <td>Existing stable asphalt or concrete</td>
-          <td>10 &ndash; 15 years</td>
-        </tr>
-        <tr>
-          <td><strong>Residential Driveway (Standard)</strong></td>
-          <td>2.5 &ndash; 3.0 inches</td>
-          <td>6 &ndash; 8 inches crushed stone (CA-6)</td>
-          <td>20 &ndash; 25 years</td>
-        </tr>
-        <tr>
-          <td><strong>Heavy-Duty Driveway (RV / Boat)</strong></td>
-          <td>3.5 &ndash; 4.0 inches</td>
-          <td>8 &ndash; 10 inches compacted aggregate</td>
-          <td>25+ years</td>
-        </tr>
-        <tr>
-          <td><strong>Commercial Parking Lot</strong></td>
-          <td>4.0 &ndash; 5.0 inches</td>
-          <td>8 &ndash; 12 inches dense base aggregate</td>
-          <td>20 &ndash; 30 years</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>Asphalt Cost Breakdown (<%= currentYear %> Market Benchmarks)</h3>
-    <p>A full asphalt installation includes site excavation, sub-base installation, asphalt delivery, machine laydown, and vibratory rolling. In the United States, homeowners typically pay:</p>
+    <h3>Critical US Asphalt Paving Specs Contractors Follow</h3>
     <ul>
-      <li><strong>Material Only:</strong> $85 to $130 per ton delivered from local asphalt batch plants.</li>
-      <li><strong>Turnkey Installed:</strong> $3.50 to $7.00 per square foot for a standard 3-inch residential driveway.</li>
-      <li><strong>Gravel Sub-Base Preparation:</strong> $1.50 to $2.75 per square foot including grading and compaction.</li>
+      <li><strong>The Base Matters More Than the Blacktop:</strong> A 3-inch residential asphalt driveway fails within two winters if paved over soft soil. Proper US residential construction calls for <strong>6 to 8 inches of compacted crushed aggregate road base</strong> (DGA / crusher run) graded to a 2% minimum drainage slope before paving.</li>
+      <li><strong>Loose vs. Compacted Thickness:</strong> Asphalt shrinks roughly <strong>20% to 25%</strong> under a vibratory steel-drum roller. To hit a true 3.0-inch finished thickness, the paving screed must lay down roughly <strong>3.75 inches of loose hot mix</strong>.</li>
+      <li><strong>Two-Lift Paving for 4"+ Commercial Specs:</strong> Any thickness above 3 inches should be placed in two lifts—for example, a 2.5-inch coarse binder course topped with a 1.5-inch fine surface wearing course—so the roller achieves full 92%–96% target compaction density.</li>
+      <li><strong>Paving Temperature Window:</strong> Standard hot mix leaves the plant around 300°F and must be rolled before mat temperature drops below ~175°F; most northern US paving crews pause work once ambient temperatures fall below 50°F and falling.</li>
     </ul>
-  </div>
+  </section>
 
-  <div class="asp-content-section">
-    <h2>Frequently Asked Questions About Asphalt Paving</h2>
-    <div class="asp-faq-item">
-      <div class="asp-faq-q">How many tons of asphalt do I need for a 2-car driveway?</div>
-      <div class="asp-faq-a">A standard two-car driveway measuring 20 feet wide by 40 feet long (800 sq ft) paved to a 3-inch compacted thickness requires approximately 16.2 tons of asphalt. Including a 5% buffer for grade variations, ordering 17 tons is recommended.</div>
+  <section class="ac-section">
+    <h2>2026 US Asphalt Tonnage &amp; Installed Cost Reference Table</h2>
+    <p>
+      Standard hot-mix asphalt requirements (at <strong>145 lb/ft³</strong> compacted density, including <strong>5% paving buffer</strong>) and typical 2026 turnkey contractor pricing:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Project Type</th>
+            <th>Area (sq ft)</th>
+            <th>Compacted Depth</th>
+            <th>Loose Laydown</th>
+            <th>Net Tons</th>
+            <th>Order Tons (+5%)</th>
+            <th>2026 Installed Range</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>2" Driveway Overlay (Resurface)</strong></td><td>600 sq ft</td><td>2.0 in</td><td>2.50 in</td><td>7.25 tons</td><td>7.61 tons</td><td>$1,800 – $3,000</td></tr>
+          <tr><td><strong>Light Single-Car Driveway</strong></td><td>500 sq ft</td><td>2.5 in</td><td>3.13 in</td><td>7.55 tons</td><td>7.93 tons</td><td>$2,200 – $3,500</td></tr>
+          <tr><td><strong>Standard 1-Car Driveway (12×60)</strong></td><td>720 sq ft</td><td>3.0 in</td><td>3.75 in</td><td>13.05 tons</td><td>13.70 tons</td><td>$3,200 – $5,200</td></tr>
+          <tr><td><strong>Standard 2-Car Driveway (20×50)</strong></td><td>1,000 sq ft</td><td>3.0 in</td><td>3.75 in</td><td>18.13 tons</td><td>19.03 tons</td><td>$4,500 – $7,200</td></tr>
+          <tr><td><strong>Large 2-Car + Turnaround</strong></td><td>1,500 sq ft</td><td>3.0 in</td><td>3.75 in</td><td>27.19 tons</td><td>28.55 tons</td><td>$6,500 – $10,500</td></tr>
+          <tr><td><strong>Heavy RV / Pickup Pad (4")</strong></td><td>800 sq ft</td><td>4.0 in</td><td>5.00 in</td><td>19.33 tons</td><td>20.30 tons</td><td>$4,400 – $7,400</td></tr>
+          <tr><td><strong>Small Commercial Lot (10 spaces)</strong></td><td>3,500 sq ft</td><td>4.0 in</td><td>5.00 in</td><td>84.58 tons</td><td>88.81 tons</td><td>$17,500 – $29,500</td></tr>
+          <tr><td><strong>Heavy Delivery Truck Apron (6")</strong></td><td>2,000 sq ft</td><td>6.0 in</td><td>7.50 in</td><td>72.50 tons</td><td>76.13 tons</td><td>$15,000 – $24,000</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="asp-faq-item">
-      <div class="asp-faq-q">What is the difference between loose and compacted asphalt?</div>
-      <div class="asp-faq-a">When asphalt is spread out by the paving machine, it is loose. Rolling with heavy vibratory rollers compacts the asphalt by approximately 20% to 25%. If you specify a 3-inch compacted final depth, the contractor must lay down nearly 3.75 inches of loose mix.</div>
-    </div>
-    <div class="asp-faq-item">
-      <div class="asp-faq-q">How soon after paving should you sealcoat asphalt?</div>
-      <div class="asp-faq-a">Do not sealcoat new asphalt immediately. New asphalt requires 6 to 12 months for the petroleum oils to oxidize and evaporate so the surface hardens. Apply your first sealcoat 9 to 12 months after installation, and re-apply every 2 to 3 years thereafter.</div>
-    </div>
-    <div class="asp-faq-item">
-      <div class="asp-faq-q">Is asphalt cheaper than concrete?</div>
-      <div class="asp-faq-a">Yes. Asphalt generally costs 40% to 50% less upfront than concrete. A typical asphalt driveway costs $3.50 to $7.00 per square foot, while a concrete driveway averages $8.00 to $16.00 per square foot. However, asphalt requires periodic sealcoating and has a slightly shorter lifespan in hot southern climates.</div>
-    </div>
-  </div>
+  </section>
 
-  <!-- Related Tools -->
-  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.04);">
-    <h2 style="font-size:1.25rem;color:#0f172a;margin:0 0 1.25rem;">Related Construction &amp; Paving Calculators</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;">
-      <a href="/construction/concrete-calculator" style="display:block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;text-decoration:none;color:inherit;transition:all .15s;" onmouseover="this.style.borderColor='#ea580c'" onmouseout="this.style.borderColor='#e2e8f0'">
-        <div style="font-size:1.3rem;margin-bottom:6px;">🏗️</div>
-        <div style="font-weight:700;color:#0f172a;font-size:.95rem;">Concrete Calculator Hub</div>
-        <div style="color:#64748b;font-size:.82rem;margin-top:4px;">Cubic yards, bags, and slab estimates</div>
-      </a>
-      <a href="/construction/linear-feet-calculator" style="display:block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;text-decoration:none;color:inherit;transition:all .15s;" onmouseover="this.style.borderColor='#ea580c'" onmouseout="this.style.borderColor='#e2e8f0'">
-        <div style="font-size:1.3rem;margin-bottom:6px;">📏</div>
-        <div style="font-weight:700;color:#0f172a;font-size:.95rem;">Linear Feet Calculator</div>
-        <div style="color:#64748b;font-size:.82rem;margin-top:4px;">Convert measurements for edging and borders</div>
-      </a>
-      <a href="/construction/home-addition-cost-calculator" style="display:block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;text-decoration:none;color:inherit;transition:all .15s;" onmouseover="this.style.borderColor='#ea580c'" onmouseout="this.style.borderColor='#e2e8f0'">
-        <div style="font-size:1.3rem;margin-bottom:6px;">🏡</div>
-        <div style="font-weight:700;color:#0f172a;font-size:.95rem;">Home Addition Cost Calculator</div>
-        <div style="color:#64748b;font-size:.82rem;margin-top:4px;">Estimate full residential construction costs</div>
-      </a>
-    </div>
-  </div>
+  <%- adMidContent2() %>
 
-</div>
+  <section class="ac-section">
+    <h2>Two Worked US Asphalt Driveway Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 12×60 ft Single-Car Residential Driveway (3" Compacted)</h3>
+        <p>
+          Paving a 720 sq ft residential driveway at 3 inches compacted hot-mix asphalt over a freshly graded 6-inch crushed limestone base.
+        </p>
+        <ul>
+          <li><strong>Compacted Volume:</strong> 720 × (3 ÷ 12) = <strong>180 cu ft</strong> (6.67 cu yd)</li>
+          <li><strong>Asphalt Tonnage (+5%):</strong> (180 × 145 ÷ 2,000) × 1.05 = <strong>13.70 short tons</strong> (~1 tri-axle load)</li>
+          <li><strong>2026 Cost Comparison:</strong> ~$1,781 raw plant HMA (@ $130/ton) vs. <strong>~$3,960 turnkey installed</strong> (@ $5.50/sq ft)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 24×40 ft Heavy-Duty 2-Car Driveway + Boat Pad (4" Two-Lift)</h3>
+        <p>
+          Full tear-out and 4-inch commercial-grade paving (2.5" binder + 1.5" top coat) for a 960 sq ft driveway supporting a 3/4-ton pickup and boat trailer.
+        </p>
+        <ul>
+          <li><strong>Compacted Volume:</strong> 960 × (4 ÷ 12) = <strong>320 cu ft</strong> (11.85 cu yd)</li>
+          <li><strong>Asphalt Tonnage (+5%):</strong> (320 × 145 ÷ 2,000) × 1.05 = <strong>24.36 short tons</strong> (2 hot-mix loads)</li>
+          <li><strong>Subbase + Installed Estimate:</strong> ~28 tons of 6" road base + <strong>~$6,200–$8,200 full turnkey installation</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Asphalt Paving &amp; Tonnage</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many tons of asphalt are in 1 cubic yard?</h3>
+        <p>At the standard US compacted density of 145 lbs per cubic foot, 1 cubic yard (27 cu ft) of hot-mix asphalt weighs <strong>3,915 pounds, or 1.96 US short tons</strong>. Many paving contractors round to 2.0 tons per cubic yard when doing quick field estimates.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How many square feet does 1 ton of asphalt cover?</h3>
+        <p>At 145 lb/ft³, 1 short ton of hot-mix asphalt covers approximately <strong>83 sq ft at 2 inches thick</strong>, <strong>55 sq ft at 3 inches thick</strong>, and <strong>41 sq ft at 4 inches thick</strong> before adding a 5% waste factor.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How thick should a residential asphalt driveway be?</h3>
+        <p>Standard US residential driveways should be paved to <strong>3 inches compacted thickness</strong> over 6 to 8 inches of compacted crushed stone base. Use <strong>4 inches</strong> (in two lifts) if the driveway regularly carries heavy RVs, dump trailers, or commercial vans.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. How much does asphalt cost per ton vs. installed per square foot in 2026?</h3>
+        <p>In 2026, raw hot-mix asphalt at the batch plant averages <strong>$100 to $170 per ton</strong> depending on oil prices and region. Full contractor installation (grading, base prep, paving crew, and rolling) typically runs <strong>$3.50 to $7.00 per sq ft</strong> for a standard 3-inch driveway, or $7–$13/sq ft with full excavation and tear-out.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. How long before I can drive on a newly paved asphalt driveway?</h3>
+        <p>Keep all vehicles off fresh hot-mix asphalt for at least <strong>48 to 72 hours</strong> (longer during 90°F+ summer heat), and avoid sharp power-steering turns while stationary for the first 30 days while the binder finishes curing. Wait 6 to 12 months before applying your first sealcoat.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Tonnage assumes dense-graded HMA at the selected compacted density and does not substitute for site-specific geotechnical subbase design or formal paving bids. Regional asphalt liquid binder indexes fluctuate monthly.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Paving, Aggregate &amp; Concrete Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/gravel-calculator">
+        <strong>Gravel &amp; Crushed Stone Calculator</strong>
+        <span>Size your 6–8" road base subbase beneath new asphalt paving.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-slab-calculator">
+        <strong>Concrete Slab Calculator</strong>
+        <span>Compare concrete driveway cubic yards and cost against asphalt.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/cubic-yard-calculator">
+        <strong>Cubic Yard Calculator</strong>
+        <span>Calculate excavation spoil volume or bulk fill in cubic yards.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rebar-calculator">
+        <strong>Rebar Grid &amp; Weight Calculator</strong>
+        <span>Estimate reinforcing steel if upgrading to a concrete apron.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size curb aprons and garage threshold footings.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/mortar-calculator">
+        <strong>Mortar Bag Calculator</strong>
+        <span>Estimate mortar for Belgian block curbing and masonry borders.</span>
+      </a>
+    </nav>
+  </section>
 </main>
 
 <script>
-document.querySelectorAll('.asp-faq-q').forEach(function(q){
-  q.addEventListener('click', function(){
-    var a = this.nextElementSibling;
-    if(a.style.display === 'none' || a.style.display === ''){
-      a.style.display = 'block';
-    } else {
-      a.style.display = 'none';
+(function () {
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function calculate() {
+    var len = num('asp-len');
+    var wid = num('asp-wid');
+    var depthIn = num('asp-depth');
+    var density = num('asp-density') || 145;
+    var wastePct = num('asp-waste');
+    var priceTon = num('asp-price');
+    var instRate = num('asp-installed');
+
+    var area = len * wid;
+    var cuFt = area * (depthIn / 12);
+    var cuYd = cuFt / 27;
+    var netTons = (cuFt * density) / 2000;
+    var orderTons = netTons * (1 + wastePct / 100);
+    var looseIn = depthIn * 1.25;
+
+    var matCost = orderTons * priceTon;
+    var instCost = area * instRate;
+    var baseTons = ((area * (6 / 12)) / 27) * 1.15 * 1.50; // 6" compacted crusher run
+    var trucks = Math.max(1, Math.ceil(orderTons / 20));
+
+    document.getElementById('out-tons').textContent = orderTons.toFixed(2) + ' Tons';
+    document.getElementById('out-sub').textContent =
+      netTons.toFixed(2) + ' net tons + ' + wastePct + '% buffer @ ' + density + ' lb/ft³';
+    document.getElementById('out-matcost').textContent = '$' + Math.round(matCost).toLocaleString('en-US');
+    document.getElementById('out-matnote').textContent = orderTons.toFixed(1) + ' tons × $' + priceTon + '/ton (plant)';
+    document.getElementById('out-instcost').textContent = '$' + Math.round(instCost).toLocaleString('en-US');
+    document.getElementById('out-instnote').textContent = Math.round(area).toLocaleString('en-US') + ' sq ft × $' + instRate.toFixed(2) + '/sq ft';
+
+    document.getElementById('bd-area').textContent = Math.round(area).toLocaleString('en-US') + ' sq ft (' + (area / 9).toFixed(1) + ' sq yd)';
+    document.getElementById('bd-yd').textContent = cuYd.toFixed(2) + ' cu yd (' + cuFt.toFixed(1) + ' cu ft)';
+    document.getElementById('bd-loose').textContent = looseIn.toFixed(2) + ' in loose → ' + depthIn.toFixed(2) + ' in rolled';
+    document.getElementById('bd-base').textContent = '~' + baseTons.toFixed(1) + ' tons (6" compacted road base)';
+    document.getElementById('bd-trucks').textContent = trucks + ' tri-axle load' + (trucks === 1 ? '' : 's') + ' (20-ton max)';
+  }
+
+  ['asp-len', 'asp-wid', 'asp-depth', 'asp-density', 'asp-waste', 'asp-price', 'asp-installed'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
     }
   });
-});
+  document.getElementById('asp-calc-btn').addEventListener('click', calculate);
+  document.getElementById('asp-reset-btn').addEventListener('click', function () {
+    document.getElementById('asp-len').value = '60';
+    document.getElementById('asp-wid').value = '12';
+    document.getElementById('asp-depth').value = '3';
+    document.getElementById('asp-density').value = '145';
+    document.getElementById('asp-waste').value = '5';
+    document.getElementById('asp-price').value = '130';
+    document.getElementById('asp-installed').value = '5.50';
+    calculate();
+  });
+
+  calculate();
+})();
 </script>
+
 <%- include('../../partials/footer') %>

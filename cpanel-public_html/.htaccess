@@ -1,0 +1,89 @@
+# AmericaCalculator.com — Apache / cPanel public_html Configuration
+Options -Indexes
+DirectoryIndex index.html
+DirectorySlash On
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS (uncomment if your cPanel SSL does not already redirect)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 1. Legacy & thin-stub 301 redirects
+  RewriteRule ^calculators/concrete\.php$ /construction/concrete-calculator [R=301,L,NC]
+  RewriteRule ^calculators/home-addition-cost\.php$ /construction/home-addition-cost-calculator [R=301,L,NC]
+  RewriteRule ^calculators/cubic-yard\.php$ /construction/cubic-yard-calculator [R=301,L,NC]
+  RewriteRule ^calculators/board-foot\.php$ /construction/board-foot-calculator [R=301,L,NC]
+  RewriteRule ^calculators/stair\.php$ /construction/stair-calculator [R=301,L,NC]
+  RewriteRule ^calculators/asphalt\.php$ /construction/asphalt-calculator [R=301,L,NC]
+  RewriteRule ^calculators/sba-loan\.php$ /loan-calculators/sba-loan-calculator [R=301,L,NC]
+  RewriteRule ^calculators/rv-loan\.php$ /loan-calculators/rv-loan-calculator [R=301,L,NC]
+  RewriteRule ^calculators/land-loan\.php$ /loan-calculators/land-loan-calculator [R=301,L,NC]
+  RewriteRule ^calculators/interest-only-loan\.php$ /loan-calculators/interest-only-loan-calculator [R=301,L,NC]
+  RewriteRule ^calculators/cd-interest\.php$ /loan-calculators/cd-interest-calculator [R=301,L,NC]
+  RewriteRule ^calculators/cap-rate\.php$ /real-estate/cap-rate-calculator [R=301,L,NC]
+  RewriteRule ^calculators/markup\.php$ /business/markup-calculator [R=301,L,NC]
+  RewriteRule ^calculators/freelance-rate\.php$ /business/freelance-rate-calculator [R=301,L,NC]
+  RewriteRule ^calculators/freight-class\.php$ /business/freight-class-calculator [R=301,L,NC]
+  RewriteRule ^calculators/ohio-paycheck\.php$ /ohio/paycheck-calculator [R=301,L,NC]
+  RewriteRule ^calculators/overtime\.php$ /ohio/overtime-calculator [R=301,L,NC]
+  RewriteRule ^calculators/voltage-drop\.php$ /technology/voltage-drop-calculator [R=301,L,NC]
+  RewriteRule ^calculators/bottleneck\.php$ /technology/bottleneck-calculator [R=301,L,NC]
+  RewriteRule ^calculators/dave-ramsey-investment\.php$ /calculators/investment-growth-calculator [R=301,L,NC]
+  RewriteRule ^business/real-estate-roi-calculator/?$ /real-estate/roi-calculator [R=301,L,NC]
+  RewriteRule ^business/rental-property-roi-calculator/?$ /real-estate/rental-property-calculator [R=301,L,NC]
+  RewriteRule ^california/?$ /california/paycheck-calculator [R=301,L,NC]
+  RewriteRule ^florida/?$ /florida/paycheck-calculator [R=301,L,NC]
+  RewriteRule ^new-york/?$ /new-york/paycheck-calculator [R=301,L,NC]
+  RewriteRule ^pennsylvania/?$ /pennsylvania/paycheck-calculator [R=301,L,NC]
+  RewriteRule ^texas/?$ /texas/paycheck-calculator [R=301,L,NC]
+  RewriteRule ^loan-calculators/mortgage-calculator/?$ /real-estate/mortgage-calculator [R=301,L,NC]
+  RewriteRule ^real-estate/noi-calculator/?$ /real-estate/cap-rate-calculator [R=301,L,NC]
+  RewriteRule ^real-estate/house-hacking-calculator/?$ /real-estate/rental-yield-calculator [R=301,L,NC]
+  RewriteRule ^business/freelance-rate/?$ /business/freelance-rate-calculator [R=301,L,NC]
+  RewriteRule ^calculators/retirement-saving/?$ /calculators/retirement-savings [R=301,L,NC]
+  RewriteRule ^blog/how-to-calculate-closing-cost/?$ /blog/how-to-calculate-closing-costs [R=301,L,NC]
+  RewriteRule ^blog/nominal-vs-actual-lumber-dimension/?$ /blog/nominal-vs-actual-lumber-dimensions [R=301,L,NC]
+  RewriteRule ^blog/how-much-are-closing-costs-in-texa/?$ /blog/how-much-are-closing-costs-in-texas [R=301,L,NC]
+  RewriteRule ^real-estate/closing-cost-calculator-texa/?$ /real-estate/closing-cost-calculator-texas [R=301,L,NC]
+  RewriteRule ^calculators/cd-interest/?$ /loan-calculators/cd-interest-calculator [R=301,L,NC]
+  RewriteRule ^methodology/?$ /about [R=301,L,NC]
+  RewriteRule ^disclaimer/?$ /terms-and-conditions [R=301,L,NC]
+  RewriteRule ^terms-and-condition/?$ /terms-and-conditions [R=301,L,NC]
+
+  # Strip legacy .php extensions cleanly
+  RewriteRule ^index\.php$ / [R=301,L,NC]
+  RewriteRule ^(.+)\.php$ /$1 [R=301,L,NC]
+
+  # Enforce canonical no-trailing-slash on leaf pages (directory hubs keep trailing slash via DirectorySlash On)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Internal clean aliases
+  RewriteRule ^real-estate/how-much-house-can-i-afford/?$ /real-estate/home-affordability-calculator.html [L,NC]
+  RewriteRule ^real-estate/closing-cost-calculator-for-investment-property/?$ /real-estate/investment-property-closing-cost-calculator.html [L,NC]
+  RewriteRule ^loan-calculators/mortgage-payoff-calculator-with-extra-payments/?$ /loan-calculators/mortgage-payoff-calculator.html [L,NC]
+  RewriteRule ^loan-calculators/extra-mortgage-payment-calculator/?$ /loan-calculators/mortgage-payoff-calculator.html [L,NC]
+
+  # Clean extensionless URL -> .html file
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Noindex headers for off-niche/academic pages
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/(math/|technology/bottleneck-calculator|business/ltv-cac-calculator|business/automation-roi-calculator|calculators/(rref|determinant|inverse-matrix|mixed-fraction|partial-derivative|differential-equation))#">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>

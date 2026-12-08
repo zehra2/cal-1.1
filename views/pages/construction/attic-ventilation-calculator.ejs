@@ -1,0 +1,466 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 880px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.02rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.12; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.22rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-ai-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 10px; padding: 1.15rem 1.35rem; margin-bottom: 1.65rem; }
+  .ac-ai-box h2 { font-size: 1.08rem; color: #1e3a8a; margin: 0 0 0.45rem; font-weight: 800; }
+  .ac-ai-box p { margin: 0; font-size: 0.95rem; color: #1e293b; line-height: 1.65; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Attic Ventilation Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Attic Ventilation Calculator (NFA / NFVA &amp; CFM) — 1/150 vs. 1/300 Building Code Formula</h1>
+    <p class="ac-lead">
+      Calculate exact <strong>Net Free Ventilation Area (NFA / NFVA)</strong> in square feet and square inches under <strong>IRC R806.2</strong>, California Building Code (CBC), and Florida Building Code (FBC). Instantly size balanced 50/50 soffit intake and ridge vents, box vents, wind turbines, O'Hagin vents, or powered attic fan &amp; whole-house fan CFM.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Attic Ventilation NFA and CFM Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="av-sqft">Attic Floor Area (sq ft)</label>
+            <input type="number" id="av-sqft" value="2000" min="100" max="25000" step="50">
+            <div class="ac-hint">Measure top-floor ceiling footprint (length × width), not sloped roof area</div>
+          </div>
+          <div class="ac-field">
+            <label for="av-code">Building Code Ratio (IRC / CBC / FBC)</label>
+            <select id="av-code">
+              <option value="300" selected>1/300 Balanced Rule (50% Low Intake / 50% High Exhaust — Most Common)</option>
+              <option value="150">1/150 Standard Code Minimum (Unbalanced / No Vapor Retarder / Cold Zone)</option>
+              <option value="cbc">California Building Code (CBC / Title 24 — 1/150 Default, 1/300 w/ 40–50% High)</option>
+              <option value="fbc">Florida Building Code (FBC R806.2 — 1/300 Balanced + High-Wind Rated Vents)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="av-exhaust">Primary Exhaust Vent Type</label>
+            <select id="av-exhaust">
+              <option value="ridge|18" selected>Shingle-Over Ridge Vent (18 sq in NFA / lin ft — GAF Cobra / OC VentSure)</option>
+              <option value="ridge12|12">Low-Profile / Metal Roof Ridge Vent (12 sq in NFA / lin ft)</option>
+              <option value="box50|50">Static Roof Box / Turtle Vent (50 sq in NFA each — Lomanco 750)</option>
+              <option value="ohagin|96">O'Hagin Tapered Low-Profile Vent (96 sq in NFA each)</option>
+              <option value="turbine12|65">12&quot; Wind Turbine / Whirlybird (65 sq in NFA each)</option>
+              <option value="turbine14|90">14&quot; Wind Turbine / Whirlybird (90 sq in NFA each)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="av-intake">Soffit / Eave Intake Vent Type</label>
+            <select id="av-intake">
+              <option value="cont9|9" selected>Continuous Soffit Vent Strip (9 sq in NFA / lin ft)</option>
+              <option value="eave56|56">16&quot;×8&quot; Undereave Louvered Soffit Vents (56 sq in NFA each)</option>
+              <option value="drip9|9">Over-Fascia / Drip-Edge Intake Vent (9 sq in NFA / lin ft)</option>
+              <option value="deck10|10">Shingle-Over Intake Vent — SmartVent / Deck-Air (9–10 sq in/LF)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="av-pitch">Roof Pitch &amp; Shingle Color Factor</label>
+            <select id="av-pitch">
+              <option value="1.0" selected>Standard Pitch (4/12–6/12) · Medium/Light Roof (1.00×)</option>
+              <option value="1.2">Steep Pitch (7/12–12/12) OR Dark/Black Shingles (+20% CFM)</option>
+              <option value="1.15">Vaulted / Cathedral Ceiling Rafter Bays (1&quot; Min Air Space)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="av-whf">Whole-House Fan Capacity (Optional CFM)</label>
+            <input type="number" id="av-whf" value="0" min="0" max="10000" step="250">
+            <div class="ac-hint">Enter 0 if none (typical QuietCool / Tamarack fan: 1,500–4,500 CFM)</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="av-calc-btn">Calculate Required NFA &amp; Vents</button>
+          <button type="button" class="ac-btn-reset" id="av-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Total Net Free Ventilation Area (NFVA / NFA)</div>
+          <div class="ac-kpi-value" id="out-nfa">960 sq in (6.67 sq ft)</div>
+          <div class="ac-kpi-sub" id="out-sub">Balanced 50/50 split: 480 sq in Intake + 480 sq in Exhaust (1/300 rule)</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-code">
+          IRC R806.2 BALANCED SYSTEM: Place 40%–50% of NFA within 3 feet of the ridge and 50%–60% at the lower eaves/soffits. Never mix ridge vents with gable vents.
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Exhaust Needed (50%)</div>
+            <div class="val" id="out-exh">27 lin ft Ridge Vent</div>
+            <div class="note" id="out-exh-note">480 sq in NFA @ 18 sq in/LF</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Intake Needed (50%)</div>
+            <div class="val" id="out-int">54 lin ft Soffit</div>
+            <div class="note" id="out-int-note">480 sq in NFA @ 9 sq in/LF</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Ventilation Sizing Comparison (GAF / Owens Corning / HVI)</h3>
+          <div class="ac-brow"><span>1/150 Code Minimum (Unbalanced Fallback)</span><strong id="bd-150">1,920 sq in (13.33 sq ft)</strong></div>
+          <div class="ac-brow"><span>1/300 Balanced Requirement (40/60 to 50/50)</span><strong id="bd-300">960 sq in (6.67 sq ft)</strong></div>
+          <div class="ac-brow"><span>Powered Attic Fan Sizing (HVI 0.7 CFM/sq ft)</span><strong id="bd-cfm">1,400 CFM (+467 sq in intake)</strong></div>
+          <div class="ac-brow"><span>Whole-House Fan Required Exhaust NFA</span><strong id="bd-whf">None entered</strong></div>
+          <div class="ac-brow"><span>Alternative: 50 sq in Static Box Vents</span><strong id="bd-box">10 box vents (exhaust)</strong></div>
+          <div class="ac-brow"><span>Alternative: 16&quot;×8&quot; Undereave Soffit Vents</span><strong id="bd-eave">9 soffit vents (intake)</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ac-ai-box" aria-label="Quick Attic Ventilation Answer">
+    <h2>Quick Formula: How to Calculate Attic Ventilation (IRC R806.2)</h2>
+    <p>
+      To calculate required attic ventilation, divide your total attic floor area (in square feet) by <strong>300</strong> for a balanced 50/50 intake-and-exhaust system, or by <strong>150</strong> for an unbalanced attic without a Class I/II ceiling vapor retarder. Multiply by <strong>144</strong> to convert square feet into square inches of <strong>Net Free Ventilation Area (NFA)</strong>, then split the total evenly: <strong>50% low soffit intake</strong> and <strong>50% high exhaust</strong>. For a standard <strong>2,000 sq ft attic</strong> under the 1/300 rule: 2,000 ÷ 300 = <strong>6.67 sq ft (960 sq in)</strong> total NFA — <strong>480 sq in intake + 480 sq in exhaust</strong> (27 linear feet of 18 sq in/LF ridge vent).
+    </p>
+  </aside>
+
+  <%- adMidContent1() %>
+
+  <article class="ac-section">
+    <h2>Attic Ventilation Calculation Formula &amp; US Building Code Rules</h2>
+    <p>
+      Whether you use the <strong>GAF attic ventilation calculator</strong>, <strong>Owens Corning VentSure calculator</strong>, <strong>Lomanco</strong>, <strong>CertainTeed</strong>, or <strong>Air Vent</strong> guidelines, every US manufacturer and building inspector uses the exact same core math codified in <strong>IRC Section R806.2</strong>:
+    </p>
+    <div class="ac-formula">
+1/300 Balanced Rule:   Total NFA (sq ft) = Attic Floor Area (sq ft) ÷ 300
+1/150 Standard Rule:   Total NFA (sq ft) = Attic Floor Area (sq ft) ÷ 150
+Convert to Sq Inches:  Total NFA (sq in) = Total NFA (sq ft) × 144
+Balanced Split:        Exhaust NFA = Total NFA × 0.50   |   Intake NFA = Total NFA × 0.50
+Ridge Vent Length:     Linear Feet = ceil(Exhaust NFA (sq in) ÷ 18 sq in/LF)
+Power Attic Fan CFM:   Required CFM = Attic Sq Ft × 0.7  (× 1.20 for steep pitch ≥7/12 or dark roof)
+Whole-House Fan NFA:   Min Attic Exhaust NFA (sq ft) = Whole-House Fan CFM ÷ 750  (1 sq ft per 750 CFM)
+    </div>
+
+    <h3>IRC R806.2 vs. California (CBC / Title 24) vs. Florida Building Code (FBC)</h3>
+    <ul>
+      <li><strong>IRC R806.2 (National Baseline):</strong> Requires 1:150 total NFA by default, reducible to <strong>1:300</strong> when 40% to 50% of vent area sits in the upper attic (within 3 feet vertically of the ridge) and 50% to 60% sits at the eaves/soffits—plus a Class I or II vapor retarder on the warm-in-winter side in IECC Climate Zones 6, 7, and 8.</li>
+      <li><strong>California Building Code (CBC Section 1202.2 / R806.2 &amp; WUI):</strong> Uses the 1:150 default (1:300 balanced exception). In California Wildland-Urban Interface (WUI) fire zones—including much of Los Angeles and Southern California—Chapter 7A requires <strong>ember-resistant vents</strong> (1/16&quot; to 1/8&quot; corrosion-resistant mesh or Brandguard/Vulcan baffles), which reduces effective NFA per vent and often requires 15%–25% more vent units.</li>
+      <li><strong>Florida Building Code (FBC R806.2 &amp; HVHZ):</strong> Requires balanced 1:300 (or 1:150 unbalanced) ventilation using <strong>Miami-Dade NOA / Florida Product Approved</strong> ridge or off-ridge vents tested against wind-driven rain (TAS 100(A)) so hurricane winds do not force rain under the ridge cap.</li>
+      <li><strong>Vaulted &amp; Cathedral Ceilings (IRC R806.3):</strong> Every individual rafter bay is a separate mini-attic. You must maintain a continuous <strong>1-inch minimum unobstructed air channel</strong> (using foam rafter baffles / proper vents) from the soffit intake all the way to the ridge vent above the insulation.</li>
+      <li><strong>Never Mix Exhaust Types:</strong> Combining a continuous ridge vent with gable-end louvers or a powered attic fan short-circuits airflow—the ridge vent pulls fresh air sideways from the gable instead of drawing cool air up from the soffits, leaving the lower roof deck hot and stagnant.</li>
+    </ul>
+  </article>
+
+  <section class="ac-section">
+    <h2>Attic Ventilation Chart by Square Footage (1/300 Balanced &amp; 1/150 Code)</h2>
+    <p>
+      Quick-reference sizing table matching standard US attic sizes to exact NFA, ridge vent linear feet (18 sq in/LF), 50 sq in static box vents, continuous soffit strips (9 sq in/LF), and Home Ventilating Institute (HVI) power-fan CFM:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Attic Floor Area</th>
+            <th>1/300 Total NFA</th>
+            <th>50/50 Intake &amp; Exhaust</th>
+            <th>Ridge Vent (18 sq in/LF)</th>
+            <th>Box Vents (50 sq in ea)</th>
+            <th>Soffit Strip (9 sq in/LF)</th>
+            <th>1/150 Total NFA</th>
+            <th>Power Fan (0.7 CFM/ft²)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>800 sq ft</td><td>384 sq in (2.67 ft²)</td><td>192 / 192 sq in</td><td>11 lin ft</td><td>4 vents</td><td>22 lin ft</td><td>768 sq in</td><td>560 CFM</td></tr>
+          <tr><td>1,000 sq ft</td><td>480 sq in (3.33 ft²)</td><td>240 / 240 sq in</td><td>14 lin ft</td><td>5 vents</td><td>27 lin ft</td><td>960 sq in</td><td>700 CFM</td></tr>
+          <tr><td>1,200 sq ft</td><td>576 sq in (4.00 ft²)</td><td>288 / 288 sq in</td><td>16 lin ft</td><td>6 vents</td><td>32 lin ft</td><td>1,152 sq in</td><td>840 CFM</td></tr>
+          <tr><td>1,500 sq ft</td><td>720 sq in (5.00 ft²)</td><td>360 / 360 sq in</td><td>20 lin ft</td><td>8 vents</td><td>40 lin ft</td><td>1,440 sq in</td><td>1,050 CFM</td></tr>
+          <tr><td>1,800 sq ft</td><td>864 sq in (6.00 ft²)</td><td>432 / 432 sq in</td><td>24 lin ft</td><td>9 vents</td><td>48 lin ft</td><td>1,728 sq in</td><td>1,260 CFM</td></tr>
+          <tr><td><strong>2,000 sq ft</strong></td><td><strong>960 sq in (6.67 ft²)</strong></td><td><strong>480 / 480 sq in</strong></td><td><strong>27 lin ft</strong></td><td><strong>10 vents</strong></td><td><strong>54 lin ft</strong></td><td><strong>1,920 sq in</strong></td><td><strong>1,400 CFM</strong></td></tr>
+          <tr><td>2,500 sq ft</td><td>1,200 sq in (8.33 ft²)</td><td>600 / 600 sq in</td><td>34 lin ft</td><td>12 vents</td><td>67 lin ft</td><td>2,400 sq in</td><td>1,750 CFM</td></tr>
+          <tr><td>3,000 sq ft</td><td>1,440 sq in (10.00 ft²)</td><td>720 / 720 sq in</td><td>40 lin ft</td><td>15 vents</td><td>80 lin ft</td><td>2,880 sq in</td><td>2,100 CFM</td></tr>
+          <tr><td>4,000 sq ft</td><td>1,920 sq in (13.33 ft²)</td><td>960 / 960 sq in</td><td>54 lin ft</td><td>20 vents</td><td>107 lin ft</td><td>3,840 sq in</td><td>2,800 CFM</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Worked Attic Ventilation Examples (Passive Ridge vs. Whole-House Fan)</h2>
+    <div class="ac-ex-grid">
+      <div class="ac-ex-card">
+        <h3>Example 1: 2,100 sq ft Ranch Attic (Balanced Ridge &amp; Soffit System)</h3>
+        <p><strong>Code Math:</strong> With continuous eaves and a straight gable ridge, the house qualifies for the IRC 1/300 rule: 2,100 ÷ 300 = <strong>7.0 sq ft × 144 = 1,008 sq in total NFA</strong>.</p>
+        <p><strong>50/50 Balance:</strong> 504 sq in exhaust + 504 sq in intake. Using GAF Cobra Snow Country or Owens Corning VentSure ridge vent (18 sq in/LF): 504 ÷ 18 = <strong>28 linear feet of ridge vent</strong> (install across the full 48-ft ridge for aesthetics and extra buffer).</p>
+        <p><strong>Soffit Intake:</strong> 504 ÷ 9 sq in/LF = <strong>56 linear feet of continuous soffit vent</strong> (28 ft along the front eave and 28 ft along the back eave), plus rafter baffles at every truss bay so blown-in R-49 insulation never blocks airflow.</p>
+      </div>
+      <div class="ac-ex-card">
+        <h3>Example 2: California Home Adding a 3,000 CFM Whole-House Fan</h3>
+        <p><strong>The Pressure Trap:</strong> A 1,800 sq ft home only requires 864 sq in (6.0 sq ft) of passive NFA under 1/300—just 3.0 sq ft of exhaust. Turning on a 3,000 CFM QuietCool whole-house fan pushes massive air volume into the attic.</p>
+        <p><strong>Whole-House Fan Requirement:</strong> Manufacturers require <strong>1 sq ft of attic exhaust NFA per 750 CFM</strong> of fan capacity (3,000 ÷ 750 = <strong>4.0 sq ft = 576 sq in exhaust NFA</strong>, or 6.0 sq ft if using 1/500 CFM conservative sizing).</p>
+        <p><strong>Solution:</strong> Upgrade exhaust to at least <strong>32–48 linear feet of ridge vent</strong> or <strong>6 to 8 O'Hagin low-profile vents (96 sq in each)</strong> with WUI-compliant ember mesh so the attic never pressurizes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>How do you calculate attic ventilation using the 1/150 and 1/300 rules?</h3>
+        <p>Divide your horizontal attic floor square footage by 300 (if you have balanced high exhaust and low soffit intake) or by 150 (if unbalanced or lacking a ceiling vapor retarder in cold climates), then multiply by 144 to get square inches of Net Free Ventilation Area (NFA). Split that total 50/50 between low intake vents and high exhaust vents.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>What is Net Free Ventilation Area (NFVA / NFA) and how is it measured?</h3>
+        <p>Net Free Ventilation Area (NFA or NFVA) is the unobstructed open area of a vent after subtracting the airflow blockage caused by insect screens, louvers, and weather baffles. Always use the manufacturer's stamped NFA rating in square inches—not the gross physical opening size of the vent.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How many linear feet of ridge vent do I need for a 2,000 sq ft attic?</h3>
+        <p>Under the balanced 1/300 code rule, a 2,000 sq ft attic needs 960 sq in of total NFA (480 sq in exhaust + 480 sq in intake). Using standard shingle-over ridge vent rated at 18 sq in NFA per linear foot, divide 480 by 18 to get 27 linear feet of ridge vent minimum, paired with at least 480 sq in of soffit intake.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How do California (CBC) and Florida (FBC) attic ventilation codes differ from IRC R806.2?</h3>
+        <p>Both California (CBC) and Florida (FBC) adopt the same 1/150 default and 1/300 balanced exception as IRC R806.2, but add regional mandates: California WUI fire zones require ember-resistant 1/16&quot;–1/8&quot; mesh vents (Chapter 7A) and Title 24 compliance, while Florida High-Velocity Hurricane Zones require wind-driven-rain certified vents (Miami-Dade NOA / TAS 100A).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How do I calculate attic ventilation for a whole-house fan?</h3>
+        <p>Whole-house fan manufacturers (such as QuietCool) require at least 1 square foot (144 sq in) of unobstructed attic exhaust NFA for every 750 CFM of fan airflow—and many installers size to 1 sq ft per 500 CFM for quieter operation. For a 3,000 CFM fan, provide at least 4.0 sq ft (576 sq in) of dedicated attic exhaust NFA.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>Can I mix ridge vents with gable vents or a powered attic fan?</h3>
+        <p>No. Never install two different types of exhaust vents (such as ridge vents plus gable vents or a powered attic fan) on the same open attic cavity. Higher-elevation exhaust vents will pull outside air sideways through gable louvers instead of drawing cool air up from the lower soffits, short-circuiting attic cooling.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How do you calculate attic ventilation for a vaulted or cathedral ceiling?</h3>
+        <p>In a vented vaulted or cathedral ceiling, treat each individual rafter bay as an isolated attic space using the 1/300 balanced rule on that bay's horizontal footprint. Per IRC R806.3, you must install continuous soffit intake, continuous ridge exhaust, and a minimum 1-inch unobstructed air gap (rafter baffles) between the insulation and roof decking.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How many CFM do I need for a powered attic ventilation fan?</h3>
+        <p>Per Home Ventilating Institute (HVI) guidelines, multiply your attic floor square footage by 0.7 to find required fan CFM (providing 10 air changes per hour). Add 20% extra CFM if your roof has a steep pitch (7/12 or greater) or dark shingles, and ensure you provide 1 sq ft of intake NFA for every 300 CFM of powered fan exhaust.</p>
+      </div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Roofing, Sheathing &amp; Exterior Calculators</h2>
+    <div class="ac-related-grid">
+      <a class="ac-rel-link" href="/construction/roof-shingle-calculator">
+        <strong>Roof Shingle Bundle Calculator</strong>
+        <span>Calculate architectural shingles, ridge cap &amp; underlayment for roof upgrades.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/roof-pitch-calculator">
+        <strong>Roof Pitch &amp; Slope Calculator</strong>
+        <span>Check if your roof pitch exceeds 7/12 (triggers +20% ventilation CFM).</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/metal-roofing-calculator">
+        <strong>Metal Roofing Panel Calculator</strong>
+        <span>Size vented metal ridge closures and panels for metal roof attics.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/plywood-sheathing-calculator">
+        <strong>Plywood &amp; OSB Sheathing Calculator</strong>
+        <span>Estimate 4×8 roof deck sheathing and H-clips when replacing rotten decking.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/gutter-calculator">
+        <strong>Gutter Size &amp; Downspout Calculator</strong>
+        <span>Size 5&quot; vs 6&quot; K-style gutters along your vented soffit eaves.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rafter-calculator">
+        <strong>Roof Rafter Length Calculator</strong>
+        <span>Calculate rafter spans and vaulted ceiling bay lengths before installing baffles.</span>
+      </a>
+    </div>
+    <p class="ac-disclaimer">
+      <strong>Building Code Disclaimer:</strong> Calculations follow IRC Section R806.2/R806.3, CBC, FBC, and HVI guidelines. Always verify stamped Net Free Area (NFA) on product packaging and confirm local ember-mesh (CA WUI) or hurricane wind-driven-rain approvals (FL HVHZ) before cutting roof decking.
+    </p>
+  </section>
+</main>
+
+<script>
+(function () {
+  function calculate() {
+    var sqft = Math.max(100, parseFloat(document.getElementById('av-sqft').value) || 0);
+    var codeMode = document.getElementById('av-code').value;
+    var pitchMult = parseFloat(document.getElementById('av-pitch').value) || 1.0;
+    var whfCfm = Math.max(0, parseFloat(document.getElementById('av-whf').value) || 0);
+
+    var exhParts = document.getElementById('av-exhaust').value.split('|');
+    var exhType = exhParts[0];
+    var exhRating = parseFloat(exhParts[1]) || 18;
+
+    var intParts = document.getElementById('av-intake').value.split('|');
+    var intType = intParts[0];
+    var intRating = parseFloat(intParts[1]) || 9;
+
+    var divisor = (codeMode === '150') ? 150 : 300;
+    var nfa150SqIn = Math.ceil((sqft / 150) * 144);
+    var nfa300SqIn = Math.ceil((sqft / 300) * 144);
+
+    var baseNfaSqIn = Math.ceil((sqft / divisor) * 144);
+    // Whole-house fan requires 1 sq ft (144 sq in) of exhaust NFA per 750 CFM
+    var whfExhSqIn = whfCfm > 0 ? Math.ceil((whfCfm / 750) * 144) : 0;
+
+    var passiveHalf = Math.ceil(baseNfaSqIn / 2);
+    var reqExhSqIn = Math.max(passiveHalf, whfExhSqIn);
+    var reqIntSqIn = passiveHalf;
+    var totalNfaSqIn = reqExhSqIn + reqIntSqIn;
+    var totalNfaSqFt = totalNfaSqIn / 144;
+
+    var exhQty = Math.ceil(reqExhSqIn / exhRating);
+    var intQty = Math.ceil(reqIntSqIn / intRating);
+
+    var exhUnitLabel = (exhType === 'ridge' || exhType === 'ridge12')
+      ? (exhQty + ' lin ft Ridge Vent')
+      : (exhQty + ' Vents');
+    var intUnitLabel = (intType === 'eave56')
+      ? (intQty + ' Soffit Vents')
+      : (intQty + ' lin ft Soffit');
+
+    var powerCfm = Math.ceil((sqft * 0.7) * (pitchMult === 1.2 ? 1.2 : 1.0));
+    var powerIntakeSqIn = Math.ceil((powerCfm / 300) * 144);
+    var altBox = Math.ceil(reqExhSqIn / 50);
+    var altEave = Math.ceil(reqIntSqIn / 56);
+
+    document.getElementById('out-nfa').textContent =
+      totalNfaSqIn.toLocaleString('en-US') + ' sq in (' + totalNfaSqFt.toFixed(2) + ' sq ft)';
+    document.getElementById('out-sub').textContent =
+      (whfExhSqIn > passiveHalf
+        ? 'Exhaust upgraded to ' + reqExhSqIn.toLocaleString('en-US') + ' sq in for ' + whfCfm.toLocaleString('en-US') + ' CFM whole-house fan + ' + reqIntSqIn.toLocaleString('en-US') + ' sq in intake'
+        : 'Balanced 50/50 split: ' + reqIntSqIn.toLocaleString('en-US') + ' sq in Intake + ' + reqExhSqIn.toLocaleString('en-US') + ' sq in Exhaust (1/' + divisor + ' rule)');
+
+    var codeEl = document.getElementById('out-code');
+    if (whfExhSqIn > passiveHalf) {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'WHOLE-HOUSE FAN OVERRIDE: Your ' + whfCfm.toLocaleString('en-US') + ' CFM fan demands ' + whfExhSqIn.toLocaleString('en-US') + ' sq in (' + (whfExhSqIn / 144).toFixed(2) + ' sq ft) of dedicated attic exhaust NFA (1 sq ft per 750 CFM) to prevent attic pressurization.';
+    } else if (codeMode === 'cbc') {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'CALIFORNIA CBC / TITLE 24 NOTE: 1/300 allowed when 40%–50% of NFA is within 3 ft of ridge. In WUI fire zones (Chapter 7A), verify ember-resistant 1/16"–1/8" vent NFA ratings.';
+    } else if (codeMode === 'fbc') {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'FLORIDA FBC R806.2 NOTICE: Balanced 1/300 ventilation requires wind-driven-rain rated (TAS 100A / Miami-Dade NOA) ridge or off-ridge vents in hurricane wind zones.';
+    } else if (pitchMult === 1.15) {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'VAULTED / CATHEDRAL CEILING (IRC R806.3): Every rafter bay needs its own soffit-to-ridge path with a continuous 1-inch minimum air space above insulation using foam baffles.';
+    } else if (codeMode === '150') {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'IRC R806.2 1/150 CODE MINIMUM: Applies to unbalanced attics or cold Climate Zones 6–8 without a Class I/II ceiling vapor retarder. Never mix ridge vents with gable vents.';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'IRC R806.2 BALANCED SYSTEM: Place 40%–50% of NFA within 3 feet of the ridge and 50%–60% at the lower eaves/soffits. Never mix ridge vents with gable vents.';
+    }
+
+    document.getElementById('out-exh').textContent = exhUnitLabel;
+    document.getElementById('out-exh-note').textContent = reqExhSqIn.toLocaleString('en-US') + ' sq in NFA @ ' + exhRating + ' sq in/' + ((exhType === 'ridge' || exhType === 'ridge12') ? 'LF' : 'vent');
+    document.getElementById('out-int').textContent = intUnitLabel;
+    document.getElementById('out-int-note').textContent = reqIntSqIn.toLocaleString('en-US') + ' sq in NFA @ ' + intRating + ' sq in/' + (intType === 'eave56' ? 'vent' : 'LF');
+
+    document.getElementById('bd-150').textContent = nfa150SqIn.toLocaleString('en-US') + ' sq in (' + (nfa150SqIn / 144).toFixed(2) + ' sq ft)';
+    document.getElementById('bd-300').textContent = nfa300SqIn.toLocaleString('en-US') + ' sq in (' + (nfa300SqIn / 144).toFixed(2) + ' sq ft)';
+    document.getElementById('bd-cfm').textContent = powerCfm.toLocaleString('en-US') + ' CFM (+' + powerIntakeSqIn.toLocaleString('en-US') + ' sq in intake)';
+    document.getElementById('bd-whf').textContent = whfCfm > 0
+      ? (whfExhSqIn.toLocaleString('en-US') + ' sq in (' + (whfExhSqIn / 144).toFixed(2) + ' sq ft)')
+      : 'None entered (passive attic)';
+    document.getElementById('bd-box').textContent = altBox + ' box vent' + (altBox === 1 ? '' : 's') + ' (exhaust)';
+    document.getElementById('bd-eave').textContent = altEave + ' soffit vent' + (altEave === 1 ? '' : 's') + ' (intake)';
+  }
+
+  ['av-sqft', 'av-code', 'av-exhaust', 'av-intake', 'av-pitch', 'av-whf'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+
+  document.getElementById('av-calc-btn').addEventListener('click', calculate);
+  document.getElementById('av-reset-btn').addEventListener('click', function () {
+    document.getElementById('av-sqft').value = '2000';
+    document.getElementById('av-code').value = '300';
+    document.getElementById('av-exhaust').value = 'ridge|18';
+    document.getElementById('av-intake').value = 'cont9|9';
+    document.getElementById('av-pitch').value = '1.0';
+    document.getElementById('av-whf').value = '0';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

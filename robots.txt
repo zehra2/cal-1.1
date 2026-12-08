@@ -1,22 +1,13 @@
+# AmericaCalculator.com robots.txt
+# Off-niche and legacy academic routes use X-Robots-Tag + meta robots "noindex, nofollow"
+# so search engines can crawl and cleanly deindex them without "Indexed, though blocked" warnings.
+
 User-agent: *
 Allow: /
-Disallow: /math/
-Disallow: /technology/bottleneck-calculator
-Disallow: /business/ltv-cac-calculator
-Disallow: /business/automation-roi-calculator
-Disallow: /calculators/rref
-Disallow: /calculators/determinant
-Disallow: /calculators/inverse-matrix
-Disallow: /calculators/mixed-fraction
-Disallow: /calculators/partial-derivative
-Disallow: /calculators/differential-equation
 Disallow: /scripts/
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Googlebot-Image
-Allow: /
+Disallow: /src/
+Disallow: /views/
+Disallow: /.agent/
 
 User-agent: AdsBot-Google
 Allow: /

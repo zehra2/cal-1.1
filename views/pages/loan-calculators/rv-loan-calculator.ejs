@@ -1,7 +1,7 @@
 <%- include('../../partials/header') %>
 <style>
 /* ============================================================
-   PAGE B / SE
+   PAGE BASE
 ============================================================ */
 body { background: #f5f7fa; }
 
@@ -35,7 +35,7 @@ body { background: #f5f7fa; }
 .toc-related-list li a:hover { color: #1e3a8a; }
 
 /* ============================================================
-   M / IN CONTENT
+   MAIN CONTENT
 ============================================================ */
 .main-content { min-width: 0; }
 
@@ -105,7 +105,7 @@ body { background: #f5f7fa; }
 }
 .dp-warning.active { display: flex; gap: 0.5rem; align-items: flex-start; }
 
-/* AAAmortization bar */
+/* Amortization bar */
 .amort-title { font-size: 0.88rem; font-weight: 700; color: #334155; margin-bottom: 0.6rem; }
 .amort-bar { display: flex; height: 14px; border-radius: 20px; overflow: hidden; background: #e2e8f0; margin-bottom: 0.6rem; }
 .amort-p { background: #2563eb; transition: width 0.7s cubic-bezier(.4,0,.2,1); }
@@ -115,7 +115,7 @@ body { background: #f5f7fa; }
 .leg-dot { width: 11px; height: 11px; border-radius: 3px; }
 .dot-p { background: #2563eb; } .dot-i { background: #93c5fd; }
 
-/* AAAmortization Table Toggle */
+/* Amortization Table Toggle */
 .amort-table-section { border-top: 1px solid #f0f4fa; }
 .amort-toggle-btn {
   width: 100%; background: none; border: none; padding: 1rem 2rem; font-size: 0.9rem;
@@ -241,18 +241,18 @@ body { background: #f5f7fa; }
 <div class="sba-page-wrap">
 
   <!-- ════════════════════════════════════════
-       LEFT: T / BLE OF CONTENTS SIDEBAR
+       LEFT: TABLE OF CONTENTS SIDEBAR
   ════════════════════════════════════════ -->
   <aside class="toc-sidebar">
-    <div class="toc-sidebar-header">📋 In This / rticle</div>
+    <div class="toc-sidebar-header">📋 In This Article</div>
     <ul class="toc-list">
       <li><a href="#calculator" class="toc-active">RV Loan Calculator</a></li>
-      <li><a href="#quick&mdash;example>Common RV Payments</a></li>
+      <li><a href="#quick-examples">Common RV Payments</a></li>
       <li><a href="#how-to-calculate">How to Calculate Payments</a></li>
-      <li><a href="#down-payment">Down Payment & Trade&mdash;In</a></li>
-      <li><a href="#current&mdash;rate><%= currentYear %> RV Loan Rates</a></li>
-      <li><a href="#loan&mdash;term>10 vs 15 vs 20 Year Terms</a></li>
-      <li><a href="#taxes&mdash;fee>Taxes & Dealer Fees</a></li>
+      <li><a href="#down-payment">Down Payment & Trade-In</a></li>
+      <li><a href="#current-rates"><%= currentYear %> RV Loan Rates</a></li>
+      <li><a href="#loan-terms">10 vs 15 vs 20 Year Terms</a></li>
+      <li><a href="#taxes-fees">Taxes & Dealer Fees</a></li>
       <li><a href="#refinance">When to Refinance</a></li>
       <li><a href="#faq">Frequently Asked Questions</a></li>
     </ul>
@@ -267,26 +267,26 @@ body { background: #f5f7fa; }
   </aside>
 
   <!-- ════════════════════════════════════════
-       CENTER: M / IN CONTENT
+       CENTER: MAIN CONTENT
   ════════════════════════════════════════ -->
   <div class="main-content">
 
     <!-- HERO -->
     <div class="page-hero">
       <div class="breadcrumb">
-        <a href="<%= baseUrl %>/index.php">Home</a> º
+        <a href="<%= baseUrl %>/">Home</a> º
         <a href="<%= baseUrl %>/loan-calculators/">Finance</a> º
         RV Loan Calculator
       </div>
       <h1>RV Loan Calculator (<%= currentYear %>)</h1>
       <p class="hero-desc">
         Estimate your exact monthly payment for new and used RVs, motorhomes, and travel trailers.
-        Easily factor in your <strong>down payment</strong>, <strong>trade&mdash;in value</strong>, and
-        compare <strong>10, 15, and 20&mdash;year loan terms</strong>.
+        Easily factor in your <strong>down payment</strong>, <strong>trade-in value</strong>, and
+        compare <strong>10, 15, and 20-year loan terms</strong>.
       </p>
     </div>
 
-    <!-- ─── C / LCULATOR ────────────────────────────────── -->
+    <!-- ─── CALCULATOR ────────────────────────────────── -->
     <div class="calc-card" id="calculator">
       <div class="calc-inner">
 
@@ -294,12 +294,12 @@ body { background: #f5f7fa; }
         <div class="calc-form-panel">
           <div class="form-field">
             <label>RV Condition</label>
-            <div class="type-radio id="rv-cond&mdash;radio>
-              <label class="radio-pill active" data&mdash;rate&mdash;mod="0">
+            <div class="type-radios" id="rv-cond-radios">
+              <label class="radio-pill active" data-rate-mod="0">
                 <span>New RV</span>
                 <input type="radio" name="rv_cond" value="new" checked>
               </label>
-              <label class="radio-pill" data&mdash;rate&mdash;mod="1.5">
+              <label class="radio-pill" data-rate-mod="1.5">
                 <span>Used RV</span>
                 <input type="radio" name="rv_cond" value="used">
               </label>
@@ -308,17 +308,17 @@ body { background: #f5f7fa; }
           
           <div class="form-field">
             <label>Credit Score</label>
-            <div class="type-radio id="credit&mdash;radio>
-              <label class="radio-pill active" data&mdash;base&mdash;rate="7.5">
+            <div class="type-radios" id="credit-radios">
+              <label class="radio-pill active" data-base-rate="7.5">
                 <span>Excellent (750+)</span>
                 <input type="radio" name="credit_tier" value="excellent" checked>
               </label>
-              <label class="radio-pill" data&mdash;base&mdash;rate="9.5">
-                <span>Good (680&mdash;749)</span>
+              <label class="radio-pill" data-base-rate="9.5">
+                <span>Good (680–749)</span>
                 <input type="radio" name="credit_tier" value="good">
               </label>
-              <label class="radio-pill" data&mdash;base&mdash;rate="14.0">
-                <span>Fair (620&mdash;679)</span>
+              <label class="radio-pill" data-base-rate="14.0">
+                <span>Fair (620–679)</span>
                 <input type="radio" name="credit_tier" value="fair">
               </label>
             </div>
@@ -336,11 +336,11 @@ body { background: #f5f7fa; }
               <input type="number" id="down_payment" value="8500" min="0" step="500">
             </div>
             <div class="form-field">
-              <label for="trade_in">Trade&mdash;in Value ($)</label>
+              <label for="trade_in">Trade-in Value ($)</label>
               <input type="number" id="trade_in" value="0" min="0" step="500">
             </div>
           </div>
-          <div class="field-hint" style="margin-top:&mdash;0.5rem; margin-bottom: 1rem;">Total down payment: <span id="total_dp_pct_hint" style="font-weight:600">10%</span> (10&mdash;20% recommended)</div>
+          <div class="field-hint" style="margin-top:-0.5rem; margin-bottom: 1rem;">Total down payment: <span id="total_dp_pct_hint" style="font-weight:600">10%</span> (10–20% recommended)</div>
           
           <div class="form-row">
             <div class="form-field">
@@ -384,7 +384,7 @@ body { background: #f5f7fa; }
           <!-- Warning for low down payment -->
           <div class="dp-warning" id="dp-warning">
             <span>⚠️</span>
-            <span>Your total down payment/trade&mdash;in is below 10%. Since RVs depreciate rapidly, you may be instantly "underwater" on this loan.</span>
+            <span>Your total down payment/trade-in is below 10%. Since RVs depreciate rapidly, you may be instantly "underwater" on this loan.</span>
           </div>
 
           <!-- Amort Bar -->
@@ -405,10 +405,10 @@ body { background: #f5f7fa; }
         </div>
       </div>
 
-      <!-- AAAmortization Table -->
+      <!-- Amortization Table -->
       <div class="amort-table-section">
         <button class="amort-toggle-btn" id="amort-toggle">
-          <span>📊 Show Full AAAmortization Schedule</span>
+          <span>📊 Show Full Amortization Schedule</span>
           <span id="amort-icon">▾</span>
         </button>
         <div class="amort-table-wrap" id="amort-table-wrap">
@@ -426,15 +426,15 @@ body { background: #f5f7fa; }
           </table>
         </div>
       </div>
-    </div><!-- /calc&mdash;card -->
+    </div><!-- /calc-card -->
 
-    <!-- ─── QUICK EX / MPLES ────────────────────────────── -->
-    <section class="content-section" id="quick&mdash;example>
+    <!-- ─── QUICK EXAMPLES ────────────────────────────── -->
+    <section class="content-section" id="quick-examples">
       <h2>Common RV Loan Payments</h2>
       <p>
-        Not sure how much RV you can afford&mdash; Here are standard payments for various price points,
-        assuming a <strong>15% down payment</strong> and a <strong>15&mdash;year term at 8.0% APR</strong>. 
-        Click any card to auto&mdash;fill the calculator above.
+        Not sure how much RV you can afford? Here are standard payments for various price points,
+        assuming a <strong>15% down payment</strong> and a <strong>15-year term at 8.0% APR</strong>. 
+        Click any card to auto-fill the calculator above.
       </p>
       <div class="examples-grid">
         <div class="ex-card" onclick="fillCalc(25000, 3750, 15, 8.0)">
@@ -464,45 +464,45 @@ body { background: #f5f7fa; }
         </div>
         <div class="ex-card" onclick="fillCalc(350000, 52500, 20, 7.5)">
           <div class="ex-amount">$350K Diesel Pusher</div>
-          <div class="ex-detail">20&mdash;Year Term @ 7.5%</div>
+          <div class="ex-detail">20-Year Term @ 7.5%</div>
           <div class="ex-payment">$2,397 / mo</div>
         </div>
       </div>
     </section>
 
-    <!-- ─── HOW TO C / LCULATE ─────────────────────────── -->
+    <!-- ─── HOW TO CALCULATE ─────────────────────────── -->
     <section class="content-section" id="how-to-calculate">
       <h2>How to Calculate Your RV Loan Payment</h2>
       <p>
-        RV financing is unique. Unlike a standard 5&mdash;year car loan, an RV is treated as a recreational vehicle
+        RV financing is unique. Unlike a standard 5-year car loan, an RV is treated as a recreational vehicle
         or secondary residence. This allows lenders to stretch the payments over 10 to 20 years, making a 
-        six&mdash;figure motorhome affordable on a monthly basis. Here is how to use our calculator effectively:
+        six-figure motorhome affordable on a monthly basis. Here is how to use our calculator effectively:
       </p>
       <ol class="howto-list">
         <li>
           <strong>Determine the Total Purchase Price</strong>
-          <span>Don't just use the sticker price. Negotiate the final out&mdash;the&mdash;door price with the dealer,
+          <span>Don't just use the sticker price. Negotiate the final out-the-door price with the dealer,
           including any mandatory dealer prep fees.</span>
         </li>
         <li>
-          <strong>Subtract Down Payment and Trade&mdash;In</strong>
-          <span>Enter your cash down and the equity of your trade&mdash;in. The calculator combines these to find
+          <strong>Subtract Down Payment and Trade-In</strong>
+          <span>Enter your cash down and the equity of your trade-in. The calculator combines these to find
           your true <em>Financed Amount</em>. </span>
         </li>
         <li>
           <strong>Select Your Loan Term carefully</strong>
-          <span>While a 20&mdash;year RV loan calculator setting gives you the lowest monthly payment, it maximizes 
-          the interest you pay to the bank. A 10 or 15&mdash;year term is a much better balance of Affordability and equity.</span>
+          <span>While a 20-year RV loan calculator setting gives you the lowest monthly payment, it maximizes 
+          the interest you pay to the bank. A 10 or 15-year term is a much better balance of Affordability and equity.</span>
         </li>
         <li>
-          <strong>Check the AAAmortization Schedule</strong>
-          <span>Click the "Show Full AAAmortization Schedule" button to see exactly how much of your payment goes
+          <strong>Check the Amortization Schedule</strong>
+          <span>Click the "Show Full Amortization Schedule" button to see exactly how much of your payment goes
           to interest vs principal every month. This is critical if you plan to sell the RV before the loan is paid off.</span>
         </li>
       </ol>
     </section>
 
-    <!-- ─── DOWN P / YMENT ─────────────────────────────── -->
+    <!-- ─── DOWN PAYMENT ─────────────────────────────── -->
     <section class="content-section" id="down-payment">
       <h2>Why You Need a Down Payment (The Depreciation Factor)</h2>
       <p>
@@ -511,7 +511,7 @@ body { background: #f5f7fa; }
         more than just a lower payment&mdash;it's about protecting yourself from depreciation.
       </p>
       <p>
-        RVs depreciate rapidly, much like cars. A brand&mdash;new RV loses roughly 15% to 20% of its value the moment 
+        RVs depreciate rapidly, much like cars. A brand-new RV loses roughly 15% to 20% of its value the moment 
         you drive it off the lot. 
       </p>
       <ul>
@@ -519,12 +519,12 @@ body { background: #f5f7fa; }
         <li><strong>If you put 10% to 20% down:</strong> You absorb the initial depreciation hit with cash. Your loan balance stays below the actual market value of the camper.</li>
       </ul>
       <div class="info-box">
-        💡 <strong>Expert Tip:</strong> When using our <strong>used RV loan calculator</strong> mode, you can sometimes get away with a smaller down payment because the original owner already took the massive first&mdash;year depreciation hit. However, lenders still prefer 10% to mitigate their risk.
+        💡 <strong>Expert Tip:</strong> When using our <strong>used RV loan calculator</strong> mode, you can sometimes get away with a smaller down payment because the original owner already took the massive first-year depreciation hit. However, lenders still prefer 10% to mitigate their risk.
       </div>
     </section>
     
-    <!-- ─── CURRENT R / TES & CREDIT ────────────────────── -->
-    <section class="content-section" id="current&mdash;rate>
+    <!-- ─── CURRENT RATES & CREDIT ────────────────────── -->
+    <section class="content-section" id="current-rates">
       <h2><%= currentYear %> RV Loan Rates &amp; Credit Scores</h2>
       <p>
         RV interest rates are generally higher than auto loan rates. During tough economic times, recreational 
@@ -577,11 +577,11 @@ body { background: #f5f7fa; }
       </p>
     </section>
 
-    <!-- ─── LO / N TERMS ────────────────────────────────── -->
-    <section class="content-section" id="loan&mdash;term>
-      <h2>Comparing 10, 15, and 20&mdash;Year RV Loan Calculators</h2>
+    <!-- ─── LOAN TERMS ────────────────────────────────── -->
+    <section class="content-section" id="loan-terms">
+      <h2>Comparing 10, 15, and 20-Year RV Loan Calculators</h2>
       <p>
-        Choosing your term is a balancing act between affordable monthly payments and long&mdash;term interest waste. 
+        Choosing your term is a balancing act between affordable monthly payments and long-term interest waste. 
         Because you can finance an RV like a house, it's tempting to push the term to 20 years. Let's look at 
         a <strong>$75,000 financed balance at 8.5% APR</strong>:
       </p>
@@ -597,7 +597,7 @@ body { background: #f5f7fa; }
           <div class="ex-amount">15 Year Term</div>
           <div class="ex-payment">$738 / mo</div>
           <div class="ex-detail" style="margin-top:0.5rem; color:#dc2626; font-weight:600;">$57,963 Total Interest</div>
-          <div class="ex-pay-label">Sweet spot for mid&mdash;range RVs.</div>
+          <div class="ex-pay-label">Sweet spot for mid-range RVs.</div>
         </div>
         <div class="ex-card" style="cursor:default">
           <div class="ex-amount">20 Year Term</div>
@@ -608,13 +608,13 @@ body { background: #f5f7fa; }
       </div>
       
       <p>
-        <strong>The Takeaway:</strong> Extending from a 15&mdash;year rv loan calculator to a 20&mdash;year rv loan calculator 
+        <strong>The Takeaway:</strong> Extending from a 15-year rv loan calculator to a 20-year rv loan calculator 
         saves you only $88 a month, but costs you an extra <strong>$23,244 in interest</strong> over the life of the loan.
       </p>
     </section>
     
-    <!-- ─── T / XES & FEES ─────────────────────────────── -->
-    <section class="content-section" id="taxes&mdash;fee>
+    <!-- ─── TAXES & FEES ─────────────────────────────── -->
+    <section class="content-section" id="taxes-fees">
       <h2>Don't Forget Taxes and Dealer Fees</h2>
       <p>
         When using an <strong>rv loan calculator with tax</strong>, you need to remember that sales tax on a $100,000 
@@ -628,9 +628,9 @@ body { background: #f5f7fa; }
       </p>
     </section>
     
-    <!-- ─── REFIN / NCING ─────────────────────────────── -->
+    <!-- ─── REFINANCING ─────────────────────────────── -->
     <section class="content-section" id="refinance">
-      <h2>When Should You Use an RV Loan Refinance Calculator&mdash;</h2>
+      <h2>When Should You Use an RV Loan Refinance Calculator?</h2>
       <p>
         If you bought your RV through the dealer, you may have gotten a suboptimal interest rate. Dealers often mark up 
         the bank's rate to make a profit (the "dealer reserve"). 
@@ -641,7 +641,7 @@ body { background: #f5f7fa; }
       <ul>
         <li>Your credit score has jumped from "Fair" to "Good" or "Excellent" since you bought the camper.</li>
         <li>Federal interest rates have dropped, making cheaper money available at local credit unions.</li>
-        <li>You originally signed a 20&mdash;year loan to get into the RV, but your income has increased and you want to refinance to a 10&mdash;year term to pay it off aggressively.</li>
+        <li>You originally signed a 20-year loan to get into the RV, but your income has increased and you want to refinance to a 10-year term to pay it off aggressively.</li>
       </ul>
     </section>
 
@@ -650,73 +650,73 @@ body { background: #f5f7fa; }
       <h2>Frequently Asked Questions</h2>
 
       <div class="faq-item open">
-        <div class="faq-q">What is the average RV loan interest rate in <%= currentYear %>&mdash;</div>
+        <div class="faq-q">What is the average RV loan interest rate in <%= currentYear %>?</div>
         <div class="faq-a">Rates vary by credit tier. Excellent credit (750+) sees roughly 7.5%&ndash;8.5% APR on new RVs and 8.0%&ndash;9.5% on used. Good credit (680&ndash;749) runs 8.5%&ndash;11.0% new / 9.5%&ndash;12.0% used. Fair credit (620&ndash;679) runs 12.0%&ndash;16.0% new / 14.0%&ndash;18.0% used. Credit unions often beat dealer financing at every tier.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Can you get a 20&mdash;year loan on an RV&mdash;</div>
-        <div class="faq-a">Yes. Lenders commonly offer 20&mdash;year terms for RV loans, especially for high&mdash;dollar purchases like Class / motorhomes or luxury fifth wheels exceeding $50,000. However, paying interest for two decades means you will pay tens of thousands of dollars in interest, often exceeding the original value of the RV itself.</div>
+        <div class="faq-q">Can you get a 20-year loan on an RV?</div>
+        <div class="faq-a">Yes. Lenders commonly offer 20-year terms for RV loans, especially for high-dollar purchases like Class A motorhomes or luxury fifth wheels exceeding $50,000. However, paying interest for two decades means you will pay tens of thousands of dollars in interest, often exceeding the original value of the RV itself.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Is RV interest tax deductible&mdash;</div>
-        <div class="faq-a">Often, yes. If your RV has a dedicated sleeping area, cooking facilities, and a toilet, the IRS considers it a qualifying "second home." You can deduct the interest on an RV loan just like a home mortgage. The One Big Beautiful Bill / ct (2025) made the $750,000 combined mortgage&mdash;debt deduction limit permanent, so this treatment isn't set to expire. You must itemize on Schedule / to claim it &mdash; always consult a CP / to confirm your specific RV qualifies.</div>
+        <div class="faq-q">Is RV interest tax deductible?</div>
+        <div class="faq-a">Often, yes. If your RV has a dedicated sleeping area, cooking facilities, and a toilet, the IRS considers it a qualifying "second home." You can deduct the interest on an RV loan just like a home mortgage. The One Big Beautiful Bill Act (2025) made the $750,000 combined mortgage-debt deduction limit permanent, so this treatment isn't set to expire. You must itemize on Schedule A to claim it &mdash; always consult a CPA to confirm your specific RV qualifies.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">How much down payment do I need for an RV&mdash;</div>
+        <div class="faq-q">How much down payment do I need for an RV?</div>
         <div class="faq-a">Most lenders require a minimum of 10% down. However, 20% down is highly recommended because RVs depreciate rapidly (often 15%+ in the first year).</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Should I refinance my RV loan&mdash;</div>
+        <div class="faq-q">Should I refinance my RV loan?</div>
         <div class="faq-a">Consider an RV loan refinance if your credit score has improved significantly or if market rates have dropped by at least 1.0% since you bought the RV.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Is it hard to get approved for an RV loan&mdash;</div>
-        <div class="faq-a">It is harder to get approved for an RV than a car. Because it's a luxury item, lenders look for stronger credit scores (typically 680+), lower debt&mdash;to&mdash;income ratios, and solid employment history. A substantial down payment can significantly improve your approval odds.</div>
+        <div class="faq-q">Is it hard to get approved for an RV loan?</div>
+        <div class="faq-a">It is harder to get approved for an RV than a car. Because it's a luxury item, lenders look for stronger credit scores (typically 680+), lower debt-to-income ratios, and solid employment history. A substantial down payment can significantly improve your approval odds.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">What is the best RV loan calculator&mdash;</div>
-        <div class="faq-a">The best calculator is one that allows you to input your specific terms (10, 15, or 20 years), accounts for trade&mdash;ins and down payments, and provides a full month&mdash;by&mdash;month amortization schedule so you can see your true equity position at any point in the loan. Our free tool at the top of this page does all of this.</div>
+        <div class="faq-q">What is the best RV loan calculator?</div>
+        <div class="faq-a">The best calculator is one that allows you to input your specific terms (10, 15, or 20 years), accounts for trade-ins and down payments, and provides a full month-by-month amortization schedule so you can see your true equity position at any point in the loan. Our free tool at the top of this page does all of this.</div>
       </div>
       
       <div class="faq-item">
-        <div class="faq-q">Can I get a loan for a used RV&mdash;</div>
+        <div class="faq-q">Can I get a loan for a used RV?</div>
         <div class="faq-a">Yes, but there are restrictions. Most banks will not finance an RV that is older than 10 to 15 years. Furthermore, used RV loan interest rates are typically 1.0% to 2.0% higher than rates for brand new RVs.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Is financing an RV to live in full&mdash;time a bad idea&mdash;</div>
-        <div class="faq-a">It depends on the goal. Personal&mdash;finance community discussions often warn that financing an RV specifically to escape high rent can turn into a "poverty trap" if it delays building equity toward a home or other appreciating assets &mdash; an RV depreciates rather than appreciates, and full&mdash;time living adds ongoing costs (park/site fees, maintenance, insurance) that can rival apartment rent. It can work well as a deliberate lifestyle choice with a clear budget, but run the full numbers &mdash; loan payment plus these ongoing costs &mdash; before treating it as a rent&mdash;avoidance shortcut.</div>
+        <div class="faq-q">Is financing an RV to live in full-time a bad idea?</div>
+        <div class="faq-a">It depends on the goal. Personal-finance community discussions often warn that financing an RV specifically to escape high rent can turn into a "poverty trap" if it delays building equity toward a home or other appreciating assets &mdash; an RV depreciates rather than appreciates, and full-time living adds ongoing costs (park/site fees, maintenance, insurance) that can rival apartment rent. It can work well as a deliberate lifestyle choice with a clear budget, but run the full numbers &mdash; loan payment plus these ongoing costs &mdash; before treating it as a rent-avoidance shortcut.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">What other costs should I budget for besides the loan payment&mdash;</div>
-        <div class="faq-a">The loan payment is often the smallest ongoing cost. Budget for RV insurance (roughly $1,000&ndash;$3,000+/year depending on class and usage), routine maintenance and winterization, storage or campground/site fees if you're not full&mdash;timing, registration and inspection fees, and a repair fund &mdash; RV systems like plumbing, slide&mdash;outs, and generators are expensive to fix. Many new owners are surprised these add up to more than the monthly loan payment itself.</div>
+        <div class="faq-q">What other costs should I budget for besides the loan payment?</div>
+        <div class="faq-a">The loan payment is often the smallest ongoing cost. Budget for RV insurance (roughly $1,000&ndash;$3,000+/year depending on class and usage), routine maintenance and winterization, storage or campground/site fees if you're not full-timing, registration and inspection fees, and a repair fund &mdash; RV systems like plumbing, slide-outs, and generators are expensive to fix. Many new owners are surprised these add up to more than the monthly loan payment itself.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Personal loan vs. RV&mdash;specific loan &mdash; which is better&mdash;</div>
-        <div class="faq-a">A dedicated, usually secured RV loan typically offers a lower APR and a longer term (10&ndash;20 years) because the RV itself serves as collateral. An unsecured personal loan requires no collateral and funds faster, but rates are usually higher and terms cap around 5&ndash;7 years, making monthly payments much higher for the same amount. For RVs over roughly $20,000&ndash;$30,000, a secured RV loan is usually cheaper; a personal loan can make sense for a smaller, older, or high&mdash;mileage RV that a dedicated lender won't finance.</div>
+        <div class="faq-q">Personal loan vs. RV-specific loan &mdash; which is better?</div>
+        <div class="faq-a">A dedicated, usually secured RV loan typically offers a lower APR and a longer term (10&ndash;20 years) because the RV itself serves as collateral. An unsecured personal loan requires no collateral and funds faster, but rates are usually higher and terms cap around 5&ndash;7 years, making monthly payments much higher for the same amount. For RVs over roughly $20,000&ndash;$30,000, a secured RV loan is usually cheaper; a personal loan can make sense for a smaller, older, or high-mileage RV that a dedicated lender won't finance.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Can I use a HELOC or home equity loan instead of an RV loan&mdash;</div>
-        <div class="faq-a">Yes, and some owners with significant home equity do this to get a lower rate than a typical RV loan. The tradeoff is risk: your home &mdash; not the RV &mdash; becomes the collateral, so missed payments put your house at risk, not just the RV. A HELOC's variable rate can also rise over time. This route can save money for well&mdash;qualified borrowers with stable income, but it converts recreational debt into mortgage&mdash;secured debt, which is a bigger decision than it might first appear.</div>
+        <div class="faq-q">Can I use a HELOC or home equity loan instead of an RV loan?</div>
+        <div class="faq-a">Yes, and some owners with significant home equity do this to get a lower rate than a typical RV loan. The tradeoff is risk: your home &mdash; not the RV &mdash; becomes the collateral, so missed payments put your house at risk, not just the RV. A HELOC's variable rate can also rise over time. This route can save money for well-qualified borrowers with stable income, but it converts recreational debt into mortgage-secured debt, which is a bigger decision than it might first appear.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">What credit score do I need to get approved for an RV loan&mdash;</div>
-        <div class="faq-a">Most lenders want at least 660&ndash;680 for standard approval, with the best rates reserved for 750+. Some specialty RV lenders and credit unions will work with scores as low as 600&ndash;620, but expect a larger down payment requirement and a rate at the high end of the "Fair" tier (12%&ndash;18%+). Below 600, approval becomes difficult outside of dealer "buy&mdash;here&mdash;pay&mdash;here" financing, which typically carries the highest rates.</div>
+        <div class="faq-q">What credit score do I need to get approved for an RV loan?</div>
+        <div class="faq-a">Most lenders want at least 660&ndash;680 for standard approval, with the best rates reserved for 750+. Some specialty RV lenders and credit unions will work with scores as low as 600&ndash;620, but expect a larger down payment requirement and a rate at the high end of the "Fair" tier (12%&ndash;18%+). Below 600, approval becomes difficult outside of dealer "buy-here-pay-here" financing, which typically carries the highest rates.</div>
       </div>
 
     </section>
 
-  </div><!-- /main&mdash;content -->
+  </div><!-- /main-content -->
 
   <!-- ════════════════════════════════════════
        RIGHT SIDEBAR
@@ -727,7 +727,7 @@ body { background: #f5f7fa; }
     <div class="rates-widget">
       <div class="rates-widget-header">
         <div class="icon-row">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke&mdash;width="2.5"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
           <span class="rates-widget-title">Market Benchmark</span>
         </div>
         <div class="rates-widget-subtitle">Consumer lending base rate</div>
@@ -740,7 +740,7 @@ body { background: #f5f7fa; }
       <div class="rates-list" id="rates-list" style="display:none;">
         <div class="rate-row">
           <div><div class="rate-label">US Prime Rate</div><div class="rate-sublabel">Base for consumer loans</div></div>
-          <div style="text-align:right;"><div class="rate-value" id="rate-prime">&mdash;</div><div class="rate-change" id="rate-prime-chg">Live</div></div>
+          <div style="text-align:right;"><div class="rate-value" id="rate-prime">?</div><div class="rate-change" id="rate-prime-chg">Live</div></div>
         </div>
         <div class="rate-row" style="background:#eff6ff;">
           <div><div class="rate-label">Avg. RV Rate Spread</div><div class="rate-sublabel">Above Prime</div></div>
@@ -749,7 +749,7 @@ body { background: #f5f7fa; }
       </div>
       <div class="rates-footer">
         <a href="https://fred.stlouisfed.org/series/DAPRIME" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke&mdash;width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
           Check Prime Rate &rarr;
         </a>
       </div>
@@ -771,11 +771,11 @@ body { background: #f5f7fa; }
 
   </aside>
 
-</div><!-- /sba-page&mdash;wrap -->
+</div><!-- /sba-page-wrap -->
 
   <div style="max-width:1100px;margin:0 auto 32px;padding:0 20px;">
     <section style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px 22px;">
-      <p style="font-size:.84rem;color:#64748b;margin:0;line-height:1.6;"><strong>Editorial Note:</strong> This RV Loan Calculator is maintained by the / mericaCalculator.com editorial team with <%= currentYear %> RV loan rate data. Interest rates referenced from major US RV lenders and credit unions. Last updated: September <%= currentYear %>. Rates shown are estimates &mdash; actual rates depend on credit score, loan term, RV type, and lender. Consult your lender for an official loan quote.</p>
+      <p style="font-size:.84rem;color:#64748b;margin:0;line-height:1.6;"><strong>Editorial Note:</strong> This RV Loan Calculator is maintained by the AmericaCalculator.com editorial team with <%= currentYear %> RV loan rate data. Interest rates referenced from major US RV lenders and credit unions. Last updated: September <%= currentYear %>. Rates shown are estimates &mdash; actual rates depend on credit score, loan term, RV type, and lender. Consult your lender for an official loan quote.</p>
     </section>
   </div>
 </main>
@@ -789,29 +789,29 @@ document.addEventListener('DOMContentLoaded', function () {
   const inpTrade   = document.getElementById('trade_in');
   const inpRate    = document.getElementById('interest_rate');
   const inpTerm    = document.getElementById('loan_term');
-  const calcBtn    = document.getElementById('rv-calc&mdash;btn');
+  const calcBtn    = document.getElementById('rv-calc-btn');
 
   const resMonthly = document.getElementById('res_monthly');
   const resInterest= document.getElementById('res_interest');
   const resFinanced= document.getElementById('res_financed');
   const resTotal   = document.getElementById('res_total');
-  const resDesc    = document.getElementById('results&mdash;desc');
+  const resDesc    = document.getElementById('results-desc');
   const totalDpHint= document.getElementById('total_dp_pct_hint');
   
-  const dpWarning  = document.getElementById('dp&mdash;warning');
+  const dpWarning  = document.getElementById('dp-warning');
   
   const barP       = document.getElementById('bar_p');
   const barI       = document.getElementById('bar_i');
-  const amortTbody = document.getElementById('amort&mdash;tbody');
+  const amortTbody = document.getElementById('amort-tbody');
 
-  const fmtC = new Intl.NumberFormat('en&mdash;US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-  const fmtC2= new Intl.NumberFormat('en&mdash;US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+  const fmtC = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  const fmtC2= new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
 
   let userHasModifiedRate = false;
 
   /* ── TYPE & CREDIT PILLS ────────────── */
-  const condPills = document.querySelector / ll('#rv-cond&mdash;radios .radio&mdash;pill');
-  const credPills = document.querySelector / ll('#credit&mdash;radios .radio&mdash;pill');
+  const condPills = document.querySelectorAll('#rv-cond-radios .radio-pill');
+  const credPills = document.querySelectorAll('#credit-radios .radio-pill');
   
   function updateSuggestedRate() {
     if(userHasModifiedRate) return; // Don't override if user typed their own rate
@@ -820,11 +820,11 @@ document.addEventListener('DOMContentLoaded', function () {
     let modifier = 0;
     
     credPills.forEach(p => {
-      if(p.classList.contains('active')) baseRate = parseFloat(p.get / ttribute('data&mdash;base&mdash;rate'));
+      if(p.classList.contains('active')) baseRate = parseFloat(p.getAttribute('data-base-rate'));
     });
     
     condPills.forEach(p => {
-      if(p.classList.contains('active')) modifier = parseFloat(p.get / ttribute('data&mdash;rate&mdash;mod'));
+      if(p.classList.contains('active')) modifier = parseFloat(p.getAttribute('data-rate-mod'));
     });
     
     inpRate.value = (baseRate + modifier).toFixed(2);
@@ -862,7 +862,7 @@ document.addEventListener('DOMContentLoaded', function () {
   
   inpRate.addEventListener('input', () => { userHasModifiedRate = true; calculate(); });
 
-  /* ── C / LCULATE ──────────────────────── */
+  /* ── CALCULATE ──────────────────────── */
   function calculate() {
     const price = parseFloat(inpPrice.value) || 0;
     const down  = parseFloat(inpDown.value) || 0;
@@ -871,15 +871,15 @@ document.addEventListener('DOMContentLoaded', function () {
     const yrs   = parseFloat(inpTerm.value)  || 0;
 
     if (price <= 0 || rate <= 0 || yrs <= 0) {
-      resMonthly.textContent = '&mdash;&mdash;'; resInterest.textContent = '&mdash;&mdash;';
-      resFinanced.textContent = '&mdash;&mdash;'; resTotal.textContent = '&mdash;&mdash;'; return;
+      resMonthly.textContent = '—'; resInterest.textContent = '—';
+      resFinanced.textContent = '—'; resTotal.textContent = '—'; return;
     }
 
     const totalEquity = down + trade;
     const dpPct = (totalEquity / price) * 100;
     totalDpHint.textContent = dpPct.toFixed(1) + '%';
     
-    const P = price &mdash; totalEquity; // financed amount
+    const P = price - totalEquity; // financed amount
     
     if (P <= 0) {
       // Paid in full
@@ -893,9 +893,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const r = (rate / 100) / 12;
     const n = yrs * 12;
-    const M = P * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n) &mdash; 1);
+    const M = P * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n) - 1);
     const totalPaid = M * n;
-    const totalInt  = totalPaid &mdash; P;
+    const totalInt  = totalPaid - P;
 
     resMonthly.textContent  = fmtC.format(M);
     resInterest.textContent = fmtC.format(totalInt);
@@ -919,15 +919,15 @@ document.addEventListener('DOMContentLoaded', function () {
   function buildTable(P, r, n, M) {
     let bal = P, rows = '';
     for (let mo = 1; mo <= n; mo++) {
-      const i / mt = bal * r;
-      const p / mt = M &mdash; i / mt;
-      bal &mdash;= p / mt;
+      const iAmt = bal * r;
+      const pAmt = M - iAmt;
+      bal -= pAmt;
       if (bal < 0) bal = 0;
       rows += `<tr>
         <td>${mo}</td>
         <td>${fmtC2.format(M)}</td>
-        <td class="pc">${fmtC2.format(p / mt)}</td>
-        <td class="ic">${fmtC2.format(i / mt)}</td>
+        <td class="pc">${fmtC2.format(pAmt)}</td>
+        <td class="ic">${fmtC2.format(iAmt)}</td>
         <td>${fmtC2.format(bal)}</td>
       </tr>`;
     }
@@ -938,21 +938,21 @@ document.addEventListener('DOMContentLoaded', function () {
   [inpPrice, inpDown, inpTrade, inpTerm].forEach(el => el.addEventListener('input', calculate));
   calculate();
 
-  /* ── AMORTIZ / TION TOGGLE ────────────── */
-  const toggle = document.getElementById('amort&mdash;toggle');
-  const wrap   = document.getElementById('amort&mdash;table&mdash;wrap');
-  const icon   = document.getElementById('amort&mdash;icon');
+  /* ── AMORTIZATION TOGGLE ────────────── */
+  const toggle = document.getElementById('amort-toggle');
+  const wrap   = document.getElementById('amort-table-wrap');
+  const icon   = document.getElementById('amort-icon');
   toggle.addEventListener('click', function () {
     const open = wrap.classList.toggle('open');
-    icon.textContent = open &mdash; 'â&ndash;²' : '▾';
-    toggle.querySelector('span').textContent = open &mdash; '📊 Hide AAAmortization Schedule' : '📊 Show Full AAAmortization Schedule';
+    icon.textContent = open ? '▴' : '▾';
+    toggle.querySelector('span').textContent = open ? '📊 Hide Amortization Schedule' : '📊 Show Full Amortization Schedule';
   });
 
-  /* ── TOC / CTIVE SCROLL HIGHLIGHT ───── */
-  const tocLinks = document.querySelector / ll('.toc&mdash;list a');
+  /* ── TOC ACTIVE SCROLL HIGHLIGHT ───── */
+  const tocLinks = document.querySelectorAll('.toc-list a');
   const sections = [];
   tocLinks.forEach(link => {
-    const id = link.get / ttribute('href').replace('#','');
+    const id = link.getAttribute('href').replace('#','');
     const sec = document.getElementById(id);
     if (sec) sections.push({ link, sec });
   });
@@ -960,30 +960,30 @@ document.addEventListener('DOMContentLoaded', function () {
     const y = window.scrollY + 130;
     let active = sections[0];
     sections.forEach(s => { if(s.sec.getBoundingClientRect().top + window.scrollY <= y) active = s; });
-    tocLinks.forEach(l => l.classList.remove('toc&mdash;active'));
-    if (active) active.link.classList.add('toc&mdash;active');
+    tocLinks.forEach(l => l.classList.remove('toc-active'));
+    if (active) active.link.classList.add('toc-active');
   }
   window.addEventListener('scroll', updateTOC, { passive: true });
   updateTOC();
 
   /* ── FAQ ACCORDION ──────────────────── */
-  document.querySelector / ll('.faq&mdash;q').forEach(q => {
+  document.querySelectorAll('.faq-q').forEach(q => {
     q.addEventListener('click', function () {
-      const item = this.closest('.faq&mdash;item');
+      const item = this.closest('.faq-item');
       const wasOpen = item.classList.contains('open');
-      document.querySelector / ll('.faq&mdash;item').forEach(i => i.classList.remove('open'));
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
       if (!wasOpen) item.classList.add('open');
     });
   });
 
-  /* ── LIVE R / TES (FRED / PI) ──────────── */
+  /* ── LIVE RATES (FRED API) ──────────── */
   async function fetchFred(series) {
     try {
-      const url = `https://fred.stlouisfed.org/graph/fredgraph.csv&mdash;id=${series}&limit=5&sort_order=desc`;
+      const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${series}&limit=5&sort_order=desc`;
       const res  = await fetch(url, { signal: AbortSignal.timeout(7000) });
       if (!res.ok) throw new Error('bad');
       const txt  = await res.text();
-      const rows = txt.trim().split('\n').filter(l => !l.startsWith('D / TE'));
+      const rows = txt.trim().split('\n').filter(l => !l.startsWith('DATE'));
       for (const row of rows) {
         const parts = row.split(',');
         if (parts[1] && parts[1] !== '.') return { value: parseFloat(parts[1]), date: parts[0] };
@@ -995,24 +995,24 @@ document.addEventListener('DOMContentLoaded', function () {
   async function loadRates() {
     try {
       const prime = await fetchFred('DAPRIME');
-      document.getElementById('rates&mdash;loading').style.display = 'none';
-      document.getElementById('rates&mdash;list').style.display   = 'block';
-      const today = new Date().toLocaleDateString('en&mdash;US',{month:'short',day:'numeric',year:'numeric'});
-      document.getElementById('rates&mdash;last&mdash;updated').textContent = `Updated: ${today}`;
+      document.getElementById('rates-loading').style.display = 'none';
+      document.getElementById('rates-list').style.display   = 'block';
+      const today = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+      document.getElementById('rates-last-updated').textContent = `Updated: ${today}`;
       
-      if (prime) document.getElementById('rate&mdash;prime').textContent = prime.value.toFixed(2) + '%';
+      if (prime) document.getElementById('rate-prime').textContent = prime.value.toFixed(2) + '%';
     } catch {
-      document.getElementById('rates&mdash;loading').style.display = 'none';
-      document.getElementById('rates&mdash;list').style.display   = 'block';
-      document.getElementById('rate&mdash;prime').textContent  = '8.50%';
-      document.getElementById('rates&mdash;last&mdash;updated').textContent = 'Live fetch failed';
+      document.getElementById('rates-loading').style.display = 'none';
+      document.getElementById('rates-list').style.display   = 'block';
+      document.getElementById('rate-prime').textContent  = '8.50%';
+      document.getElementById('rates-last-updated').textContent = 'Live fetch failed';
     }
   }
   loadRates();
 
 });
 
-/* ── QUICK EX / MPLE C / RDS ── */
+/* ── QUICK EXAMPLE CARDS ── */
 function fillCalc(price, dp, term, rate) {
   document.getElementById('rv_price').value = price;
   document.getElementById('down_payment').value = dp;

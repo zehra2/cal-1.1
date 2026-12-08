@@ -1,0 +1,425 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Wall Stud Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Wall Stud &amp; Framing Lumber Calculator — 16" / 24" O.C., Plates &amp; Corners (IRC R602.3)</h1>
+    <p class="ac-lead">
+      Estimate exact 2×4 or 2×6 framing studs, IRC R602.3 double top and single bottom plates, exterior corners, interior T-intersections, door/window king and jack studs, 4×8 sheathing sheets, and 2026 US lumber cost.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Wall Stud Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="ws-len">Total Wall Length (feet)</label>
+            <input type="number" id="ws-len" value="40" min="2" max="5000" step="1">
+            <div class="ac-hint">Sum all walls of the same framing size &amp; height</div>
+          </div>
+          <div class="ac-field">
+            <label for="ws-ht">Wall Height (Standard Pre-Cut)</label>
+            <select id="ws-ht">
+              <option value="8" selected>8 ft Wall (92-5/8" pre-cut studs)</option>
+              <option value="9">9 ft Wall (104-5/8" pre-cut studs)</option>
+              <option value="10">10 ft Wall (116-5/8" pre-cut studs)</option>
+              <option value="12">12 ft Wall (144" full lumber)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="ws-size">Framing Lumber Size</label>
+            <select id="ws-size">
+              <option value="2x4" selected>2×4 SPF (Interior / Standard)</option>
+              <option value="2x6">2×6 SPF (Exterior Load-Bearing / R-21)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="ws-space">Stud Spacing (On Center)</label>
+            <select id="ws-space">
+              <option value="16" selected>16 inches O.C. (Standard US Code)</option>
+              <option value="24">24 inches O.C. (Advanced / Partition)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="ws-corners">Exterior Corners (3 studs ea)</label>
+            <input type="number" id="ws-corners" value="2" min="0" max="50" step="1">
+          </div>
+          <div class="ac-field">
+            <label for="ws-tees">Interior T-Intersections (2 studs ea)</label>
+            <input type="number" id="ws-tees" value="1" min="0" max="50" step="1">
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="ws-open">Doors &amp; Windows (Openings)</label>
+            <input type="number" id="ws-open" value="2" min="0" max="100" step="1">
+            <div class="ac-hint">Adds ~4 studs/opening (king + jack + cripple allowance)</div>
+          </div>
+          <div class="ac-field">
+            <label for="ws-waste">Cull &amp; Cut Waste (%)</label>
+            <select id="ws-waste">
+              <option value="5">5% — Tight Takeoff</option>
+              <option value="10" selected>10% — Standard Contractor Waste</option>
+              <option value="15">15% — Heavy Cull / Crooked Stock</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-field">
+          <label for="ws-price">Price per Stud ($ — 2026 US Retail)</label>
+          <input type="number" id="ws-price" value="4.25" min="1" max="50" step="0.25">
+          <div class="ac-hint">2026 average: 2×4×8 = $3.50–$5.50 | 2×6×8 = $6.00–$9.00</div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="ws-calc-btn">Calculate Framing</button>
+          <button type="button" class="ac-btn-reset" id="ws-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Total Wall Studs to Order</div>
+          <div class="ac-kpi-value" id="out-studs">—</div>
+          <div class="ac-kpi-sub" id="out-sub">Calculating field studs, corners, and openings...</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Plate Boards (12-ft Stock)</div>
+            <div class="val" id="out-plates">—</div>
+            <div class="note" id="out-plate-lf">IRC double top + single bottom plate</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. Framing Lumber Cost</div>
+            <div class="val" id="out-cost">—</div>
+            <div class="note" id="out-cost-note">Studs + plates (excl. headers &amp; OSB)</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>IRC R602.3 Wall Framing Takeoff Breakdown</h3>
+          <div class="ac-brow"><span>Field Studs (On-Center Layout)</span><strong id="bd-field">—</strong></div>
+          <div class="ac-brow"><span>Corners &amp; T-Intersections</span><strong id="bd-ct">—</strong></div>
+          <div class="ac-brow"><span>Opening Framing (King / Jack / Cripples)</span><strong id="bd-open">—</strong></div>
+          <div class="ac-brow"><span>4×8 Sheathing or Drywall Sheets (1 Side)</span><strong id="bd-sheets">—</strong></div>
+          <div class="ac-brow"><span>Recommended Pre-Cut Stud Length</span><strong id="bd-precut">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How US Wall Studs &amp; Plates Are Calculated (IRC R602.3)</h2>
+    <p>
+      Professional framers never estimate walls by dividing length by 16 inches alone—that formula consistently shorts a job by 15% to 25% once corners, partition nailers, and door/window trimmers are framed. A true contractor framing takeoff sums field studs, corners, intersections, openings, and three full horizontal plates:
+    </p>
+    <div class="ac-formula">
+Field Studs         = ceil((Wall Length_ft × 12) ÷ Spacing_in) + 1
+Corner &amp; T Studs    = (Exterior Corners × 3) + (T-Intersections × 2)
+Opening Allowance   = Openings × 4  (2 king studs + 2 jack/cripple studs)
+Total Studs         = ceil((Field + Corners/T + Openings) × (1 + Waste% ÷ 100))
+
+Plate Linear Feet   = Wall Length_ft × 3 × 1.10  (1 bottom + 2 top plates + 10% lap/waste)
+12-ft Plate Boards  = ceil(Plate Linear Feet ÷ 12)
+4×8 Wall Sheets     = ceil((Wall Length_ft × Wall Height_ft) ÷ 32 × 1.08)
+    </div>
+    <h3>Essential US Framing Code &amp; Jobsite Practices</h3>
+    <ul>
+      <li><strong>Why Pre-Cut 8-Foot Studs Measure 92-5/8 Inches:</strong> Adding one 1-1/2" bottom plate plus two 1-1/2" top plates equals 4-1/2 inches. Combined with a <strong>92-5/8"</strong> pre-cut stud, total rough wall height is <strong>97-1/8"</strong>—leaving room for 1/2" ceiling drywall, two full 48" wall drywall sheets horizontally, and a 5/8" floor clearance gap.</li>
+      <li><strong>Use Pressure-Treated Bottom Plates on Concrete:</strong> Under IRC R317.1, any bottom sill plate resting directly on a concrete slab or foundation wall must be preservative-treated lumber (or naturally durable cedar/redwood) separated by a foam sill sealer gasket.</li>
+      <li><strong>California 3-Stud Corners Save Energy:</strong> Building exterior corners with an L-shaped 3-stud California corner leaves the corner cavity open from the inside so insulation batts can reach all the way to the exterior sheathing without thermal bridging.</li>
+      <li><strong>Header Sizing Is Separate:</strong> Standard 3-foot residential doors in non-bearing walls use simple 2×4 headers, while load-bearing garage doors and wide windows require engineered double 2×8, 2×10, 2×12, or LVL headers per IRC Table R602.7.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>Quick-Reference Wall Framing Takeoff Table (8 ft Walls + 10% Waste)</h2>
+    <p>
+      Estimated stud counts (including 2 corners, 1–2 openings, and 10% waste), 3-plate linear footage, and 4×8 sheathing/drywall sheet counts for common US wall runs:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Wall Length</th>
+            <th>Typical Project</th>
+            <th>16" O.C. Studs (+10%)</th>
+            <th>24" O.C. Studs (+10%)</th>
+            <th>Plate Linear Ft (×3)</th>
+            <th>12-ft Plate Boards</th>
+            <th>4×8 Sheets (1 Side)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>10 ft</strong></td><td>Closet / Short Partition</td><td>14 studs</td><td>11 studs</td><td>33 lin ft</td><td>3 boards</td><td>3 sheets</td></tr>
+          <tr><td><strong>16 ft</strong></td><td>Single Bedroom Wall</td><td>21 studs</td><td>16 studs</td><td>53 lin ft</td><td>5 boards</td><td>5 sheets</td></tr>
+          <tr><td><strong>20 ft</strong></td><td>Basement Partition Wall</td><td>25 studs</td><td>19 studs</td><td>66 lin ft</td><td>6 boards</td><td>6 sheets</td></tr>
+          <tr><td><strong>32 ft</strong></td><td>12×20 Shed Side Walls</td><td>38 studs</td><td>28 studs</td><td>106 lin ft</td><td>9 boards</td><td>9 sheets</td></tr>
+          <tr><td><strong>40 ft</strong></td><td>Standard Exterior Wall</td><td>47 studs</td><td>34 studs</td><td>132 lin ft</td><td>11 boards</td><td>11 sheets</td></tr>
+          <tr><td><strong>64 ft</strong></td><td>16×16 Room Addition</td><td>72 studs</td><td>52 studs</td><td>211 lin ft</td><td>18 boards</td><td>18 sheets</td></tr>
+          <tr><td><strong>96 ft</strong></td><td>24×24 Two-Car Garage</td><td>106 studs</td><td>76 studs</td><td>317 lin ft</td><td>27 boards</td><td>26 sheets</td></tr>
+          <tr><td><strong>140 ft</strong></td><td>30×40 Detached Shop</td><td>150 studs</td><td>106 studs</td><td>462 lin ft</td><td>39 boards</td><td>38 sheets</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Wall Framing Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 24×24 ft Detached Garage (2×6 Exterior @ 16" O.C.)</h3>
+        <p>
+          Perimeter = 96 linear feet of 9-foot exterior walls (104-5/8" studs), 4 exterior corners, 0 T-intersections, and 4 openings (2 garage doors, 1 entry door, 1 window) with 10% waste.
+        </p>
+        <ul>
+          <li><strong>Field Studs:</strong> ceil(96 × 12 ÷ 16) + 1 = <strong>73 field studs</strong></li>
+          <li><strong>Corners + Openings:</strong> (4 × 3) + (4 × 4) = 28 → (73 + 28) × 1.10 = <strong>112 total 2×6 studs</strong></li>
+          <li><strong>Plates (96 × 3 × 1.10):</strong> 317 lin ft → <strong>27 twelve-foot 2×6 plates</strong> (8 PT bottom + 19 SPF top)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 20-Foot Basement Partition Wall (2×4 @ 16" O.C.)</h3>
+        <p>
+          Framing an 8-foot non-load-bearing interior basement divider with 1 doorway, 1 T-intersection, and 0 exterior corners over a concrete floor slab.
+        </p>
+        <ul>
+          <li><strong>Field + Framing:</strong> 16 field + 2 tee + 4 door = 22 × 1.10 = <strong>25 pre-cut 92-5/8" 2×4 studs</strong></li>
+          <li><strong>Plates:</strong> 20 × 3 × 1.10 = 66 lin ft → <strong>2 PT 2×4×10 bottom plates + 4 SPF 2×4×10 top plates</strong></li>
+          <li><strong>2026 Material Cost (@ $4.25/stud):</strong> <strong>~$145</strong> in framing lumber + 11 sheets 1/2" drywall (both sides)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Wall Stud Framing</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many studs do I need per 100 linear feet of wall at 16" O.C.?</h3>
+        <p>As a quick US framer's rule of thumb, plan on roughly <strong>1 stud per linear foot of wall</strong> at 16 inches on center—meaning about <strong>100 to 110 studs per 100 feet</strong> once corners, window/door trimmers, and 10% waste are included (field layout alone is 76 studs).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. Why are 8-foot pre-cut wall studs 92-5/8 inches long instead of 96 inches?</h3>
+        <p>A standard wall has three 1-1/2-inch horizontal plates (one bottom + two top = 4-1/2 inches). Adding 92-5/8" + 4-1/2" yields <strong>97-1/8 inches</strong>, allowing two horizontal 4-foot drywall sheets (96") plus 1/2" ceiling sheetrock and floor gap without trimming full sheets.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. When should I use 2×6 studs instead of 2×4 studs?</h3>
+        <p>Use <strong>2×6 framing</strong> for exterior load-bearing walls in modern US climate zones requiring R-19 or R-21 cavity insulation, multi-story walls, or walls taller than 10 feet. Use <strong>2×4 framing</strong> for interior partitions and non-bearing basement walls.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. Is 16" or 24" on-center stud spacing better?</h3>
+        <p><strong>16" O.C.</strong> is the US residential standard for stiff walls, tiled bathrooms, and load-bearing walls. <strong>24" O.C.</strong> cuts stud count by ~25% and reduces thermal bridging in advanced framing, but requires 5/8" drywall (to prevent wave/sag) and aligned roof trusses.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. Do I always need a double top plate on interior walls?</h3>
+        <p>IRC R602.3 requires a <strong>double top plate</strong> on load-bearing walls and wherever intersecting walls lap-tie together. Non-load-bearing basement partitions that sit strictly under floor joists can use a single top plate if local building code allows.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Estimates follow standard IRC R602.3 wood-frame conventions for planning purposes. Always size structural headers, shear panels, and hurricane hold-downs per your approved permit drawings and local building department.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Framing, Roofing &amp; Construction Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/board-foot-calculator">
+        <strong>Board Foot Calculator</strong>
+        <span>Convert framing and hardwood orders into board feet &amp; cost.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rafter-calculator">
+        <strong>Roof Rafter Length Calculator</strong>
+        <span>Calculate common roof rafters, pitch multipliers &amp; birdsmouths.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/stair-calculator">
+        <strong>Stair Stringer Calculator</strong>
+        <span>Layout IRC-compliant interior and deck stair stringers.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/linear-feet-calculator">
+        <strong>Linear Feet Calculator</strong>
+        <span>Calculate trim, baseboard, and plate linear footage totals.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size the concrete foundation footing under load-bearing walls.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/home-addition-cost-calculator">
+        <strong>Home Addition Cost Calculator</strong>
+        <span>Estimate full room addition framing, MEP, and finish budgets.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  var PRECUT = {
+    8: '92-5/8" pre-cut (8 ft finished ceiling)',
+    9: '104-5/8" pre-cut (9 ft finished ceiling)',
+    10: '116-5/8" pre-cut (10 ft finished ceiling)',
+    12: '144" (12 ft stock cut to 139-1/2")'
+  };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  document.getElementById('ws-size').addEventListener('change', function (e) {
+    var sz = e.target.value;
+    document.getElementById('ws-price').value = sz === '2x6' ? '7.25' : '4.25';
+    calculate();
+  });
+
+  function calculate() {
+    var len = num('ws-len');
+    var ht = parseInt(document.getElementById('ws-ht').value, 10) || 8;
+    var sz = document.getElementById('ws-size').value;
+    var space = parseInt(document.getElementById('ws-space').value, 10) || 16;
+    var corners = Math.round(num('ws-corners'));
+    var tees = Math.round(num('ws-tees'));
+    var openings = Math.round(num('ws-open'));
+    var waste = num('ws-waste');
+    var studPrice = num('ws-price');
+
+    var fieldStuds = Math.ceil((len * 12) / space) + 1;
+    var ctStuds = (corners * 3) + (tees * 2);
+    var openStuds = openings * 4;
+    var netStuds = fieldStuds + ctStuds + openStuds;
+    var totalStuds = Math.ceil(netStuds * (1 + waste / 100));
+
+    var plateLf = len * 3 * 1.10;
+    var plateBoards12 = Math.ceil(plateLf / 12);
+    var platePrice12 = studPrice * 1.55; // 12-ft plate vs 8-ft stud ratio
+    var totalCost = (totalStuds * studPrice) + (plateBoards12 * platePrice12);
+    var sheets = Math.ceil(((len * ht) / 32) * 1.08);
+
+    document.getElementById('out-studs').textContent = totalStuds.toLocaleString('en-US') + ' Studs';
+    document.getElementById('out-sub').textContent =
+      sz + ' @ ' + space + '" O.C. (' + netStuds + ' net + ' + waste + '% waste)';
+    document.getElementById('out-plates').textContent = plateBoards12.toLocaleString('en-US') + ' Boards';
+    document.getElementById('out-plate-lf').textContent = Math.ceil(plateLf).toLocaleString('en-US') + ' lin ft (1 bottom + 2 top plates)';
+    document.getElementById('out-cost').textContent = '$' + Math.round(totalCost).toLocaleString('en-US');
+    document.getElementById('out-cost-note').textContent =
+      totalStuds + ' studs + ' + plateBoards12 + ' twelve-foot plates';
+
+    document.getElementById('bd-field').textContent = fieldStuds + ' studs (' + len + ' ft @ ' + space + '" O.C.)';
+    document.getElementById('bd-ct').textContent = ctStuds + ' studs (' + corners + ' corners, ' + tees + ' tees)';
+    document.getElementById('bd-open').textContent = openStuds + ' studs (' + openings + ' openings × 4)';
+    document.getElementById('bd-sheets').textContent = sheets + ' sheets (4×8 OSB / drywall, 1 side)';
+    document.getElementById('bd-precut').textContent = PRECUT[ht] || (ht + ' ft stock');
+  }
+
+  ['ws-len', 'ws-ht', 'ws-space', 'ws-corners', 'ws-tees', 'ws-open', 'ws-waste', 'ws-price'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('ws-calc-btn').addEventListener('click', calculate);
+  document.getElementById('ws-reset-btn').addEventListener('click', function () {
+    document.getElementById('ws-len').value = '40';
+    document.getElementById('ws-ht').value = '8';
+    document.getElementById('ws-size').value = '2x4';
+    document.getElementById('ws-space').value = '16';
+    document.getElementById('ws-corners').value = '2';
+    document.getElementById('ws-tees').value = '1';
+    document.getElementById('ws-open').value = '2';
+    document.getElementById('ws-waste').value = '10';
+    document.getElementById('ws-price').value = '4.25';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

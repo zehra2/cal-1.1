@@ -1,0 +1,415 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Gravel &amp; Crushed Stone Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Gravel &amp; Crushed Stone Calculator — Tons, Cubic Yards &amp; Delivered Cost (US Imperial)</h1>
+    <p class="ac-lead">
+      Calculate exact short tons (2,000 lbs), cubic yards, dump truck loads, 50 lb bag equivalents, and 2026 delivered material cost for #57 crushed stone, road base (crusher run), pea gravel, and river rock across driveways, walkways, French drains, and concrete slab subbases.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Gravel and Crushed Stone Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="gv-len">Project Length (feet)</label>
+            <input type="number" id="gv-len" value="50" min="1" max="5000" step="0.5">
+            <div class="ac-hint">Standard residential driveway: 40–100 ft</div>
+          </div>
+          <div class="ac-field">
+            <label for="gv-wid">Project Width (feet)</label>
+            <input type="number" id="gv-wid" value="12" min="1" max="1000" step="0.5">
+            <div class="ac-hint">Single-car: 10–12 ft; two-car: 20–24 ft</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="gv-depth">Compacted Depth (inches)</label>
+            <input type="number" id="gv-depth" value="4" min="0.5" max="48" step="0.5">
+            <div class="ac-hint">Walkway: 2–3"; driveway / slab base: 4–6"</div>
+          </div>
+          <div class="ac-field">
+            <label for="gv-mat">Aggregate / Stone Type</label>
+            <select id="gv-mat">
+              <option value="57" selected>#57 Crushed Stone (1.42 tons/yd³)</option>
+              <option value="base">Road Base / Crusher Run (1.50 tons/yd³)</option>
+              <option value="pea">Pea Gravel — 3/8" Rounded (1.38 tons/yd³)</option>
+              <option value="river">River Rock — 1"–3" (1.40 tons/yd³)</option>
+              <option value="dg">Decomposed Granite / Fines (1.48 tons/yd³)</option>
+              <option value="riprap">#2 / #3 Surge &amp; Rip-Rap (1.45 tons/yd³)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="gv-waste">Compaction &amp; Overage (%)</label>
+            <select id="gv-waste">
+              <option value="0">0% — Exact Loose Volume</option>
+              <option value="5">5% — Clean Screened Stone</option>
+              <option value="10" selected>10% — Standard Contractor Allowance</option>
+              <option value="15">15% — Plate-Compacted Road Base</option>
+              <option value="20">20% — Soft Subgrade / Heavy Compaction</option>
+            </select>
+            <div class="ac-hint">Crusher run settles 10%–15% under a plate compactor</div>
+          </div>
+          <div class="ac-field">
+            <label for="gv-price">Quarry Price per Short Ton ($)</label>
+            <input type="number" id="gv-price" value="44" min="0" max="300" step="1">
+            <div class="ac-hint">2026 US bulk material average: $30–$55/ton</div>
+          </div>
+        </div>
+
+        <div class="ac-field">
+          <label for="gv-delivery">Flat Dump Truck Delivery Fee ($)</label>
+          <input type="number" id="gv-delivery" value="125" min="0" max="2000" step="5">
+          <div class="ac-hint">Typical US hauling charge: $90–$175/load (or $2–$5/mile from quarry)</div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="gv-calc-btn">Calculate Gravel</button>
+          <button type="button" class="ac-btn-reset" id="gv-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Bulk Gravel Required (US Short Tons)</div>
+          <div class="ac-kpi-value" id="out-tons">—</div>
+          <div class="ac-kpi-sub" id="out-sub">Calculating tonnage and cubic yards...</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Volume (Cubic Yards)</div>
+            <div class="val" id="out-yd">—</div>
+            <div class="note" id="out-cuft">—</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. Delivered Cost</div>
+            <div class="val" id="out-cost">—</div>
+            <div class="note" id="out-cost-note">—</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Quarry &amp; Hauling Takeoff Breakdown</h3>
+          <div class="ac-brow"><span>Surface Coverage Area</span><strong id="bd-area">—</strong></div>
+          <div class="ac-brow"><span>Total Material Weight</span><strong id="bd-lbs">—</strong></div>
+          <div class="ac-brow"><span>Dump Truck Loads (10t Single / 18t Tri-Axle)</span><strong id="bd-trucks">—</strong></div>
+          <div class="ac-brow"><span>Bagged Equivalent (0.5 cu ft / 50 lb bags)</span><strong id="bd-bags">—</strong></div>
+          <div class="ac-brow"><span>Delivered Material Cost per Sq Ft</span><strong id="bd-sqftcost">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How Gravel Tonnage &amp; Cubic Yards Are Calculated</h2>
+    <p>
+      US landscape supply yards often quote small orders by the <strong>cubic yard</strong>, while quarries and dump-truck haulers bill bulk aggregate by the <strong>US short ton (2,000 lbs)</strong>. Because angular crushed stone with fines packs far heavier than rounded pea gravel, you convert cubic yards to tons using the material's specific bulk density:
+    </p>
+    <div class="ac-formula">
+Coverage Area (sq ft) = Length (ft) × Width (ft)
+Cubic Feet            = Coverage Area × (Depth in inches ÷ 12)
+Cubic Yards (Exact)   = Cubic Feet ÷ 27
+Order Cubic Yards     = Cubic Yards × (1 + Compaction/Waste% ÷ 100)
+Short Tons Required   = Order Cubic Yards × Material Density (tons/yd³)
+Total Weight (lbs)    = Short Tons × 2,000
+    </div>
+    <h3>Practical US Gravel &amp; Driveway Trade Rules</h3>
+    <ul>
+      <li><strong>Never Use Pea Gravel for a Driveway:</strong> Smooth, rounded pea gravel acts like ball bearings under vehicle tires and ruts constantly. For driveways, lay <strong>4–6 inches of Road Base (Crusher Run / DGA)</strong> compacted in 2-inch lifts as a structural subbase, then optionally top-dress with 2 inches of clean angular <strong>#57 crushed stone</strong>.</li>
+      <li><strong>Account for Compaction Shrinkage:</strong> Clean washed #57 stone barely compacts (5%–8% overage covers uneven subgrade), whereas dense-graded road base with limestone fines compacts <strong>12%–15%</strong> once hit with a vibratory plate compactor.</li>
+      <li><strong>Bulk Delivery vs. 50 lb Home-Center Bags:</strong> A 0.5 cu ft (50 lb) bag of pea gravel or #57 stone at $5.50/bag works out to <strong>$297 per cubic yard</strong>—more than 4× the cost of bulk delivery once your project exceeds 1.5 to 2 cubic yards.</li>
+      <li><strong>Geotextile Fabric Saves Stone:</strong> Laying non-woven or woven road stabilization fabric over clay soil before dumping aggregate prevents your $60/ton gravel from pumping down into wet mud over the first two winters.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>Quick-Reference US Gravel &amp; Crushed Stone Takeoff Table</h2>
+    <p>
+      Standard bulk quantities for common US residential projects using <strong>#57 crushed stone (1.42 tons/yd³)</strong> including a <strong>10% compaction &amp; subgrade overage</strong>:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Common US Project</th>
+            <th>Dimensions</th>
+            <th>Depth</th>
+            <th>Order Cubic Yards (+10%)</th>
+            <th>#57 Stone Tons (+10%)</th>
+            <th>Road Base Tons (+15%)</th>
+            <th>Typical Dump Truck</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Garden Walkway</strong></td><td>3 ft × 30 ft (90 sq ft)</td><td>3 in</td><td>0.92 yd³</td><td>1.30 tons</td><td>1.44 tons</td><td>Pickup / utility trailer</td></tr>
+          <tr><td><strong>Patio Paver Subbase</strong></td><td>12 ft × 16 ft (192 sq ft)</td><td>4 in</td><td>2.61 yd³</td><td>3.70 tons</td><td>4.09 tons</td><td>Small dump (5–6 ton)</td></tr>
+          <tr><td><strong>Shed Gravel Pad</strong></td><td>12 ft × 20 ft (240 sq ft)</td><td>4 in</td><td>3.26 yd³</td><td>4.63 tons</td><td>5.11 tons</td><td>Small dump (5–6 ton)</td></tr>
+          <tr><td><strong>100-ft French Drain</strong></td><td>1.5 ft × 100 ft (150 sq ft)</td><td>12 in</td><td>6.11 yd³</td><td>8.68 tons</td><td>N/A (washed only)</td><td>1 Single-axle (10 ton)</td></tr>
+          <tr><td><strong>2-Car Garage Slab Base</strong></td><td>24 ft × 24 ft (576 sq ft)</td><td>4 in</td><td>7.82 yd³</td><td>11.11 tons</td><td>12.27 tons</td><td>1 Tandem-axle (14 ton)</td></tr>
+          <tr><td><strong>Single-Car Driveway</strong></td><td>12 ft × 50 ft (600 sq ft)</td><td>4 in</td><td>8.15 yd³</td><td>11.57 tons</td><td>12.78 tons</td><td>1 Tandem-axle (14 ton)</td></tr>
+          <tr><td><strong>Two-Car Driveway</strong></td><td>20 ft × 40 ft (800 sq ft)</td><td>6 in</td><td>16.30 yd³</td><td>23.14 tons</td><td>25.56 tons</td><td>1–2 Tri-axle loads</td></tr>
+          <tr><td><strong>Rural Farm Lane</strong></td><td>12 ft × 150 ft (1,800 sq ft)</td><td>6 in</td><td>36.67 yd³</td><td>52.07 tons</td><td>57.50 tons</td><td>3 Tri-axle loads (18t)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Gravel Estimating Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 12×50 ft Residential Gravel Driveway (2-Layer Build)</h3>
+        <p>
+          Building a 600 sq ft single-car driveway over clay soil using 4 inches of compacted road base (1.50 tons/yd³, 15% compaction) topped with 2 inches of clean #57 crushed stone (1.42 tons/yd³, 10% overage).
+        </p>
+        <ul>
+          <li><strong>Base Layer (4" Crusher Run):</strong> (600 × 4/12 ÷ 27) × 1.15 × 1.50 = <strong>12.78 tons</strong> (~1 tandem load)</li>
+          <li><strong>Top Dress (2" #57 Stone):</strong> (600 × 2/12 ÷ 27) × 1.10 × 1.42 = <strong>5.79 tons</strong> (~1 single-axle load)</li>
+          <li><strong>2026 Delivered Budget:</strong> ~$480 base + ~$260 top stone + $250 delivery = <strong>~$990 total material</strong></li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 24×24 ft Concrete Garage Slab Subbase (4" #57 Stone)</h3>
+        <p>
+          Preparing a capillary-break drainage bed beneath a 576 sq ft garage slab before laying vapor barrier and pouring 4-inch ready-mix concrete.
+        </p>
+        <ul>
+          <li><strong>Exact Volume:</strong> 576 sq ft × (4 ÷ 12) ÷ 27 = <strong>7.11 cubic yards</strong></li>
+          <li><strong>With 10% Subgrade Overage:</strong> 7.82 cu yd × 1.42 tons/yd³ = <strong>11.11 short tons</strong> (order 12 tons)</li>
+          <li><strong>Delivered Cost (@ $44/ton + $125 haul):</strong> <strong>~$653 delivered</strong> (~$1.13/sq ft)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Gravel &amp; Crushed Stone</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many tons of gravel are in 1 cubic yard?</h3>
+        <p>One loose cubic yard of standard US gravel weighs <strong>1.35 to 1.55 short tons</strong> (2,700–3,100 lbs): pea gravel averages 1.38 tons/yd³, #57 crushed limestone averages <strong>1.42 tons/yd³</strong>, and dense road base (crusher run with fines) averages <strong>1.50 tons/yd³</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How many square feet does 1 ton of gravel cover at 2, 3, or 4 inches deep?</h3>
+        <p>Using #57 crushed stone (1.42 tons/yd³), 1 short ton covers approximately <strong>114 sq ft at 2 inches deep</strong>, <strong>76 sq ft at 3 inches deep</strong>, and <strong>57 sq ft at 4 inches deep</strong> before waste or compaction allowance.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How deep should a residential gravel driveway be?</h3>
+        <p>New gravel driveways over native soil need <strong>6 to 8 inches total compacted depth</strong>—typically 4–6 inches of compacted crusher run/road base on the bottom plus 2–3 inches of #57 crushed stone on top. Refreshing an existing packed driveway only requires 2–3 inches of fresh top stone.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. How many tons of gravel fit in a standard dump truck?</h3>
+        <p>A single-axle dump truck legally hauls <strong>8 to 10 tons</strong> (~6–7 cu yd), a tandem-axle truck hauls <strong>14 to 16 tons</strong> (~10–11 cu yd), and a tri-axle dump truck hauls <strong>18 to 22 tons</strong> (~13–15 cu yd) depending on state bridge-weight limits.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. What is the difference between #57 stone and crusher run (road base)?</h3>
+        <p><strong>#57 stone</strong> is clean, washed angular rock (1/2" to 1") with no fines, making it ideal for drainage, French drains, slab bases, and driveway top layers. <strong>Crusher run (ABC / DGA)</strong> mixes crushed stone with fine quarry dust so it compacts rock-hard for structural bases and driveways.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Stone bulk density varies with quarry geology (limestone vs. granite vs. trap rock) and moisture content. Confirm exact scale-house weight conversion and minimum dump-truck hauling fees with your local aggregate supplier.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Sitework, Concrete &amp; Paving Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/asphalt-calculator">
+        <strong>Asphalt Paving Calculator</strong>
+        <span>Calculate hot-mix asphalt tons and 2026 driveway paving cost.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-slab-calculator">
+        <strong>Concrete Slab Calculator</strong>
+        <span>Estimate ready-mix yards and #57 gravel base for garage slabs.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/cubic-yard-calculator">
+        <strong>Cubic Yard Calculator</strong>
+        <span>Convert feet and inches into cubic yards for any bulk material.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size continuous strip footings and foundation trench gravel.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/mortar-calculator">
+        <strong>Mortar Bag Calculator</strong>
+        <span>Calculate Type S/N mortar bags and mason sand for brick &amp; CMU.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rebar-calculator">
+        <strong>Rebar Grid &amp; Weight Calculator</strong>
+        <span>Calculate #4 rebar sticks, 40d splices, and steel weight.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  var MATS = {
+    '57': { name: '#57 Crushed Stone', tonsPerYd: 1.42, price: 44 },
+    'base': { name: 'Road Base / Crusher Run', tonsPerYd: 1.50, price: 36 },
+    'pea': { name: 'Pea Gravel', tonsPerYd: 1.38, price: 48 },
+    'river': { name: 'River Rock', tonsPerYd: 1.40, price: 62 },
+    'dg': { name: 'Decomposed Granite', tonsPerYd: 1.48, price: 52 },
+    'riprap': { name: '#2/#3 Surge & Rip-Rap', tonsPerYd: 1.45, price: 46 }
+  };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  document.getElementById('gv-mat').addEventListener('change', function (e) {
+    var m = MATS[e.target.value] || MATS['57'];
+    document.getElementById('gv-price').value = String(m.price);
+    calculate();
+  });
+
+  function calculate() {
+    var len = num('gv-len');
+    var wid = num('gv-wid');
+    var depthIn = num('gv-depth');
+    var matKey = document.getElementById('gv-mat').value;
+    var mat = MATS[matKey] || MATS['57'];
+    var wastePct = num('gv-waste');
+    var priceTon = num('gv-price');
+    var delivery = num('gv-delivery');
+
+    var area = len * wid;
+    var exactCuFt = area * (depthIn / 12);
+    var orderCuFt = exactCuFt * (1 + wastePct / 100);
+    var orderYd = orderCuFt / 27;
+    var orderTons = orderYd * mat.tonsPerYd;
+    var weightLbs = orderTons * 2000;
+
+    var singleTrucks = Math.ceil(orderTons / 10);
+    var triTrucks = Math.ceil(orderTons / 18);
+    var bags50 = Math.ceil(orderCuFt / 0.5);
+    var matCost = orderTons * priceTon;
+    var totalCost = matCost + (orderTons > 0 ? delivery * triTrucks : 0);
+    var costPerSqFt = area > 0 ? totalCost / area : 0;
+
+    document.getElementById('out-tons').textContent = orderTons.toFixed(2) + ' Tons';
+    document.getElementById('out-sub').textContent =
+      mat.name + ' (' + mat.tonsPerYd.toFixed(2) + ' tons/yd³) incl. ' + wastePct + '% overage';
+    document.getElementById('out-yd').textContent = orderYd.toFixed(2) + ' cu yd';
+    document.getElementById('out-cuft').textContent = orderCuFt.toFixed(1) + ' cu ft total volume';
+    document.getElementById('out-cost').textContent = '$' + Math.round(totalCost).toLocaleString('en-US');
+    document.getElementById('out-cost-note').textContent =
+      '$' + Math.round(matCost).toLocaleString('en-US') + ' stone + $' + Math.round(delivery * triTrucks).toLocaleString('en-US') + ' hauling';
+
+    document.getElementById('bd-area').textContent = Math.round(area).toLocaleString('en-US') + ' sq ft @ ' + depthIn + '" deep';
+    document.getElementById('bd-lbs').textContent = Math.round(weightLbs).toLocaleString('en-US') + ' lbs';
+    document.getElementById('bd-trucks').textContent =
+      singleTrucks + ' single-axle or ' + triTrucks + ' tri-axle load' + (triTrucks === 1 ? '' : 's');
+    document.getElementById('bd-bags').textContent = bags50.toLocaleString('en-US') + ' bags (0.5 cu ft / 50 lb)';
+    document.getElementById('bd-sqftcost').textContent = '$' + costPerSqFt.toFixed(2) + ' / sq ft';
+  }
+
+  ['gv-len', 'gv-wid', 'gv-depth', 'gv-waste', 'gv-price', 'gv-delivery'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('gv-calc-btn').addEventListener('click', calculate);
+  document.getElementById('gv-reset-btn').addEventListener('click', function () {
+    document.getElementById('gv-len').value = '50';
+    document.getElementById('gv-wid').value = '12';
+    document.getElementById('gv-depth').value = '4';
+    document.getElementById('gv-mat').value = '57';
+    document.getElementById('gv-waste').value = '10';
+    document.getElementById('gv-price').value = '44';
+    document.getElementById('gv-delivery').value = '125';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

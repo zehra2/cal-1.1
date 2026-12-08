@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="en-us" href="<%= canonicalUrl %>">
 <link rel="icon" type="image/jpeg" href="<%= baseUrl %>/image/logo-americacalculator-favicon.jpg">
 <link rel="apple-touch-icon" href="<%= baseUrl %>/image/logo-americacalculator-favicon.jpg">
-<meta property="og:type" content="website">
+<meta property="og:type" content="<%= (typeof reqPath === 'string' && reqPath.startsWith('/blog/') && reqPath !== '/blog/') ? 'article' : 'website' %>">
 <meta property="og:site_name" content="AmericaCalculator.com">
 <meta property="og:title" content="<%= pageTitle || 'Free Online Calculators' %>">
 <meta property="og:description" content="<%= metaDescription || 'Free online calculators.' %>">
@@ -38,8 +38,57 @@
   gtag('js', new Date());
   gtag('config', 'G-R78TH0XW19');
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://americacalculator.com/#organization",
+      "name": "AmericaCalculator.com",
+      "url": "https://americacalculator.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://americacalculator.com/image/logo-america%20calculator.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "email": "info@americacalculator.com",
+      "foundingDate": "2025",
+      "areaServed": "US",
+      "publishingPrinciples": "https://americacalculator.com/methodology",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "info@americacalculator.com",
+        "url": "https://americacalculator.com/contact",
+        "availableLanguage": "English"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://americacalculator.com/#website",
+      "url": "https://americacalculator.com/",
+      "name": "AmericaCalculator.com",
+      "description": "Free US financial, loan, real estate, payroll tax, business ROI, and construction calculators built on current IRS and IRC standards.",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://americacalculator.com/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://americacalculator.com/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
 <% if (typeof schemaData !== 'undefined' && schemaData) { %>
-<script type="application/ld+json"><%- JSON.stringify(schemaData, null, 2) %></script>
+<script type="application/ld+json"><%- JSON.stringify(schemaData, null, 2).replace(/<\/script>/gi, '<\\/script>') %></script>
 <% } %>
 <style>
 *, *::before, *::after { box-sizing: border-box; }
@@ -205,8 +254,9 @@
   position: absolute;
   top: 100%; left: 0;
   width: max-content;
-  max-width: 900px;
+  max-width: min(980px, calc(100vw - 24px));
   max-height: calc(100vh - 75px);
+  overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 #f8fafc;
@@ -240,13 +290,15 @@
   padding: 0 6px;
 }
 .mega-col {
-  flex: 0 0 auto;
-  min-width: 128px; max-width: 185px;
-  padding: 0 14px;
+  flex: 1 1 200px;
+  min-width: 175px;
+  max-width: 240px;
+  padding: 0 16px;
   border-right: 1px solid #f1f5f9;
+  overflow: hidden;
 }
-.mega-col:first-child { padding-left: 10px; }
-.mega-col:last-child  { border-right: none; padding-right: 10px; }
+.mega-col:first-child { padding-left: 14px; }
+.mega-col:last-child  { border-right: none; padding-right: 14px; }
 .mega-col-heading {
   display: block;
   font-size: .67rem; font-weight: 800;
@@ -262,8 +314,9 @@ span.mega-col-heading { cursor: default; }
 .mega-col ul li { list-style: none; }
 .mega-col ul li a {
   display: block; padding: 4px 0;
-  font-size: .80rem; color: #475569;
-  text-decoration: none; white-space: nowrap;
+  font-size: .80rem; line-height: 1.35; color: #475569;
+  text-decoration: none; white-space: normal;
+  overflow-wrap: break-word;
   transition: color .1s, padding-left .1s;
 }
 .mega-col ul li a:hover { color: #2563eb; padding-left: 3px; }
@@ -466,7 +519,7 @@ span.mega-col-heading { cursor: default; }
                 <li><a href="<%= baseUrl %>/loan-calculators/hard-money-loan-calculator">Hard Money Loan</a></li>
                 <li><a href="<%= baseUrl %>/loan-calculators/equipment-loan-calculator">Equipment Financing</a></li>
                 <li><a href="<%= baseUrl %>/loan-calculators/cd-interest-calculator">CD Interest</a></li>
-                <li><a href="<%= baseUrl %>/loan-calculators/mortgage-payoff-calculator"><strong>Mortgage Payoff (Extra Payments)</strong></a></li>
+                <li><a href="<%= baseUrl %>/loan-calculators/mortgage-payoff-calculator"><strong>Mortgage Payoff</strong></a></li>
                 <li><a href="<%= baseUrl %>/loan-calculators/amortization-calculator">Amortization Schedule</a></li>
                 <li><a href="<%= baseUrl %>/loan-calculators/refinance-break-even-calculator">Refinance Break-Even</a></li>
               </ul>
@@ -475,8 +528,8 @@ span.mega-col-heading { cursor: default; }
             <div class="mega-col">
               <a href="<%= baseUrl %>/real-estate/" class="mega-col-heading">Real Estate</a>
               <ul>
-                <li><a href="<%= baseUrl %>/real-estate/home-affordability-calculator"><strong>Home Affordability (How Much House)</strong></a></li>
-                <li><a href="<%= baseUrl %>/real-estate/investment-property-closing-cost-calculator"><strong>Investment Property Closing Costs</strong></a></li>
+                <li><a href="<%= baseUrl %>/real-estate/home-affordability-calculator"><strong>Home Affordability</strong></a></li>
+                <li><a href="<%= baseUrl %>/real-estate/investment-property-closing-cost-calculator"><strong>Investment Closing Costs</strong></a></li>
                 <li><a href="<%= baseUrl %>/real-estate/brrrr-calculator"><strong>BRRRR Calculator</strong></a></li>
                 <li><a href="<%= baseUrl %>/real-estate/closing-cost-calculator">Closing Cost</a></li>
                 <li><a href="<%= baseUrl %>/real-estate/closing-cost-calculator-georgia"><strong>Georgia Closing Costs</strong></a></li>
@@ -525,7 +578,6 @@ span.mega-col-heading { cursor: default; }
                 <li><a href="<%= baseUrl %>/florida/paycheck-calculator"><strong>Florida Paycheck (0% Tax)</strong></a></li>
                 <li><a href="<%= baseUrl %>/new-york/paycheck-calculator"><strong>New York Paycheck</strong></a></li>
                 <li><a href="<%= baseUrl %>/pennsylvania/paycheck-calculator">Pennsylvania Paycheck</a></li>
-                <li><a href="<%= baseUrl %>/texas/">Texas Payroll Hub</a></li>
                 <li><a href="<%= baseUrl %>/ohio/paycheck-calculator">Ohio Paycheck</a></li>
                 <li><a href="<%= baseUrl %>/ohio/hourly-paycheck-calculator">Ohio Hourly</a></li>
                 <li><a href="<%= baseUrl %>/ohio/salary-paycheck-calculator">Ohio Salary</a></li>
@@ -550,21 +602,55 @@ span.mega-col-heading { cursor: default; }
                 <li><a href="<%= baseUrl %>/construction/concrete-calculator">Concrete Calculator</a></li>
                 <li><a href="<%= baseUrl %>/construction/concrete-slab-calculator">Concrete Slab</a></li>
                 <li><a href="<%= baseUrl %>/construction/concrete-bag-calculator">Concrete Bags</a></li>
+                <li><a href="<%= baseUrl %>/construction/sonotube-concrete-calculator">Sonotube &amp; Columns</a></li>
                 <li><a href="<%= baseUrl %>/construction/concrete-yardage-calculator">Concrete Yardage</a></li>
                 <li><a href="<%= baseUrl %>/construction/concrete-footing-calculator">Concrete Footing</a></li>
+                <li><a href="<%= baseUrl %>/construction/concrete-block-calculator">CMU Block Wall</a></li>
+                <li><a href="<%= baseUrl %>/construction/concrete-stairs-calculator">Concrete Stairs</a></li>
+                <li><a href="<%= baseUrl %>/construction/rebar-calculator">Rebar Grid &amp; Weight</a></li>
+                <li><a href="<%= baseUrl %>/construction/mortar-calculator">Mortar Bags</a></li>
               </ul>
             </div>
 
             <div class="mega-col">
-              <a href="<%= baseUrl %>/construction/" class="mega-col-heading">Framing &amp; Structural</a>
+              <a href="<%= baseUrl %>/construction/" class="mega-col-heading">Framing &amp; Sitework</a>
               <ul>
                 <li><a href="<%= baseUrl %>/construction/rafter-calculator">Rafter Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/wall-stud-calculator">Wall Stud Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/floor-joist-calculator">Floor Joist Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/board-foot-calculator">Board Foot Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/plywood-sheathing-calculator">Plywood &amp; OSB Sheathing</a></li>
                 <li><a href="<%= baseUrl %>/construction/linear-feet-calculator">Linear Feet</a></li>
-                <li><a href="<%= baseUrl %>/construction/home-addition-cost-calculator">Home Addition Cost</a></li>
                 <li><a href="<%= baseUrl %>/construction/cubic-yard-calculator">Cubic Yard</a></li>
-                <li><a href="<%= baseUrl %>/construction/board-foot-calculator">Board Foot</a></li>
-                <li><a href="<%= baseUrl %>/construction/stair-calculator">Stair Calculator</a></li>
-                <li><a href="<%= baseUrl %>/construction/asphalt-calculator">Asphalt</a></li>
+                <li><a href="<%= baseUrl %>/construction/gravel-calculator">Gravel &amp; Crushed Stone</a></li>
+                <li><a href="<%= baseUrl %>/construction/asphalt-calculator">Asphalt Tonnage</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <a href="<%= baseUrl %>/construction/" class="mega-col-heading">Decks, Barns &amp; Interior</a>
+              <ul>
+                <li><a href="<%= baseUrl %>/construction/deck-board-calculator">Deck Board Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/deck-baluster-calculator">Deck Baluster Spacing</a></li>
+                <li><a href="<%= baseUrl %>/construction/stair-calculator">Stair Stringer Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/fence-calculator">Fence Material Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/pole-barn-calculator">Pole Barn Cost Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/drywall-calculator"><strong>Drywall Sheet &amp; Mud</strong></a></li>
+                <li><a href="<%= baseUrl %>/construction/home-addition-cost-calculator">Home Addition Cost</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <a href="<%= baseUrl %>/construction/" class="mega-col-heading">Roofing &amp; Exterior</a>
+              <ul>
+                <li><a href="<%= baseUrl %>/construction/roof-shingle-calculator">Roof Shingle Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/roof-pitch-calculator">Roof Pitch &amp; Slope</a></li>
+                <li><a href="<%= baseUrl %>/construction/metal-roofing-calculator">Metal Roofing Panels</a></li>
+                <li><a href="<%= baseUrl %>/construction/vinyl-siding-calculator">Vinyl Siding Calculator</a></li>
+                <li><a href="<%= baseUrl %>/construction/hardie-plank-calculator">Hardie Plank Siding</a></li>
+                <li><a href="<%= baseUrl %>/construction/gutter-calculator">Gutter Size &amp; Downspouts</a></li>
+                <li><a href="<%= baseUrl %>/construction/attic-ventilation-calculator"><strong>Attic Ventilation (NFA)</strong></a></li>
+                <li><a href="<%= baseUrl %>/construction/french-drain-calculator"><strong>French Drain Gravel</strong></a></li>
               </ul>
             </div>
 

@@ -1,0 +1,437 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.15rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Roof Pitch &amp; Slope Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Roof Pitch &amp; Slope Calculator — X/12 Ratio, Degrees, Pitch Multiplier &amp; IRC Suitability</h1>
+    <p class="ac-lead">
+      Convert roof rise and horizontal run (or pitch angle in degrees) into exact US X/12 roof pitch, slope percentage, pitch multiplier for roof area takeoffs, common rafter length, and IRC R905 minimum pitch compliance for asphalt shingles and metal roofing.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Roof Pitch and Slope Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rp-mode">Calculation Input Mode</label>
+            <select id="rp-mode">
+              <option value="riserun" selected>Enter Rise &amp; Horizontal Run</option>
+              <option value="angle">Enter Roof Angle (Degrees)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="rp-unit">Measurement Unit (Rise &amp; Run)</label>
+            <select id="rp-unit">
+              <option value="ft" selected>Feet (ft)</option>
+              <option value="in">Inches (in)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row" id="rp-rr-row">
+          <div class="ac-field">
+            <label for="rp-rise">Vertical Roof Rise</label>
+            <input type="number" id="rp-rise" value="6" min="0.1" max="100" step="0.25">
+            <div class="ac-hint">Vertical height from wall top plate to ridge peak</div>
+          </div>
+          <div class="ac-field">
+            <label for="rp-run">Horizontal Roof Run (Half-Span)</label>
+            <input type="number" id="rp-run" value="12" min="0.5" max="150" step="0.5">
+            <div class="ac-hint">For a 24-ft wide gable house, horizontal run = 12 ft</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rp-deg">Roof Angle (Degrees — Angle Mode)</label>
+            <input type="number" id="rp-deg" value="26.57" min="1" max="75" step="0.5">
+            <div class="ac-hint">Used when "Enter Roof Angle" mode is selected</div>
+          </div>
+          <div class="ac-field">
+            <label for="rp-footprint">Optional Flat Footprint Area (sq ft)</label>
+            <input type="number" id="rp-footprint" value="1800" min="50" max="30000" step="50">
+            <div class="ac-hint">Multiplies footprint × pitch factor to get sloped area</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="rp-calc-btn">Calculate Roof Pitch</button>
+          <button type="button" class="ac-btn-reset" id="rp-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">US Standard Roof Pitch &amp; Angle</div>
+          <div class="ac-kpi-value" id="out-pitch">6.0 / 12 Pitch (26.6°)</div>
+          <div class="ac-kpi-sub" id="out-sub">50.0% grade · Pitch Multiplier: 1.1180×</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-code">
+          Walkable Residential Slope: Standard asphalt shingles (single underlayment), exposed-fastener metal, and standing seam all pass IRC R905.
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Sloped Rafter Length</div>
+            <div class="val" id="out-rafter">13.42 ft (13' 5")</div>
+            <div class="note" id="out-raf-note">13.42" slope per 12" horizontal run</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Sloped Roof Surface Area</div>
+            <div class="val" id="out-area">2,012 sq ft</div>
+            <div class="note" id="out-sq">20.12 net roofing squares (+waste extra)</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>IRC R905 Roofing Material Suitability</h3>
+          <div class="ac-brow"><span>Asphalt Shingles (IRC R905.2.2)</span><strong id="bd-shingle">Allowed — Single Underlayment (≥ 4/12)</strong></div>
+          <div class="ac-brow"><span>Exposed-Fastener 36" Metal</span><strong id="bd-ag">Allowed — Standard Lap (≥ 3/12)</strong></div>
+          <div class="ac-brow"><span>Standing Seam Metal</span><strong id="bd-ss">Allowed (Min 1/12 structural)</strong></div>
+          <div class="ac-brow"><span>Walkability / Safety Rating</span><strong id="bd-walk">Walkable (4/12–6/12 comfortable)</strong></div>
+          <div class="ac-brow"><span>Plumb / Seat Cut Angles</span><strong id="bd-cuts">Plumb 26.6° · Seat 63.4°</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How Roof Pitch, Degrees &amp; Pitch Multipliers Are Calculated</h2>
+    <p>
+      In US carpentry and roofing, <strong>roof pitch</strong> is expressed as vertical inches of <strong>rise per 12 inches of horizontal run</strong> (e.g., <code>6/12</code> means the roof climbs 6 inches for every 12 inches horizontally). Once you know the X/12 pitch, you can compute the exact angle in degrees, the slope percentage, and the <strong>pitch multiplier</strong> needed to convert a flat house footprint into true sloped roof square footage.
+    </p>
+    <div class="ac-formula">
+Roof Pitch (X/12)     = (Vertical Rise ÷ Horizontal Run) × 12
+Slope Percentage (%)  = (Vertical Rise ÷ Horizontal Run) × 100
+Roof Angle (Degrees)  = arctan(Vertical Rise ÷ Horizontal Run) × (180 ÷ π)
+Pitch Multiplier      = √(1 + (Pitch ÷ 12)²)  =  1 ÷ cos(Angle)
+Sloped Roof Area      = Flat Footprint Area × Pitch Multiplier
+Common Rafter Length  = √(Rise² + Run²)  =  Run × Pitch Multiplier
+    </div>
+
+    <h3>How to Measure Your Roof Pitch Safely Without Climbing on the Roof</h3>
+    <ul>
+      <li><strong>Method 1 — From Inside the Attic (Safest):</strong> Hold a 12-inch (or 24-inch) carpenter's level horizontally against the bottom edge of a roof rafter with the bubble dead center. Measure straight up from the 12-inch mark to the underside of the same rafter—that vertical measurement in inches is your exact <strong>X/12 pitch</strong>.</li>
+      <li><strong>Method 2 — From a Ladder at the Gable Fascia:</strong> Hold a level horizontally against the gable rake board at the eave corner, measure out 12 inches, and measure vertically down to the rake edge.</li>
+      <li><strong>IRC R905 Minimum Pitch Rules:</strong> Under <strong>IRC R905.2.2</strong>, asphalt shingles require a minimum <strong>2/12 pitch</strong> with double underlayment (4/12 for standard single underlayment). Lapped exposed-fastener metal panels require <strong>3/12</strong> without lap sealant (down to 1/2:12 with butyl tape sealant), while structural standing seam goes down to <strong>1/12</strong> (or 1/4:12 mechanically seamed).</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>Complete US Roof Pitch Multiplier &amp; Angle Reference Chart (1/12 to 18/12)</h2>
+    <p>
+      Use this estimator reference chart to convert any X/12 roof pitch into exact degrees, grade percentage, area multiplier, and IRC R905 roofing compatibility.
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Pitch (X/12)</th>
+            <th>Angle (°)</th>
+            <th>Slope %</th>
+            <th>Pitch Multiplier</th>
+            <th>Rafter / 12" Run</th>
+            <th>Roof Classification &amp; IRC Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1/12</strong></td><td>4.76°</td><td>8.3%</td><td><strong>1.0035</strong></td><td>12.04"</td><td>Low-slope: EPDM, TPO, or standing seam only (No shingles)</td></tr>
+          <tr><td><strong>2/12</strong></td><td>9.46°</td><td>16.7%</td><td><strong>1.0138</strong></td><td>12.17"</td><td>IRC min for asphalt shingles (requires double underlayment)</td></tr>
+          <tr><td><strong>3/12</strong></td><td>14.04°</td><td>25.0%</td><td><strong>1.0308</strong></td><td>12.37"</td><td>Low-slope ranch; min for unsealed PBR metal; 2× underlayment shingles</td></tr>
+          <tr><td><strong>4/12</strong></td><td>18.43°</td><td>33.3%</td><td><strong>1.0541</strong></td><td>12.65"</td><td>Most common US ranch / pole barn pitch; single-layer underlayment</td></tr>
+          <tr><td><strong>5/12</strong></td><td>22.62°</td><td>41.7%</td><td><strong>1.0833</strong></td><td>13.00"</td><td>Standard residential gable; easy walking &amp; drainage</td></tr>
+          <tr><td><strong>6/12</strong></td><td>26.57°</td><td>50.0%</td><td><strong>1.1180</strong></td><td>13.42"</td><td>Classic suburban residential pitch; upper walkable comfort limit</td></tr>
+          <tr><td><strong>7/12</strong></td><td>30.26°</td><td>58.3%</td><td><strong>1.1577</strong></td><td>13.89"</td><td>Craftsman / modern farmhouse; roof jacks recommended</td></tr>
+          <tr><td><strong>8/12</strong></td><td>33.69°</td><td>66.7%</td><td><strong>1.2019</strong></td><td>14.42"</td><td>Traditional steep colonial; triggers steep-roof labor pricing</td></tr>
+          <tr><td><strong>9/12</strong></td><td>36.87°</td><td>75.0%</td><td><strong>1.2500</strong></td><td>15.00"</td><td>Heavy snow-shedding pitch; harness &amp; staging required</td></tr>
+          <tr><td><strong>10/12</strong></td><td>39.81°</td><td>83.3%</td><td><strong>1.3017</strong></td><td>15.62"</td><td>Cape Cod / Tudor steep gable</td></tr>
+          <tr><td><strong>12/12</strong></td><td>45.00°</td><td>100.0%</td><td><strong>1.4142</strong></td><td>16.97"</td><td>45° A-frame / bonus attic room pitch</td></tr>
+          <tr><td><strong>15/12</strong></td><td>51.34°</td><td>125.0%</td><td><strong>1.6008</strong></td><td>19.21"</td><td>Steep architectural / chalet roof</td></tr>
+          <tr><td><strong>18/12</strong></td><td>56.31°</td><td>150.0%</td><td><strong>1.8028</strong></td><td>21.63"</td><td>Extreme mansard / Gothic steeple pitch</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Roof Pitch Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: Measuring Attic Rafters on a 28-Foot Wide House</h3>
+        <p>
+          Inside the attic, you measure 7 feet of vertical rise from the ceiling joist top plate to the ridge peak across half of a 28-ft wide gable house (horizontal run = 14 ft).
+        </p>
+        <ul>
+          <li><strong>Roof Pitch:</strong> (7 ÷ 14) × 12 = <strong>6/12 Pitch</strong> (26.57° angle, 50% slope)</li>
+          <li><strong>Pitch Multiplier:</strong> √(1 + (6/12)²) = <strong>1.1180×</strong></li>
+          <li><strong>Common Rafter Body:</strong> 14 ft × 1.1180 = <strong>15.65 ft (15' 7-13/16")</strong> before overhang</li>
+          <li><strong>Sloped Roof Area (28×50' footprint = 1,400 sq ft):</strong> 1,400 × 1.118 = <strong>1,565 sq ft</strong></li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: Checking a Low-Slope Porch Addition (3.5" Rise Over 12" Level)</h3>
+        <p>
+          Adding a 12-ft deep lean-to patio roof dropping 3.5 feet vertically across a 12-foot run—checking whether architectural shingles are IRC-compliant.
+        </p>
+        <ul>
+          <li><strong>Roof Pitch:</strong> (3.5 ÷ 12) × 12 = <strong>3.5/12 Pitch</strong> (16.26°, 29.2% slope, 1.0417×)</li>
+          <li><strong>IRC R905.2.2 Check:</strong> Allowed (&ge; 2/12), but strictly requires <strong>double underlayment</strong> or full ice &amp; water shield membrane under asphalt shingles</li>
+          <li><strong>Better Longevity Option:</strong> Mechanically seamed standing seam metal (approved down to 1/12)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Roof Pitch &amp; Slope</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. What is the most common residential roof pitch in the United States?</h3>
+        <p>Most US suburban homes are built between <strong>4/12 and 6/12 pitch</strong> (18.4° to 26.6°). This range sheds rain and snow reliably, qualifies for standard single-layer shingle underlayment under IRC R905, and stays safely walkable during installation.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. What is the difference between roof pitch and roof slope?</h3>
+        <p>In everyday US contracting, the two terms are used interchangeably to mean <strong>rise over 12 inches of run</strong> (e.g., 6/12). Technically, older framing manuals defined <em>pitch</em> as rise divided by total building span, whereas <em>slope</em> is rise divided by half-span (run).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How steep is too steep to walk on a roof without roof jacks?</h3>
+        <p>Most roofers comfortably walk up to a <strong>6/12 pitch (26.6°)</strong> on dry asphalt shingles. At <strong>7/12 and 8/12 (30°–34°)</strong>, contractors add roof brackets/toe boards and fall-arrest harnesses, and usually add a $50–$125/square steep-pitch labor charge.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. What is the minimum pitch allowed for asphalt shingles vs. metal roofing?</h3>
+        <p>Under IRC R905.2.2, asphalt shingles require at least <strong>2/12 pitch</strong> (with double underlayment under 4/12). Exposed-fastener PBR metal panels require <strong>3/12</strong> without lap sealant, while structural standing seam metal works down to <strong>1/12</strong> (or 1/4:12 mechanically seamed).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. How do I convert roof pitch degrees to X/12?</h3>
+        <p>Take the tangent of the roof angle in degrees and multiply by 12: <code>Pitch = tan(Angle) × 12</code>. For example, a 30° roof equals <code>tan(30°) × 12 = 0.5774 × 12 = 6.93/12</code> (~7/12 pitch).</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Pitch multipliers apply to uniform roof planes. Multi-pitch roofs (such as gambrel barns or low-slope porch tie-ins) should be calculated separately by section and summed before ordering shingles or metal panels.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Roofing, Metal &amp; Framing Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/roof-shingle-calculator">
+        <strong>Roofing Shingle Bundle Calculator</strong>
+        <span>Turn pitch-adjusted area into shingle bundles, ridge cap &amp; cost.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/metal-roofing-calculator">
+        <strong>Metal Roofing Panel Calculator</strong>
+        <span>Calculate 36" PBR or 16" standing seam panel cut lengths &amp; count.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rafter-calculator">
+        <strong>Roof Rafter Length Calculator</strong>
+        <span>Get exact rafter cut lengths, 3/4" ridge deduction &amp; birdsmouths.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/plywood-sheathing-calculator">
+        <strong>Plywood &amp; OSB Sheathing Calculator</strong>
+        <span>Estimate 4×8 roof sheathing sheets &amp; H-clips by roof pitch.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/pole-barn-calculator">
+        <strong>Pole Barn Cost Calculator</strong>
+        <span>Size 4/12–6/12 post-frame roof trusses &amp; 29-gauge metal panels.</span>
+      </a>
+      <a class="ac-rel-link" href="/blog/how-to-calculate-roof-square-footage">
+        <strong>Roof Square Footage Guide</strong>
+        <span>Visual breakdown of gable, hip, and valley roof measurements.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function toFtIn(ft) {
+    var totalIn = ft * 12;
+    var f = Math.floor(totalIn / 12);
+    var i = Math.round(totalIn - f * 12);
+    if (i === 12) { f += 1; i = 0; }
+    return f + "' " + i + '"';
+  }
+
+  function calculate() {
+    var mode = document.getElementById('rp-mode').value;
+    var unit = document.getElementById('rp-unit').value;
+    var rise = Math.max(0.05, num('rp-rise'));
+    var run = Math.max(0.25, num('rp-run'));
+    var degIn = Math.max(1, Math.min(75, num('rp-deg') || 26.57));
+    var footprint = Math.max(10, num('rp-footprint'));
+
+    var pitch12, angleDeg, slopePct, runFt, riseFt;
+    if (mode === 'angle') {
+      angleDeg = degIn;
+      var ratio = Math.tan(angleDeg * Math.PI / 180);
+      pitch12 = ratio * 12;
+      slopePct = ratio * 100;
+      runFt = unit === 'in' ? run / 12 : run;
+      riseFt = runFt * ratio;
+    } else {
+      var rRatio = rise / run;
+      pitch12 = rRatio * 12;
+      slopePct = rRatio * 100;
+      angleDeg = Math.atan(rRatio) * (180 / Math.PI);
+      runFt = unit === 'in' ? run / 12 : run;
+      riseFt = unit === 'in' ? rise / 12 : rise;
+    }
+
+    var mult = Math.sqrt(1 + Math.pow(pitch12 / 12, 2));
+    var rafterFt = runFt * mult;
+    var slopedArea = footprint * mult;
+    var seatDeg = 90 - angleDeg;
+
+    document.getElementById('out-pitch').textContent = pitch12.toFixed(1) + ' / 12 Pitch (' + angleDeg.toFixed(1) + '°)';
+    document.getElementById('out-sub').textContent =
+      slopePct.toFixed(1) + '% grade · Pitch Multiplier: ' + mult.toFixed(4) + '×';
+
+    document.getElementById('out-rafter').textContent = rafterFt.toFixed(2) + ' ft (' + toFtIn(rafterFt) + ')';
+    document.getElementById('out-raf-note').textContent = (12 * mult).toFixed(2) + '" slope per 12" horizontal run';
+    document.getElementById('out-area').textContent = Math.round(slopedArea).toLocaleString('en-US') + ' sq ft';
+    document.getElementById('out-sq').textContent = (slopedArea / 100).toFixed(2) + ' net roofing squares (+waste extra)';
+
+    var codeEl = document.getElementById('out-code');
+    var shTxt, agTxt, ssTxt, walkTxt;
+    if (pitch12 < 2) {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'LOW-SLOPE ROOF (< 2/12): Asphalt shingles are prohibited by IRC R905.2.2. Use EPDM, TPO, PVC, or mechanically seamed standing seam metal.';
+      shTxt = 'Prohibited (< 2/12 IRC min)';
+      agTxt = 'Not recommended without factory sealant';
+      ssTxt = pitch12 >= 1 ? 'Allowed (structural 1/12 min)' : 'Mechanically seamed only (≥ 0.25/12)';
+      walkTxt = 'Flat / Easy walking (watch ponding)';
+    } else if (pitch12 < 4) {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'LOW-SLOPE SHINGLE ZONE (2/12–3.9/12): IRC R905.2.2 requires double underlayment or full self-adhering ice & water membrane under shingles.';
+      shTxt = 'Allowed w/ DOUBLE Underlayment';
+      agTxt = pitch12 >= 3 ? 'Allowed (≥ 3/12 standard lap)' : 'Requires butyl lap tape (< 3/12)';
+      ssTxt = 'Allowed (ideal low-slope metal)';
+      walkTxt = 'Very walkable (low slip risk)';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = pitch12 >= 7.5
+        ? 'STEEP RESIDENTIAL PITCH (≥ 7.5/12): Passes all IRC R905 roofing systems. Requires roof jacks, toe boards & fall harness.'
+        : 'STANDARD RESIDENTIAL PITCH (4/12–7/12): Passes asphalt shingles (single underlayment), PBR metal, and standing seam under IRC R905.';
+      shTxt = 'Allowed — Single Underlayment (≥ 4/12)';
+      agTxt = 'Allowed — Standard Lap (≥ 3/12)';
+      ssTxt = 'Allowed (40–50 yr lifespan)';
+      walkTxt = pitch12 <= 6.5 ? 'Walkable (4/12–6/12 comfortable)' : pitch12 <= 9 ? 'Steep — Roof jacks & harness required' : 'Very Steep — Staging/lift required';
+    }
+
+    document.getElementById('bd-shingle').textContent = shTxt;
+    document.getElementById('bd-ag').textContent = agTxt;
+    document.getElementById('bd-ss').textContent = ssTxt;
+    document.getElementById('bd-walk').textContent = walkTxt;
+    document.getElementById('bd-cuts').textContent = 'Plumb ' + angleDeg.toFixed(1) + '° · Seat ' + seatDeg.toFixed(1) + '°';
+  }
+
+  ['rp-mode', 'rp-unit', 'rp-rise', 'rp-run', 'rp-deg', 'rp-footprint'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('rp-calc-btn').addEventListener('click', calculate);
+  document.getElementById('rp-reset-btn').addEventListener('click', function () {
+    document.getElementById('rp-mode').value = 'riserun';
+    document.getElementById('rp-unit').value = 'ft';
+    document.getElementById('rp-rise').value = '6';
+    document.getElementById('rp-run').value = '12';
+    document.getElementById('rp-deg').value = '26.57';
+    document.getElementById('rp-footprint').value = '1800';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

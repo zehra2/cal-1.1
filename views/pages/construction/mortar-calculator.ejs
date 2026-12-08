@@ -1,0 +1,418 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Mortar Bag Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Mortar Bag Calculator — Brick, CMU Block &amp; Stone Veneer (ASTM C270 US Imperial)</h1>
+    <p class="ac-lead">
+      Calculate how many 80 lb pre-blended mortar mix bags (or 70 lb ASTM C91 masonry cement bags plus bulk mason sand) you need for standard modular brick, 8×8×16 concrete blocks, or stone veneer. Compares ASTM C270 Type M, S, N, and O strengths and 2026 US bag costs.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Mortar Bag Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="mt-unit">Masonry Unit Type</label>
+            <select id="mt-unit">
+              <option value="brick" selected>Standard Modular Brick (3-5/8"×2-1/4"×7-5/8")</option>
+              <option value="cmu8">8×8×16 Concrete Block (CMU)</option>
+              <option value="cmu6">6×8×16 Concrete Block (CMU)</option>
+              <option value="cmu12">12×8×16 Concrete Block (CMU)</option>
+              <option value="stone">Cultured / Natural Stone Veneer (sq ft)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="mt-qty" id="mt-qty-lbl">Number of Bricks</label>
+            <input type="number" id="mt-qty" value="500" min="1" max="500000" step="10">
+            <div class="ac-hint" id="mt-qty-hint">Standard modular brick: ~6.75 bricks per sq ft</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="mt-joint">Mortar Joint Thickness</label>
+            <select id="mt-joint">
+              <option value="1.00" selected>3/8 inch (Standard US Brick &amp; CMU)</option>
+              <option value="1.30">1/2 inch (Wide / Rustic Joint)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="mt-type">ASTM C270 Mortar Type</label>
+            <select id="mt-type">
+              <option value="N" selected>Type N — 750 PSI (Exterior Above-Grade Brick)</option>
+              <option value="S">Type S — 1,800 PSI (Structural / Below-Grade CMU)</option>
+              <option value="M">Type M — 2,500 PSI (Heavy Load / Retaining Walls)</option>
+              <option value="O">Type O — 350 PSI (Interior / Historic Repointing)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="mt-waste">Trowel Drop &amp; Board Waste (%)</label>
+            <select id="mt-waste">
+              <option value="5">5% — Experienced Crew / Tight Joints</option>
+              <option value="10" selected>10% — Standard Masonry Waste</option>
+              <option value="15">15% — DIY / Irregular Stone Veneer</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="mt-price">80 lb Pre-Blended Bag Price ($)</label>
+            <input type="number" id="mt-price" value="7.75" min="1" max="40" step="0.25">
+            <div class="ac-hint">2026 US retail average: $6.00–$9.00 per 80 lb bag</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="mt-calc-btn">Calculate Mortar</button>
+          <button type="button" class="ac-btn-reset" id="mt-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">80 lb Pre-Blended Mortar Bags Needed</div>
+          <div class="ac-kpi-value" id="out-bags80">—</div>
+          <div class="ac-kpi-sub" id="out-sub">Calculating wet mortar volume and bag count...</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">70 lb Cement + Sand Option</div>
+            <div class="val" id="out-bags70">—</div>
+            <div class="note" id="out-sand">—</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. Material Cost</div>
+            <div class="val" id="out-cost">—</div>
+            <div class="note" id="out-cost-note">Pre-blended vs. bulk mix</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>ASTM C270 Mix &amp; Jobsite Breakdown</h3>
+          <div class="ac-brow"><span>ASTM C270 Minimum 28-Day Strength</span><strong id="bd-psi">—</strong></div>
+          <div class="ac-brow"><span>Wet Mortar Volume Required</span><strong id="bd-vol">—</strong></div>
+          <div class="ac-brow"><span>Clean Mixing Water Needed</span><strong id="bd-water">—</strong></div>
+          <div class="ac-brow"><span>Total Dry Bagged Weight (80 lb bags)</span><strong id="bd-wt">—</strong></div>
+          <div class="ac-brow"><span>Recommended Use Case</span><strong id="bd-use">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How Mortar Bag Counts Are Calculated (Pre-Blended vs. Site-Mixed)</h2>
+    <p>
+      The single most common estimating mistake on US masonry jobs is confusing <strong>80 lb pre-blended mortar mix</strong> (which already contains dry mason sand—just add water) with <strong>70 lb Type S/N masonry cement</strong> (pure binder mixed 1:3 with bulk sand on-site). One 80 lb pre-blended bag yields roughly <strong>0.62 cubic feet</strong> of wet mortar, whereas one 70 lb bag of masonry cement mixed with ~2.75 cu ft of damp mason sand yields roughly <strong>2.5 to 2.75 cubic feet</strong> of wet mortar—nearly <strong>4× the coverage per bag</strong>.
+    </p>
+    <div class="ac-formula">
+80 lb Pre-Blended Yield (3/8" joint):
+  Standard Modular Brick : ~35 bricks / bag   (~3.1–3.5 bags per 100 bricks w/ 10% waste)
+  8×8×16 Concrete Block  : ~13 blocks / bag   (~8.5 bags per 100 blocks w/ 10% waste)
+  Stone Veneer (Scratch+Bed): ~12 sq ft / bag
+
+70 lb Masonry Cement + Sand (ASTM C270 1 : 2.75–3 ratio):
+  70 lb Cement Bags      = ceil(80 lb Pre-Blended Bags ÷ 4.1)
+  Bulk Mason Sand (cu ft)= 70 lb Cement Bags × 2.75 cu ft  (27 cu ft = 1 cu yd ≈ 1.35 tons)
+    </div>
+    <h3>ASTM C270 Mortar Selection Rules Every Mason Follows</h3>
+    <ul>
+      <li><strong>Never Use Type M on Old or Soft Brick:</strong> Stronger is not always better. Mortar must always be slightly softer than the masonry units it binds; laying historic or soft clay bricks with 2,500 PSI Type M causes brick faces to spall during freeze-thaw cycles.</li>
+      <li><strong>Type S (1,800 PSI) for Foundations &amp; Exterior CMU:</strong> Required by code for below-grade block foundations, retaining walls, structural load-bearing CMU, and high-wind or seismic zones.</li>
+      <li><strong>Type N (750 PSI) for Above-Grade Brick Veneer &amp; Chimneys:</strong> Offers superior workability, water retention, and thermal movement flexibility for residential brick siding, garden walls, and chimney rebuilds.</li>
+      <li><strong>Watch the 2-Hour Board Life:</strong> Under ASTM C270, mixed mortar must be used within <strong>2 to 2.5 hours</strong> of initial mixing (faster above 80°F). Never re-wet mortar that has begun initial set—discard it rather than risking powdery, failed joints.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>Quick-Reference Mortar Bag &amp; Sand Chart (3/8" Standard Joint + 10% Waste)</h2>
+    <p>
+      Side-by-side takeoff comparing <strong>80 lb pre-blended mortar mix</strong> against <strong>70 lb masonry cement + bulk ASTM C144 mason sand</strong>:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Project Scope</th>
+            <th>Masonry Units</th>
+            <th>Wet Mortar (cu ft)</th>
+            <th>80 lb Pre-Blended Bags</th>
+            <th>70 lb Cement Bags</th>
+            <th>Bulk Mason Sand</th>
+            <th>Est. Pre-Blended Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Small Brick Repair / Mailbox</strong></td><td>100 Standard Bricks</td><td>2.0 cu ft</td><td>4 bags</td><td>1 bag</td><td>3 cu ft (~300 lbs)</td><td>~$31</td></tr>
+          <tr><td><strong>Brick Planter / Entry Columns</strong></td><td>250 Standard Bricks</td><td>5.0 cu ft</td><td>8 bags</td><td>2 bags</td><td>6 cu ft (~600 lbs)</td><td>~$62</td></tr>
+          <tr><td><strong>Chimney Rebuild / Accent Wall</strong></td><td>500 Standard Bricks</td><td>9.8 cu ft</td><td>16 bags</td><td>4 bags</td><td>11 cu ft (0.4 yd³)</td><td>~$124</td></tr>
+          <tr><td><strong>Full Brick Veneer Facade</strong></td><td>1,000 Standard Bricks</td><td>19.6 cu ft</td><td>32 bags</td><td>8 bags</td><td>22 cu ft (0.8 yd³)</td><td>~$248</td></tr>
+          <tr><td><strong>Small CMU Retaining Wall</strong></td><td>50 CMU Blocks (8×8×16)</td><td>2.7 cu ft</td><td>5 bags</td><td>2 bags</td><td>6 cu ft (~600 lbs)</td><td>~$39</td></tr>
+          <tr><td><strong>100-Block Garden / Stem Wall</strong></td><td>100 CMU Blocks (8×8×16)</td><td>5.3 cu ft</td><td>9 bags</td><td>3 bags</td><td>9 cu ft (0.3 yd³)</td><td>~$70</td></tr>
+          <tr><td><strong>Backyard Perimeter Block Wall</strong></td><td>250 CMU Blocks (8×8×16)</td><td>13.2 cu ft</td><td>22 bags</td><td>6 bags</td><td>17 cu ft (0.6 yd³)</td><td>~$171</td></tr>
+          <tr><td><strong>Garage / Foundation CMU Wall</strong></td><td>500 CMU Blocks (8×8×16)</td><td>26.3 cu ft</td><td>43 bags</td><td>11 bags</td><td>31 cu ft (1.1 yd³)</td><td>~$333</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Masonry Mortar Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 500-Brick Exterior Accent Wall (Type N Mortar)</h3>
+        <p>
+          Laying 500 standard modular bricks (~74 sq ft) with 3/8" concave tooled joints and 10% waste using ASTM C270 Type N mortar (750 PSI).
+        </p>
+        <ul>
+          <li><strong>80 lb Pre-Blended Route:</strong> (500 ÷ 35) × 1.10 = <strong>16 bags</strong> (~1,280 lbs, ~$124 at $7.75/bag)</li>
+          <li><strong>Site-Mixed Bulk Route:</strong> <strong>4 bags of 70 lb Type N cement</strong> (~$52) + 11 cu ft mason sand (~$25) = <strong>~$77 total</strong></li>
+          <li><strong>Water Requirement:</strong> ~16–20 gallons clean potable mixing water</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 350-Block Basement / Garage CMU Wall (Type S Mortar)</h3>
+        <p>
+          Laying 350 standard 8×8×16 concrete blocks (~311 sq ft) with face-shell bedding, 3/8" joints, and 10% waste using structural Type S mortar (1,800 PSI).
+        </p>
+        <ul>
+          <li><strong>80 lb Pre-Blended Route:</strong> (350 ÷ 13) × 1.10 = <strong>30 bags</strong> (~2,400 lbs, ~$233)</li>
+          <li><strong>Site-Mixed Bulk Route:</strong> <strong>8 bags of 70 lb Type S masonry cement</strong> (~$104) + 0.8 cu yd mason sand (~$40) = <strong>~$144</strong></li>
+          <li><strong>Pro Savings:</strong> Site-mixing with bulk sand saves ~38% once a project passes 200+ blocks or 600+ bricks.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Mortar Bags &amp; Mix Ratios</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many bricks will one 80 lb bag of mortar lay?</h3>
+        <p>One 80 lb bag of pre-blended mortar mix (like Quikrete or Sakrete Type N/S) lays approximately <strong>35 to 37 standard modular bricks</strong> with a 3/8-inch mortar joint. Including 10% trowel waste, plan on <strong>3.2 to 3.5 bags per 100 bricks</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How many 8×8×16 concrete blocks does one 80 lb bag of mortar lay?</h3>
+        <p>Using standard face-shell bedding and 3/8-inch joints, one 80 lb pre-blended mortar bag lays <strong>12 to 14 standard 8×8×16 CMU blocks</strong>—meaning you should order <strong>8 to 9 bags per 100 blocks</strong> with 10% waste.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. Should I use Type S or Type N mortar for brick and block?</h3>
+        <p>Under ASTM C270, use <strong>Type S (1,800 PSI)</strong> for below-grade foundations, concrete block (CMU) structural walls, retaining walls, and stone patios. Use <strong>Type N (750 PSI)</strong> for above-grade exterior brick veneers, chimneys, and soft clay brick.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. What is the difference between 80 lb mortar mix and 70 lb masonry cement?</h3>
+        <p>An <strong>80 lb mortar mix bag</strong> already contains sand and cement—you only add water. A <strong>70 lb masonry cement bag</strong> contains no sand; you mix 1 part cement with 2.5 to 3 parts mason sand on-site, yielding roughly 4× more wet mortar per bag.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. How much water do I add to an 80 lb bag of mortar mix?</h3>
+        <p>Most 80 lb pre-blended mortar bags require <strong>4 to 5 quarts (1 to 1.25 gallons)</strong> of clean water—add roughly 3/4 of the water first and blend slowly until the mortar holds crisp trowel ridges without slumping or running.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Yields assume standard 3/8-inch ASTM C270 joints and face-shell bedding for hollow CMU units. Full-bed stone masonry, deeply raked joints, or oversized jumbo bricks increase mortar demand by 20%–40%.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Masonry, Concrete &amp; Aggregate Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/concrete-block-calculator">
+        <strong>Concrete Block (CMU) Calculator</strong>
+        <span>Calculate 8×8×16 blocks, pallets, and hollow-core grout volume.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-bag-calculator">
+        <strong>Concrete Bag Calculator</strong>
+        <span>Estimate 40, 60, and 80 lb concrete bags for footings and posts.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size continuous strip footings beneath brick and CMU walls.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rebar-calculator">
+        <strong>Rebar Grid &amp; Weight Calculator</strong>
+        <span>Estimate vertical #4/#5 rebar sticks for reinforced CMU walls.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/gravel-calculator">
+        <strong>Gravel &amp; Crushed Stone Calculator</strong>
+        <span>Calculate drainage stone behind retaining walls and bases.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/asphalt-calculator">
+        <strong>Asphalt Paving Calculator</strong>
+        <span>Calculate hot-mix asphalt tonnage and driveway paving costs.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  var UNITS = {
+    brick: { label: 'Number of Bricks', hint: 'Standard modular brick: ~6.75 bricks per sq ft', defQty: 500, perBag80: 35 },
+    cmu8:  { label: 'Number of 8×8×16 Blocks', hint: 'Standard 8" CMU: 1.125 blocks per sq ft', defQty: 350, perBag80: 13 },
+    cmu6:  { label: 'Number of 6×8×16 Blocks', hint: 'Standard 6" CMU: 1.125 blocks per sq ft', defQty: 350, perBag80: 14.5 },
+    cmu12: { label: 'Number of 12×8×16 Blocks', hint: 'Heavy 12" CMU: 1.125 blocks per sq ft', defQty: 250, perBag80: 10.5 },
+    stone: { label: 'Stone Veneer Area (sq ft)', hint: 'Includes scratch coat + setting bed (~12 sq ft per 80 lb bag)', defQty: 200, perBag80: 12 }
+  };
+
+  var TYPES = {
+    M: { psi: '2,500 PSI (ASTM C270 Type M)', use: 'Heavy structural, retaining walls & below-grade' },
+    S: { psi: '1,800 PSI (ASTM C270 Type S)', use: 'Structural CMU, foundations & exterior grade' },
+    N: { psi: '750 PSI (ASTM C270 Type N)', use: 'Above-grade exterior brick veneer & chimneys' },
+    O: { psi: '350 PSI (ASTM C270 Type O)', use: 'Interior non-load-bearing & historic repointing' }
+  };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  document.getElementById('mt-unit').addEventListener('change', function (e) {
+    var u = UNITS[e.target.value] || UNITS.brick;
+    document.getElementById('mt-qty-lbl').textContent = u.label;
+    document.getElementById('mt-qty-hint').textContent = u.hint;
+    document.getElementById('mt-qty').value = String(u.defQty);
+    calculate();
+  });
+
+  function calculate() {
+    var unitKey = document.getElementById('mt-unit').value;
+    var u = UNITS[unitKey] || UNITS.brick;
+    var qty = num('mt-qty');
+    var jointMult = parseFloat(document.getElementById('mt-joint').value) || 1.0;
+    var typeKey = document.getElementById('mt-type').value;
+    var t = TYPES[typeKey] || TYPES.N;
+    var wastePct = num('mt-waste');
+    var bagPrice = num('mt-price');
+
+    var rawBags80 = (qty / u.perBag80) * jointMult;
+    var bags80 = Math.ceil(rawBags80 * (1 + wastePct / 100));
+    var wetCuFt = bags80 * 0.62;
+    var bags70 = Math.max(1, Math.ceil(bags80 / 4.1));
+    var sandCuFt = bags70 * 2.75;
+    var sandYd = sandCuFt / 27;
+    var waterGal = bags80 * 1.1;
+    var totalWt = bags80 * 80;
+
+    var preCost = bags80 * bagPrice;
+    var bulkCost = (bags70 * 13.0) + (sandYd * 42.0);
+
+    document.getElementById('out-bags80').textContent = bags80.toLocaleString('en-US') + ' Bags';
+    document.getElementById('out-sub').textContent =
+      'Type ' + typeKey + ' pre-blended 80 lb bags (incl. ' + wastePct + '% waste)';
+    document.getElementById('out-bags70').textContent = bags70.toLocaleString('en-US') + ' Bags';
+    document.getElementById('out-sand').textContent = '+ ' + sandCuFt.toFixed(0) + ' cu ft (' + sandYd.toFixed(2) + ' yd³) mason sand';
+    document.getElementById('out-cost').textContent = '$' + Math.round(preCost).toLocaleString('en-US');
+    document.getElementById('out-cost-note').textContent = 'Bulk cement+sand option: ~$' + Math.round(bulkCost).toLocaleString('en-US');
+
+    document.getElementById('bd-psi').textContent = t.psi;
+    document.getElementById('bd-vol').textContent = wetCuFt.toFixed(1) + ' cu ft (' + (wetCuFt / 27).toFixed(2) + ' cu yd)';
+    document.getElementById('bd-water').textContent = '~' + Math.round(waterGal) + ' gallons clean water';
+    document.getElementById('bd-wt').textContent = totalWt.toLocaleString('en-US') + ' lbs (' + (bags80 / 42).toFixed(2) + ' pallets)';
+    document.getElementById('bd-use').textContent = t.use;
+  }
+
+  ['mt-qty', 'mt-joint', 'mt-type', 'mt-waste', 'mt-price'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('mt-calc-btn').addEventListener('click', calculate);
+  document.getElementById('mt-reset-btn').addEventListener('click', function () {
+    document.getElementById('mt-unit').value = 'brick';
+    document.getElementById('mt-qty-lbl').textContent = UNITS.brick.label;
+    document.getElementById('mt-qty-hint').textContent = UNITS.brick.hint;
+    document.getElementById('mt-qty').value = '500';
+    document.getElementById('mt-joint').value = '1.00';
+    document.getElementById('mt-type').value = 'N';
+    document.getElementById('mt-waste').value = '10';
+    document.getElementById('mt-price').value = '7.75';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

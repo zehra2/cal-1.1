@@ -192,10 +192,10 @@ body{background:#f5f7fa;margin:0;font-family:-apple-system,BlinkMacSystemFont,'S
     <ul class="coc-toc-rlist">
       <li><a href="<%= baseUrl %>/real-estate/rental-yield-calculator">Rental Yield Calculator</a></li>
       <li><a href="<%= baseUrl %>/real-estate/cap-rate-calculator">Cap Rate Calculator</a></li>
-      <li><a href="<%= baseUrl %>/real-estate/noi-calculator">NOI Calculator</a></li>
+      <li><a href="<%= baseUrl %>/real-estate/cap-rate-calculator">NOI Calculator</a></li>
       <li><a href="<%= baseUrl %>/real-estate/dscr-calculator">DSCR Calculator</a></li>
       <li><a href="<%= baseUrl %>/real-estate/">All Real Estate Tools</a></li>
-      <li><a href="<%= baseUrl %>/loan-calculators/mortgage-calculator">Mortgage Calculator</a></li>
+      <li><a href="<%= baseUrl %>/real-estate/mortgage-calculator">Mortgage Calculator</a></li>
       <li><a href="<%= baseUrl %>/loan-calculators/fha-loan-calculator">FHA Loan Calculator</a></li>
       <li><a href="<%= baseUrl %>/loan-calculators/">All Loan Calculators</a></li>
     </ul>
@@ -207,7 +207,7 @@ body{background:#f5f7fa;margin:0;font-family:-apple-system,BlinkMacSystemFont,'S
     <div class="coc-hero">
       <div class="coc-bc" vocab="https://schema.org/" typeof="BreadcrumbList">
         <span property="itemListElement" typeof="ListItem">
-          <a property="item" typeof="WebPage" href="<%= baseUrl %>/index.php"><span property="name">Home</span></a>
+          <a property="item" typeof="WebPage" href="<%= baseUrl %>/"><span property="name">Home</span></a>
           <meta property="position" content="1">
         </span> ›
         <span property="itemListElement" typeof="ListItem">
@@ -402,7 +402,7 @@ body{background:#f5f7fa;margin:0;font-family:-apple-system,BlinkMacSystemFont,'S
             <div class="coc-bk-row divider"><span class="coc-bk-lbl" style="color:#2563eb;font-weight:800;">Cash-on-Cash Return</span><span class="coc-bk-val" style="color:#2563eb;font-size:.97rem;" id="bk-coc">—</span></div>
           </div>
 
-          <p class="coc-disc">*Pre-tax cash flow only. Does not include appreciation, principal paydown, or tax benefits. Not investment advice. <a href="<%= baseUrl %>/disclaimer" style="color:#94a3b8;text-decoration:underline;"></a>.</p>
+          <p class="coc-disc">*Pre-tax cash flow only. Does not include appreciation, principal paydown, or tax benefits. Not investment advice. <a href="<%= baseUrl %>/terms-and-conditions" style="color:#94a3b8;text-decoration:underline;">Full disclaimer</a>.</p>
         </div>
 
       </div>
@@ -428,7 +428,7 @@ body{background:#f5f7fa;margin:0;font-family:-apple-system,BlinkMacSystemFont,'S
 
       <ol>
         <li><strong>Enter Purchase Details</strong> — Input the property price, your down payment percentage (20% for conventional, 3.5% for FHA, or 100% for all-cash), closing costs (typically 2–5%), and any upfront repairs.</li>
-        <li><strong>Enter Mortgage Terms</strong> — Add your interest rate and loan term. At <%= currentYear %> rates of 7–7.5%, leverage significantly impacts your CoC return. Use our <a href="<%= baseUrl %>/loan-calculators/mortgage-calculator">mortgage calculator</a> to explore different scenarios.</li>
+        <li><strong>Enter Mortgage Terms</strong> — Add your interest rate and loan term. At <%= currentYear %> rates of 7–7.5%, leverage significantly impacts your CoC return. Use our <a href="<%= baseUrl %>/real-estate/mortgage-calculator">mortgage calculator</a> to explore different scenarios.</li>
         <li><strong>Enter Rental Income</strong> — Input monthly rent and vacancy rate. The <strong>1% rule</strong> says rent should be ≥1% of purchase price for positive cash flow.</li>
         <li><strong>Enter Operating Expenses</strong> — Include property tax, insurance, maintenance (use the 1% rule: 1% of property value annually), management fees, and HOA costs.</li>
         <li><strong>Review Results</strong> — See your CoC return, NOI, cap rate, monthly cash flow, and a benchmark comparison. A <strong>good CoC return is 8–12%</strong> in 2026.</li>
@@ -701,8 +701,8 @@ body{background:#f5f7fa;margin:0;font-family:-apple-system,BlinkMacSystemFont,'S
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
         <a href="<%= baseUrl %>/real-estate/rental-yield-calculator" style="display:block;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem;text-decoration:none;color:#1e3a8a;font-weight:600;font-size:.9rem;text-align:center;">🏠 Rental Yield Calculator</a>
         <a href="<%= baseUrl %>/real-estate/cap-rate-calculator" style="display:block;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem;text-decoration:none;color:#1e3a8a;font-weight:600;font-size:.9rem;text-align:center;">📊 Cap Rate Calculator</a>
-        <a href="<%= baseUrl %>/real-estate/noi-calculator" style="display:block;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem;text-decoration:none;color:#1e3a8a;font-weight:600;font-size:.9rem;text-align:center;">💰 NOI Calculator</a>
-        <a href="<%= baseUrl %>/loan-calculators/mortgage-calculator" style="display:block;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem;text-decoration:none;color:#1e3a8a;font-weight:600;font-size:.9rem;text-align:center;">🏦 Mortgage Calculator</a>
+        <a href="<%= baseUrl %>/real-estate/cap-rate-calculator" style="display:block;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem;text-decoration:none;color:#1e3a8a;font-weight:600;font-size:.9rem;text-align:center;">💰 NOI Calculator</a>
+        <a href="<%= baseUrl %>/real-estate/mortgage-calculator" style="display:block;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem;text-decoration:none;color:#1e3a8a;font-weight:600;font-size:.9rem;text-align:center;">🏦 Mortgage Calculator</a>
         <a href="<%= baseUrl %>/loan-calculators/fha-loan-calculator" style="display:block;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem;text-decoration:none;color:#1e3a8a;font-weight:600;font-size:.9rem;text-align:center;">🏠 FHA Loan Calculator</a>
         <a href="<%= baseUrl %>/real-estate/" style="display:block;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem;text-decoration:none;color:#1e3a8a;font-weight:600;font-size:.9rem;text-align:center;">🏘️ All Real Estate Tools</a>
       </div>
@@ -754,10 +754,10 @@ body{background:#f5f7fa;margin:0;font-family:-apple-system,BlinkMacSystemFont,'S
         <li><a href="<%= baseUrl %>/real-estate/cash-on-cash-return-calculator" class="active">💵 Cash-on-Cash Return</a></li>
         <li><a href="<%= baseUrl %>/real-estate/rental-yield-calculator">🏠 Rental Yield Calculator</a></li>
         <li><a href="<%= baseUrl %>/real-estate/cap-rate-calculator">📊 Cap Rate Calculator</a></li>
-        <li><a href="<%= baseUrl %>/real-estate/noi-calculator">💰 NOI Calculator</a></li>
+        <li><a href="<%= baseUrl %>/real-estate/cap-rate-calculator">💰 NOI Calculator</a></li>
         <li><a href="<%= baseUrl %>/real-estate/dscr-calculator">📈 DSCR Calculator</a></li>
         <li><a href="<%= baseUrl %>/real-estate/">🏘️ All Real Estate Tools</a></li>
-        <li><a href="<%= baseUrl %>/loan-calculators/mortgage-calculator">🏦 Mortgage Calculator</a></li>
+        <li><a href="<%= baseUrl %>/real-estate/mortgage-calculator">🏦 Mortgage Calculator</a></li>
         <li><a href="<%= baseUrl %>/loan-calculators/fha-loan-calculator">🏠 FHA Loan Calculator</a></li>
         <li><a href="<%= baseUrl %>/loan-calculators/">💳 All Loan Calculators</a></li>
       </ul>

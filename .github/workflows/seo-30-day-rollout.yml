@@ -1,13 +1,15 @@
-name: 30-Day Automated SEO Calculator Rollout
+name: SEO Calculator Rollout & Sitemap Sync (Manual Until AdSense Approved)
 
 on:
-  schedule:
-    # Runs daily at 09:00 UTC (04:00/05:00 US Eastern) for 30 days until Day 30 completes
-    - cron: '0 9 * * *'
+  # NOTE: Unattended daily cron is paused until Google AdSense approves the site,
+  # ensuring every newly published calculator is individually researched and never
+  # flagged as scaled template content. To enable daily automation later, uncomment:
+  # schedule:
+  #   - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
       day:
-        description: 'Optional specific day number (1-30) to run instead of auto-advancing'
+        description: 'Specific day number (1-30) to run, or leave blank for --sync-only'
         required: false
         default: ''
 
@@ -19,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  daily-rollout:
+  seo-sync:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -36,28 +38,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run daily SEO calculator rollout
+      - name: Run SEO rollout or sitemap sync
         env:
           MANUAL_DAY: ${{ github.event.inputs.day }}
         run: |
           if [ -n "$MANUAL_DAY" ]; then
             npx tsx scripts/daily-seo-rollout.ts --day="$MANUAL_DAY"
           else
-            npx tsx scripts/daily-seo-rollout.ts
+            npx tsx scripts/daily-seo-rollout.ts --sync-only
           fi
 
       - name: Verify TypeScript build & EJS templates
         run: npm run build
 
-      - name: Commit and push daily SEO updates
+      - name: Commit and push updates
         run: |
           if [ -z "$(git status --porcelain)" ]; then
-            echo "No changes to commit (rollout already completed or up to date)."
+            echo "No changes to commit."
             exit 0
           fi
           DAY_NUM=$(node -e "console.log(JSON.parse(require('fs').readFileSync('scripts/rollout-state.json','utf8')).lastCompletedDay)")
           git config user.name "AmericaCalculator SEO Bot"
           git config user.email "seo-bot@americacalculator.com"
           git add views/pages src/pages-meta.json sitemap.xml llms.txt robots.txt server.ts scripts/rollout-state.json
-          git commit -m "chore(seo): day ${DAY_NUM}/30 automated calculator rollout, schema & sitemap sync"
+          git commit -m "chore(seo): day ${DAY_NUM}/30 calculator rollout & sitemap sync"
           git push origin HEAD

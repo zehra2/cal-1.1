@@ -1,0 +1,493 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.15rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Floor Joist Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Floor Joist Calculator — IRC R502.3.1 Span Check, Joist Count, Hangers &amp; Subfloor</h1>
+    <p class="ac-lead">
+      Calculate exact floor or deck joist quantities, stock lumber lengths, double rim joists, mid-span solid blocking, Simpson-style joist hangers, and 3/4" T&amp;G subfloor plywood sheets—with a live IRC Table R502.3.1(2) clear-span check for #2 SPF, Southern Yellow Pine, and Douglas Fir.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Floor Joist Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="fj-span">Joist Clear Span (feet)</label>
+            <input type="number" id="fj-span" value="14" min="4" max="24" step="0.5">
+            <div class="ac-hint">Bearing wall to bearing wall / girder beam</div>
+          </div>
+          <div class="ac-field">
+            <label for="fj-len">Floor / Rim Length (feet)</label>
+            <input type="number" id="fj-len" value="24" min="4" max="200" step="1">
+            <div class="ac-hint">Length perpendicular to joist direction</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="fj-size">Joist Lumber Size</label>
+            <select id="fj-size">
+              <option value="2x6">2×6 (1-1/2" × 5-1/2" actual)</option>
+              <option value="2x8">2×8 (1-1/2" × 7-1/4" actual)</option>
+              <option value="2x10" selected>2×10 (1-1/2" × 9-1/4" actual)</option>
+              <option value="2x12">2×12 (1-1/2" × 11-1/4" actual)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="fj-species">Wood Species (#2 Grade)</label>
+            <select id="fj-species">
+              <option value="spf" selected>#2 Spruce-Pine-Fir (SPF — Interior)</option>
+              <option value="syp">#2 Southern Yellow Pine (SYP / PT Deck)</option>
+              <option value="dfl">#2 Douglas Fir-Larch (West Coast)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="fj-space">On-Center Joist Spacing</label>
+            <select id="fj-space">
+              <option value="12">12" O.C. (Heavy Tile / Composite Deck)</option>
+              <option value="16" selected>16" O.C. (Standard US Residential)</option>
+              <option value="24">24" O.C. (Light Load / Thick Subfloor)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="fj-waste">Lumber Waste Factor (%)</label>
+            <select id="fj-waste">
+              <option value="5">5% (Simple Rectangle)</option>
+              <option value="10" selected>10% (Standard Contractor Allowance)</option>
+              <option value="15">15% (Stair Openings / Double Joists)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="fj-price">Price per Joist Board ($ USD)</label>
+            <input type="number" id="fj-price" value="22.50" min="4" max="120" step="0.50">
+            <div class="ac-hint">Auto-updates with size/span; edit to local yard quote</div>
+          </div>
+          <div class="ac-field">
+            <label for="fj-sub">Include 3/4" T&amp;G Subfloor?</label>
+            <select id="fj-sub">
+              <option value="yes" selected>Yes ($42/sheet 4×8 Advantech/OSB)</option>
+              <option value="no">No (Open Deck Frame Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="fj-calc-btn">Calculate Floor Joists</button>
+          <button type="button" class="ac-btn-reset" id="fj-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Total Joist Lumber to Order</div>
+          <div class="ac-kpi-value" id="out-joists">21 Joists (14-ft 2×10)</div>
+          <div class="ac-kpi-sub" id="out-sub">19 field joists + 10% waste + 4 rim boards (12-ft)</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-span">
+          IRC R502.3.1(2) PASS: 14.0 ft span is within the 14' 6" max allowable span for #2 SPF 2×10 @ 16" O.C. (40 psf live / 10 psf dead, L/360).
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Estimated Material Cost</div>
+            <div class="val" id="out-cost">$1,226</div>
+            <div class="note" id="out-cost-note">Joists + rims + hangers + subfloor</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Joist Hangers &amp; Blocking</div>
+            <div class="val" id="out-hangers">38 Hangers</div>
+            <div class="note" id="out-block">1 mid-span blocking row (~24 lin ft)</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Complete Framing Takeoff Breakdown</h3>
+          <div class="ac-brow"><span>Floor Area Covered</span><strong id="bd-area">336 sq ft (14' × 24')</strong></div>
+          <div class="ac-brow"><span>Field Joists (Exact Layout)</span><strong id="bd-field">19 joists @ 16" O.C.</strong></div>
+          <div class="ac-brow"><span>Rim / Band Joists (2 Sides)</span><strong id="bd-rims">48 lin ft → 4 boards (12-ft)</strong></div>
+          <div class="ac-brow"><span>Mid-Span Blocking (Every 8 ft)</span><strong id="bd-blk">1 row → 2 boards (12-ft)</strong></div>
+          <div class="ac-brow"><span>4×8 T&amp;G Subfloor Sheets (+8%)</span><strong id="bd-sheets">12 sheets (23/32" / 3/4" OSB)</strong></div>
+          <div class="ac-brow"><span>Total Joist &amp; Rim Board Feet</span><strong id="bd-bf">617 BF total framing</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How Floor Joist Quantities &amp; Spans Are Calculated</h2>
+    <p>
+      Residential floor framing follows <strong>IRC Table R502.3.1(2)</strong> for living areas (40 psf live load, 10 psf dead load, L/360 maximum deflection). A safe takeoff checks both structural span capacity and complete framing accessories—including band/rim joists, solid mid-span blocking, doubled joists under parallel partition walls, and hurricane-rated joist hangers.
+    </p>
+    <div class="ac-formula">
+Field Joists       = ceil((Floor Length × 12) ÷ Spacing O.C.) + 1
+Order Joists       = ceil(Field Joists × (1 + Waste% ÷ 100))
+Rim Joist Lin Ft   = Floor Length × 2   (both ends of joists)
+Blocking Rows      = floor(Joist Span ÷ 8)   [1 row required for spans > 8 ft]
+Joist Hangers      = Field Joists × 2        [when hung flush on ledger/beam]
+4×8 Subfloor Sheets = ceil(((Span × Length) ÷ 32) × 1.08)
+    </div>
+
+    <h3>Field Estimating Notes From US Framers</h3>
+    <ul>
+      <li><strong>Doubled Joists &amp; Openings:</strong> Always add 2 extra joists for every parallel interior partition wall, heavy soaking tub, or kitchen island—and double both header and trimmer joists around stair openings.</li>
+      <li><strong>Crown Every Joist Up:</strong> Sight down every dimensional 2×8, 2×10, or 2×12 before nailing and install the natural bow ("crown") facing upward so floor loads flatten the joist instead of sagging it.</li>
+      <li><strong>Bridging / Solid Blocking (IRC R502.7.1):</strong> Joists with a nominal depth-to-thickness ratio exceeding 5:1 (2×10 and 2×12) require full-depth solid blocking or cross-bridging at all bearing points and every 8 feet along the span to prevent lateral twisting.</li>
+      <li><strong>Tile Floors Require L/360–L/720 Stiffness:</strong> Standard IRC tables limit deflection to L/360 (suitable for ceramic tile). Natural stone or marble floors require L/720 stiffness—tighten joist spacing to <strong>12" O.C.</strong> or step up one lumber depth.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>IRC Table R502.3.1(2) Floor Joist Span Reference (40 psf Live / 10 psf Dead, L/360)</h2>
+    <p>
+      Maximum clear spans (inside face to inside face of bearing supports) for residential living areas using standard US <strong>#2 Grade</strong> kiln-dried framing lumber, paired with typical 2026 retail board prices.
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Joist Size</th>
+            <th>Spacing</th>
+            <th>#2 SPF Max Span</th>
+            <th>#2 SYP Max Span</th>
+            <th>#2 Doug Fir Max Span</th>
+            <th>Avg 12-ft Price</th>
+            <th>Avg 16-ft Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>2×6</strong></td><td>12" O.C.</td><td>9'-11"</td><td>10'-9"</td><td>10'-11"</td><td>$9 – $12</td><td>$13 – $17</td></tr>
+          <tr><td><strong>2×6</strong></td><td>16" O.C.</td><td>9'-2"</td><td>9'-9"</td><td>9'-11"</td><td>$9 – $12</td><td>$13 – $17</td></tr>
+          <tr><td><strong>2×8</strong></td><td>12" O.C.</td><td>12'-7"</td><td>14'-2"</td><td>14'-5"</td><td>$13 – $17</td><td>$18 – $23</td></tr>
+          <tr><td><strong>2×8</strong></td><td>16" O.C.</td><td>11'-4"</td><td>12'-10"</td><td>13'-1"</td><td>$13 – $17</td><td>$18 – $23</td></tr>
+          <tr><td><strong>2×8</strong></td><td>24" O.C.</td><td>9'-3"</td><td>10'-6"</td><td>10'-9"</td><td>$13 – $17</td><td>$18 – $23</td></tr>
+          <tr><td><strong>2×10</strong></td><td>12" O.C.</td><td>16'-0"</td><td>18'-0"</td><td>18'-5"</td><td>$17 – $22</td><td>$23 – $30</td></tr>
+          <tr><td><strong>2×10</strong></td><td>16" O.C.</td><td>14'-6"</td><td>16'-1"</td><td>16'-5"</td><td>$17 – $22</td><td>$23 – $30</td></tr>
+          <tr><td><strong>2×10</strong></td><td>24" O.C.</td><td>11'-10"</td><td>13'-2"</td><td>13'-5"</td><td>$17 – $22</td><td>$23 – $30</td></tr>
+          <tr><td><strong>2×12</strong></td><td>16" O.C.</td><td>16'-10"</td><td>18'-5"</td><td>19'-1"</td><td>$24 – $31</td><td>$32 – $42</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Floor Joist Framing Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 14×24 ft Living Room Addition (2×10 #2 SPF @ 16" O.C.)</h3>
+        <p>
+          Framing a 336 sq ft room addition with 14-ft joist clear span along a 24-ft foundation wall using #2 SPF lumber and 3/4" T&amp;G subflooring.
+        </p>
+        <ul>
+          <li><strong>Span Check:</strong> 14'-0" &le; 14'-6" (#2 SPF 2×10 @ 16" O.C.) → <strong>PASS</strong></li>
+          <li><strong>Field + Waste:</strong> ceil(24×12 ÷ 16) + 1 = 19 joists → <strong>21 fourteen-foot 2×10s</strong></li>
+          <li><strong>Rims &amp; Blocking:</strong> 4 rim boards (12-ft) + 2 blocking boards (12-ft) + <strong>38 LUS210 hangers</strong></li>
+          <li><strong>Subfloor:</strong> ceil(336 ÷ 32 × 1.08) = <strong>12 sheets 3/4" T&amp;G OSB</strong></li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 12×20 ft Raised Wood Deck Frame (2×8 #2 PT SYP @ 16" O.C.)</h3>
+        <p>
+          Framing an outdoor 240 sq ft deck with 12-ft clear span from house ledger to drop beam using pressure-treated #2 Southern Yellow Pine.
+        </p>
+        <ul>
+          <li><strong>Span Check:</strong> 12'-0" &le; 12'-10" (#2 SYP 2×8 @ 16" O.C., wet-service check per IRC R507.6) → <strong>PASS</strong></li>
+          <li><strong>Field Joists:</strong> ceil(20×12 ÷ 16) + 1 = 16 field joists → order <strong>18 twelve-foot PT 2×8s</strong></li>
+          <li><strong>Ledger &amp; Rim:</strong> 2 twenty-foot (or 4 ten-foot) PT 2×8s + <strong>16 ZMAX LUS28Z ledger hangers</strong></li>
+          <li><strong>Note:</strong> If installing composite decking, tighten to <strong>12" O.C.</strong> (21 field joists)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Floor Joists</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How far can a 2×10 floor joist span at 16 inches on center?</h3>
+        <p>Under <strong>IRC Table R502.3.1(2)</strong> (40 psf live / 10 psf dead, L/360), a #2 <strong>Spruce-Pine-Fir (SPF)</strong> 2×10 spaced at 16" O.C. spans up to <strong>14 feet 6 inches</strong>, while #2 <strong>Southern Yellow Pine</strong> spans up to <strong>16 feet 1 inch</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How many floor joists do I need for a 20-foot room at 16" O.C.?</h3>
+        <p>Divide 240 inches (20 ft × 12) by 16 inches and add 1 starter joist: <code>(240 ÷ 16) + 1 = 16 field joists</code>. Add 10% waste (2 extra boards) for crowned culls or doubled partition joists, totaling <strong>18 joists</strong> plus rim boards.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. Should I space floor joists 12", 16", or 24" on center?</h3>
+        <p><strong>16" O.C.</strong> is the US residential standard because 4×8 subfloor sheets land cleanly on joist centers (3 joists per 4-ft edge). Use <strong>12" O.C.</strong> for natural stone tile, heavy loads, or composite decks; reserve <strong>24" O.C.</strong> for engineered I-joists with thick 7/8"–1-1/8" subflooring.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. When is solid blocking or bridging required between floor joists?</h3>
+        <p>IRC R502.7.1 requires full-depth solid blocking at all bearing walls/beams and at least one mid-span row of solid blocking or cross-bridging for 2×10 and 2×12 joists spanning more than <strong>8 feet</strong> to prevent twisting and floor squeaks.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. What size joist hangers and nails should I use?</h3>
+        <p>Match the hanger to your lumber depth (e.g., Simpson <strong>LUS28</strong> for 2×8, <strong>LUS210</strong> for 2×10) and use corrosion-resistant <strong>ZMAX/galvanized</strong> hangers outdoors. Always fill every nail hole with structural <strong>10d × 1-1/2" or #9 structural connector screws</strong>—never drywall or standard deck screws.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Span checks reflect 2021/2024 IRC Table R502.3.1(2) dry-service 40 psf live / 10 psf dead load residential tables. Heavy snow loads, cantilevered decks, wet-service pressure-treated reductions (IRC R507.6), or concentrated point loads require verification by a local building inspector or structural engineer.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Framing, Deck &amp; Structural Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/deck-board-calculator">
+        <strong>Deck Board Calculator</strong>
+        <span>Estimate 5/4×6 PT, cedar, and composite deck boards &amp; screws.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/stair-calculator">
+        <strong>Stair Stringer Calculator</strong>
+        <span>Calculate IRC R311.7 rise, run, 2×12 stringer length &amp; throat depth.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/wall-stud-calculator">
+        <strong>Wall Stud Calculator</strong>
+        <span>Calculate 2×4/2×6 wall studs, double top plates, and sheathing.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rafter-calculator">
+        <strong>Roof Rafter Length Calculator</strong>
+        <span>Calculate common roof rafters, pitch multipliers &amp; birdsmouths.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/board-foot-calculator">
+        <strong>Board Foot Calculator</strong>
+        <span>Convert framing lumber orders into total board feet &amp; pricing.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/sonotube-concrete-calculator">
+        <strong>Sonotube Concrete Calculator</strong>
+        <span>Size deck pier concrete tubes &amp; 80 lb concrete bag counts.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Max spans in feet (IRC Table R502.3.1(2), 40 psf live / 10 psf dead, L/360)
+  var SPANS = {
+    spf: {
+      '2x6':  { 12: 9.92,  16: 9.17,  24: 7.50 },
+      '2x8':  { 12: 12.58, 16: 11.33, 24: 9.25 },
+      '2x10': { 12: 16.00, 16: 14.50, 24: 11.83 },
+      '2x12': { 12: 19.50, 16: 16.83, 24: 13.75 }
+    },
+    syp: {
+      '2x6':  { 12: 10.75, 16: 9.75,  24: 8.50 },
+      '2x8':  { 12: 14.17, 16: 12.83, 24: 10.50 },
+      '2x10': { 12: 18.00, 16: 16.08, 24: 13.17 },
+      '2x12': { 12: 21.58, 16: 18.42, 24: 15.08 }
+    },
+    dfl: {
+      '2x6':  { 12: 10.92, 16: 9.92,  24: 8.67 },
+      '2x8':  { 12: 14.42, 16: 13.08, 24: 10.75 },
+      '2x10': { 12: 18.42, 16: 16.42, 24: 13.42 },
+      '2x12': { 12: 22.00, 16: 19.08, 24: 15.58 }
+    }
+  };
+
+  var PRICE_PER_LF = { '2x6': 0.95, '2x8': 1.25, '2x10': 1.60, '2x12': 2.25 };
+  var BF_FACTOR = { '2x6': 1.0, '2x8': 1.3333, '2x10': 1.6667, '2x12': 2.0 };
+  var SPECIES_LABEL = { spf: '#2 SPF', syp: '#2 SYP', dfl: '#2 Douglas Fir' };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function fmtFtIn(ftDec) {
+    var ft = Math.floor(ftDec);
+    var ins = Math.round((ftDec - ft) * 12);
+    if (ins === 12) { ft += 1; ins = 0; }
+    return ft + "' " + ins + '"';
+  }
+
+  function syncDefaultPrice() {
+    var span = Math.max(4, num('fj-span'));
+    var size = document.getElementById('fj-size').value;
+    var stockFt = Math.max(8, Math.ceil(span / 2) * 2);
+    var p = (PRICE_PER_LF[size] || 1.6) * stockFt;
+    document.getElementById('fj-price').value = p.toFixed(2);
+  }
+
+  document.getElementById('fj-size').addEventListener('change', function () { syncDefaultPrice(); calculate(); });
+  document.getElementById('fj-span').addEventListener('change', function () { syncDefaultPrice(); calculate(); });
+
+  function calculate() {
+    var span = Math.max(4, num('fj-span'));
+    var len = Math.max(4, num('fj-len'));
+    var size = document.getElementById('fj-size').value;
+    var species = document.getElementById('fj-species').value;
+    var space = parseInt(document.getElementById('fj-space').value, 10) || 16;
+    var waste = num('fj-waste');
+    var boardPrice = num('fj-price');
+    var incSub = document.getElementById('fj-sub').value === 'yes';
+
+    var stockFt = Math.max(8, Math.ceil(span / 2) * 2);
+    var fieldJoists = Math.ceil((len * 12) / space) + 1;
+    var orderJoists = Math.ceil(fieldJoists * (1 + waste / 100));
+
+    var rimLf = len * 2;
+    var rimBoards12 = Math.ceil(rimLf / 12);
+    var blockRows = span > 8 ? Math.floor(span / 8) : 0;
+    var blockLf = blockRows * len;
+    var blockBoards12 = Math.ceil(blockLf / 12);
+
+    var hangers = fieldJoists * 2;
+    var area = span * len;
+    var subSheets = incSub ? Math.ceil((area / 32) * 1.08) : 0;
+
+    var pricePerLf = stockFt > 0 ? boardPrice / stockFt : 1.5;
+    var joistCost = orderJoists * boardPrice;
+    var rimBlockCost = (rimBoards12 + blockBoards12) * 12 * pricePerLf;
+    var hangerCost = hangers * 2.75;
+    var subCost = subSheets * 42;
+    var totalCost = joistCost + rimBlockCost + hangerCost + subCost;
+
+    var totalLf = (orderJoists * stockFt) + ((rimBoards12 + blockBoards12) * 12);
+    var totalBf = totalLf * (BF_FACTOR[size] || 1.6667);
+
+    var maxSpan = (SPANS[species] && SPANS[species][size] && SPANS[species][size][space]) || 14;
+    var pass = span <= maxSpan;
+
+    document.getElementById('out-joists').textContent = orderJoists + ' Joists (' + stockFt + '-ft ' + size + ')';
+    document.getElementById('out-sub').textContent =
+      fieldJoists + ' field joists + ' + waste + '% waste + ' + rimBoards12 + ' rim boards (12-ft)';
+
+    var spanEl = document.getElementById('out-span');
+    if (pass) {
+      spanEl.className = 'ac-code-bar ac-code-pass';
+      spanEl.textContent = 'IRC R502.3.1(2) PASS: ' + span.toFixed(1) + ' ft span is within the ' + fmtFtIn(maxSpan) + ' max allowable span for ' + SPECIES_LABEL[species] + ' ' + size + ' @ ' + space + '" O.C. (40 psf live / 10 psf dead, L/360).';
+    } else {
+      spanEl.className = 'ac-code-bar ac-code-warn';
+      spanEl.textContent = 'OVERSPANNED (' + span.toFixed(1) + ' ft > ' + fmtFtIn(maxSpan) + ' max): Upgrade to deeper lumber, tighten spacing to 12" O.C., or add a mid-span girder beam.';
+    }
+
+    document.getElementById('out-cost').textContent = '$' + Math.round(totalCost).toLocaleString('en-US');
+    document.getElementById('out-cost-note').textContent = incSub
+      ? 'Joists + rims + hangers + ' + subSheets + ' subfloor sheets'
+      : 'Joists + rims + blocking + ' + hangers + ' hangers';
+    document.getElementById('out-hangers').textContent = hangers + ' Hangers';
+    document.getElementById('out-block').textContent = blockRows > 0
+      ? blockRows + ' mid-span blocking row(s) (' + blockLf + ' lin ft)'
+      : 'End rim blocking only (span ≤ 8 ft)';
+
+    document.getElementById('bd-area').textContent = Math.round(area).toLocaleString('en-US') + ' sq ft (' + span + "' × " + len + "')";
+    document.getElementById('bd-field').textContent = fieldJoists + ' joists @ ' + space + '" O.C.';
+    document.getElementById('bd-rims').textContent = rimLf + ' lin ft → ' + rimBoards12 + ' boards (12-ft)';
+    document.getElementById('bd-blk').textContent = blockRows > 0 ? (blockRows + ' row → ' + blockBoards12 + ' boards (12-ft)') : 'None mid-span (≤ 8 ft span)';
+    document.getElementById('bd-sheets').textContent = incSub ? (subSheets + ' sheets (23/32" / 3/4" T&G OSB)') : 'Excluded (open deck frame)';
+    document.getElementById('bd-bf').textContent = Math.round(totalBf).toLocaleString('en-US') + ' BF total framing';
+  }
+
+  ['fj-span', 'fj-len', 'fj-species', 'fj-space', 'fj-waste', 'fj-price', 'fj-sub'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('fj-calc-btn').addEventListener('click', calculate);
+  document.getElementById('fj-reset-btn').addEventListener('click', function () {
+    document.getElementById('fj-span').value = '14';
+    document.getElementById('fj-len').value = '24';
+    document.getElementById('fj-size').value = '2x10';
+    document.getElementById('fj-species').value = 'spf';
+    document.getElementById('fj-space').value = '16';
+    document.getElementById('fj-waste').value = '10';
+    document.getElementById('fj-price').value = '22.50';
+    document.getElementById('fj-sub').value = 'yes';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

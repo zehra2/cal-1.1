@@ -1,949 +1,455 @@
 <%- include('../../partials/header') %>
 <style>
-/* ==========================================================================
-   EXECUTIVE STAIR CALCULATOR DESIGN
-   ========================================================================== */
-body {
-  background-color: #f8fafc;
-  color: #1e293b;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-}
-
-.st-wrap {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-}
-
-/* Breadcrumb & Hero */
-.st-bc {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  color: #64748b;
-  margin-bottom: 1rem;
-}
-.st-bc a {
-  color: #2563eb;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.st-bc a:hover {
-  color: #1d4ed8;
-}
-.st-hero {
-  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-  color: #ffffff;
-  border-radius: 16px;
-  padding: 2.25rem 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
-  position: relative;
-  overflow: hidden;
-}
-.st-hero::after {
-  content: '';
-  position: absolute;
-  top: -40%;
-  right: -30%;
-  width: 160%;
-  height: 160%;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 60%);
-  pointer-events: none;
-}
-.st-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #bfdbfe;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  margin-bottom: 0.75rem;
-}
-.st-hero h1 {
-  font-size: 2.2rem;
-  font-weight: 850;
-  color: #ffffff;
-  margin: 0 0 0.6rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-.st-hero p {
-  font-size: 1.02rem;
-  color: #cbd5e1;
-  line-height: 1.6;
-  margin: 0;
-  max-width: 800px;
-}
-
-/* ==========================================================================
-   UNIFIED HORIZONTAL CALCULATOR CARD (3 INPUTS IN ONE ROW, ANSWERS IN ONE ROW)
-   ========================================================================== */
-.st-calc-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 2rem;
-  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-  margin-bottom: 2.5rem;
-}
-.st-card-title-wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1.5px solid #f1f5f9;
-}
-.st-card-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.st-live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
-  font-size: 0.72rem;
-  font-weight: 750;
-  padding: 3px 8px;
-  border-radius: 6px;
-  text-transform: uppercase;
-}
-.st-live-dot {
-  width: 6px;
-  height: 6px;
-  background: #10b981;
-  border-radius: 50%;
-  animation: stPulse 1.8s infinite;
-}
-@keyframes stPulse {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  50% { transform: scale(1.3); opacity: 1; }
-  100% { transform: scale(0.95); opacity: 0.8; }
-}
-
-/* 1. THREE TEXT BOXES IN ONE ROW */
-.st-input-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
-}
-.st-input-box {
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 14px 16px;
-  transition: all 0.2s ease;
-}
-.st-input-box:focus-within {
-  background: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
-.st-input-label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 750;
-  color: #334155;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.st-affix-input {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.st-affix-input input {
-  width: 100%;
-  padding: 10px 38px 10px 12px;
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #0f172a;
-  background: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.15s;
-}
-.st-affix-input input:focus {
-  border-color: #2563eb;
-}
-.st-affix-unit {
-  position: absolute;
-  right: 12px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #64748b;
-  pointer-events: none;
-}
-.st-input-sub {
-  display: block;
-  font-size: 0.74rem;
-  color: #64748b;
-  margin-top: 6px;
-  line-height: 1.35;
-}
-
-/* Quick Ceiling Presets */
-.st-preset-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 1.75rem;
-  padding: 8px 12px;
-  background: #f1f5f9;
-  border-radius: 8px;
-}
-.st-preset-title {
-  font-size: 0.74rem;
-  font-weight: 750;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-right: 4px;
-}
-.st-preset-btn {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #334155;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  padding: 4px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.st-preset-btn:hover {
-  background: #0f172a;
-  color: #ffffff;
-  border-color: #0f172a;
-}
-
-/* 2. ANSWERS IN ONE ROW */
-.st-answer-section {
-  margin-top: 0.5rem;
-}
-.st-answer-header {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  margin-bottom: 0.75rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.st-answer-row {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin-bottom: 1.25rem;
-}
-.st-ans-card {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 14px 12px;
-  text-align: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-  transition: transform 0.15s, border-color 0.15s;
-}
-.st-ans-card:hover {
-  transform: translateY(-2px);
-  border-color: #cbd5e1;
-}
-.st-ans-card.primary {
-  background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
-  border-color: #93c5fd;
-}
-.st-ans-card.accent {
-  background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
-  border-color: #86efac;
-}
-.st-ans-lbl {
-  font-size: 0.7rem;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748b;
-  display: block;
-  margin-bottom: 4px;
-}
-.st-ans-val {
-  font-size: 1.55rem;
-  font-weight: 850;
-  color: #0f172a;
-  line-height: 1.15;
-  margin-bottom: 4px;
-}
-.st-ans-card.primary .st-ans-val {
-  color: #1d4ed8;
-}
-.st-ans-card.accent .st-ans-val {
-  color: #059669;
-}
-.st-ans-sub {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #64748b;
-  display: block;
-  line-height: 1.3;
-}
-
-/* Secondary Ergonomic Indicator Bar */
-.st-feedback-bar {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 12px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-.st-fb-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  color: #334155;
-}
-.st-fb-badge {
-  font-size: 0.72rem;
-  font-weight: 750;
-  padding: 3px 8px;
-  border-radius: 6px;
-}
-.st-badge-ok {
-  background: #dcfce7;
-  color: #15803d;
-  border: 1px solid #86efac;
-}
-.st-badge-warn {
-  background: #fef3c7;
-  color: #b45309;
-  border: 1px solid #fde68a;
-}
-.st-fb-lumber {
-  font-weight: 700;
-  color: #1e293b;
-}
-
-/* Quick Actions */
-.st-actions-bar {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 1rem;
-}
-.st-act-btn {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 0.15s;
-  text-decoration: none;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
-}
-.st-act-btn:hover {
-  background: #0f172a;
-  color: #ffffff;
-  border-color: #0f172a;
-}
-
-/* ==========================================================================
-   ARTICLE CONTENT & REFERENCE TABLES
-   ========================================================================== */
-.st-content-section {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 2.25rem 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-  line-height: 1.75;
-  color: #334155;
-}
-.st-content-section h2 {
-  font-size: 1.55rem;
-  color: #0f172a;
-  margin: 0 0 1rem;
-  font-weight: 850;
-  border-bottom: 2px solid #eff6ff;
-  padding-bottom: 0.5rem;
-  letter-spacing: -0.02em;
-}
-.st-content-section h3 {
-  font-size: 1.15rem;
-  color: #1e293b;
-  margin: 1.6rem 0 0.65rem;
-  font-weight: 750;
-}
-.st-content-section p {
-  margin: 0 0 1.25rem;
-  font-size: 0.96rem;
-  color: #475569;
-}
-.st-table-wrap {
-  overflow-x: auto;
-  margin: 1.25rem 0 1.5rem;
-}
-.st-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.st-table th, .st-table td {
-  padding: 11px 14px;
-  border-bottom: 1px solid #f1f5f9;
-  text-align: left;
-}
-.st-table th {
-  background: #f8fafc;
-  color: #0f172a;
-  font-weight: 750;
-  border-bottom: 2px solid #e2e8f0;
-}
-.st-table tr:nth-child(even) td {
-  background: #fbfcfe;
-}
-.st-formula-box {
-  background: #f1f5f9;
-  border-left: 4px solid #2563eb;
-  padding: 1rem 1.25rem;
-  font-family: monospace;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 1rem 0;
-  border-radius: 0 8px 8px 0;
-}
-
-/* FAQ Accordion */
-.st-faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 1rem;
-}
-.st-faq-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #ffffff;
-  transition: border-color 0.2s;
-}
-.st-faq-card.open {
-  border-color: #bfdbfe;
-}
-.st-faq-q {
-  background: #f8fafc;
-  padding: 14px 18px;
-  font-weight: 750;
-  font-size: 0.96rem;
-  color: #0f172a;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  user-select: none;
-}
-.st-faq-q:hover {
-  background: #f1f5f9;
-}
-.st-faq-q::after {
-  content: '+';
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #2563eb;
-  margin-left: 12px;
-}
-.st-faq-card.open .st-faq-q::after {
-  content: '−';
-}
-.st-faq-a {
-  padding: 16px 18px;
-  color: #475569;
-  line-height: 1.7;
-  font-size: 0.92rem;
-  display: none;
-  background: #ffffff;
-  border-top: 1px solid #f1f5f9;
-}
-.st-faq-card.open .st-faq-a {
-  display: block;
-}
-
-/* Related Tools Grid */
-.st-related-wrap {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 2rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-}
-.st-related-title {
-  font-size: 1.25rem;
-  color: #0f172a;
-  font-weight: 800;
-  margin: 0 0 1.25rem;
-}
-.st-related-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 14px;
-}
-.st-related-card {
-  display: block;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 16px;
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.15s;
-}
-.st-related-card:hover {
-  border-color: #2563eb;
-  transform: translateY(-2px);
-  background: #ffffff;
-}
-
-/* Print Styles */
-@media print {
-  header, footer, .st-bc, .st-preset-bar, .st-actions-bar, .st-related-wrap {
-    display: none !important;
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.15rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
   }
-  .st-wrap { padding: 0; max-width: 100%; }
-  .st-calc-card { border: none; box-shadow: none; padding: 0; }
-}
-
-/* Responsive Adjustments */
-@media (max-width: 960px) {
-  .st-answer-row {
-    grid-template-columns: repeat(3, 1fr);
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
   }
-}
-@media (max-width: 768px) {
-  .st-hero h1 { font-size: 1.75rem; }
-  .st-calc-card { padding: 1.5rem 1.25rem; }
-  .st-input-row { grid-template-columns: 1fr; }
-  .st-answer-row { grid-template-columns: repeat(2, 1fr); }
-  .st-feedback-bar { flex-direction: column; align-items: flex-start; }
-  .st-content-section { padding: 1.5rem 1.25rem; }
-}
-@media (max-width: 480px) {
-  .st-answer-row { grid-template-columns: 1fr; }
-}
 </style>
 
-<main id="main-content">
-<div class="st-wrap">
-
-  <!-- Breadcrumb Navigation -->
-  <nav class="st-bc" aria-label="Breadcrumb">
-    <a href="<%= baseUrl %>/">Home</a>
-    <span>/</span>
-    <a href="<%= baseUrl %>/construction/">Construction</a>
-    <span>/</span>
-    <span>Stair Calculator</span>
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Stair Stringer Calculator</span>
   </nav>
 
-  <!-- Hero Header -->
-  <header class="st-hero">
-    <div class="st-badge">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-      Updated for <%= currentYear %> IRC Building Code Standards
-    </div>
-    <h1>Stair Rise, Run &amp; Stringer Calculator</h1>
-    <p>
-      Calculate code-compliant stair geometry including exact riser height, tread count, horizontal run footprint, 2x12 stringer cut length, and incline angle with instant real-time feedback.
+  <header class="ac-hero">
+    <h1>Stair Stringer Calculator — IRC R311.7 Rise, Run, 2×12 Cut Length &amp; Throat Depth</h1>
+    <p class="ac-lead">
+      Calculate exact stair riser count, individual step rise to the nearest 1/16 inch, total horizontal run, 2×12 stringer board length, bottom-drop tread deduction, and remaining structural throat depth for US interior staircases and backyard deck steps.
     </p>
   </header>
 
-  <!-- ========================================================================
-       UNIFIED CALCULATOR CARD: 3 INPUTS IN ONE ROW, ANSWERS IN ONE ROW
-       ======================================================================== -->
-  <section class="st-calc-card" aria-label="Staircase Geometry Engine">
-    
-    <div class="st-card-title-wrap">
-      <h2 class="st-card-title">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M6 20h14M6 14h10M6 8h6M4 4h4v16H4z"/></svg>
-        Staircase Input Dimensions
-      </h2>
-      <div class="st-live-badge">
-        <span class="st-live-dot"></span>
-        Live Interactive Calculation
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Stair Stringer Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="st-rise">Total Vertical Rise (inches)</label>
+            <input type="number" id="st-rise" value="108" min="14" max="240" step="0.25">
+            <div class="ac-hint">Finished lower floor/grade to finished upper floor (9 ft = 108")</div>
+          </div>
+          <div class="ac-field">
+            <label for="st-target">Target Riser Height (inches)</label>
+            <input type="number" id="st-target" value="7.25" min="6" max="7.75" step="0.125">
+            <div class="ac-hint">IRC R311.7 max is 7.75" (7-3/4")</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="st-tread">Tread Run / Unit Depth (inches)</label>
+            <input type="number" id="st-tread" value="10.5" min="9" max="14" step="0.25">
+            <div class="ac-hint">IRC R311.7 min is 10" (10.5" fits two 5/4×6 deck boards)</div>
+          </div>
+          <div class="ac-field">
+            <label for="st-width">Stair Clear Width (inches)</label>
+            <input type="number" id="st-width" value="36" min="30" max="120" step="2">
+            <div class="ac-hint">IRC R311.7.1 minimum residential width: 36"</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="st-mount">Top Stringer Mounting Style</label>
+            <select id="st-mount">
+              <option value="flush" selected>Dropped Below Rim (Top Step Flush w/ Floor — Treads = Risers − 1)</option>
+              <option value="standard">Flush w/ Upper Deck (Extra Top Tread — Treads = Risers)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="st-spacing">Max Stringer Spacing (O.C.)</label>
+            <select id="st-spacing">
+              <option value="16" selected>16" O.C. (2× Wood / Solid Oak Treads)</option>
+              <option value="12">12" O.C. (Composite / PVC Decking Treads)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="st-tthick">Finish Tread Thickness (inches)</label>
+            <select id="st-tthick">
+              <option value="1" selected>1.00" (5/4×6 Decking or 1" Oak Tread)</option>
+              <option value="1.5">1.50" (2×6 or 2×12 Construction Tread)</option>
+              <option value="1.0625">1-1/16" (Standard Interior Hardwood Tread)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="st-cost">2×12 Stringer Board Price ($/board)</label>
+            <input type="number" id="st-cost" value="32" min="8" max="120" step="1">
+            <div class="ac-hint">2026 US avg: $22–$42 per 12'–16' #2 PT 2×12</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="st-calc-btn">Calculate Stair Stringers</button>
+          <button type="button" class="ac-btn-reset" id="st-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Risers &amp; Exact Step Height</div>
+          <div class="ac-kpi-value" id="out-risers">15 Risers @ 7-3/16"</div>
+          <div class="ac-kpi-sub" id="out-sub">7.200" per step · 14 cut treads @ 10.5" run</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-code">
+          IRC R311.7 PASS: Riser (7.20" &le; 7.75"), Tread (10.50" &ge; 10.0"), Width (36" &ge; 36"), Throat (5.30" &ge; 3.5").
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">2×12 Stringer Stock</div>
+            <div class="val" id="out-stock">16-ft 2×12</div>
+            <div class="note" id="out-diag">15' 2-7/16" (182.4") exact cut</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Stringers &amp; Lumber</div>
+            <div class="val" id="out-strcount">4 Stringers · $128</div>
+            <div class="note" id="out-strnote">36" wide @ 16" max O.C.</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Carpenter Layout &amp; Framing Square Cut Sheet</h3>
+          <div class="ac-brow"><span>Total Horizontal Run</span><strong id="bd-run">12' 3" (147.0 in)</strong></div>
+          <div class="ac-brow"><span>Stair Pitch Angle</span><strong id="bd-angle">34.4° (Ideal 30°–37°)</strong></div>
+          <div class="ac-brow"><span>Remaining 2×12 Throat Depth</span><strong id="bd-throat">5.30" (Solid wood behind notch)</strong></div>
+          <div class="ac-brow"><span>Bottom Riser Cut (Drop)</span><strong id="bd-drop">6-3/16" (7.20" minus 1.00" tread)</strong></div>
+          <div class="ac-brow"><span>Recommended Tread Nosing</span><strong id="bd-nosing">3/4" to 1-1/4" overhang (IRC R311.7.5.3)</strong></div>
+          <div class="ac-brow"><span>Min Vertical Headroom</span><strong>6' 8" (80 inches clear above nosing)</strong></div>
+        </div>
       </div>
     </div>
-
-    <!-- 1. THREE TEXT BOXES IN ONE ROW -->
-    <div class="st-input-row">
-      <!-- Input Box 1 -->
-      <div class="st-input-box">
-        <label for="total_rise" class="st-input-label">1. Total Vertical Rise</label>
-        <div class="st-affix-input">
-          <input type="number" step="0.125" id="total_rise" name="total_rise" value="<%= init_total_rise %>" min="10" max="300" oninput="calcStairs()">
-          <span class="st-affix-unit">in</span>
-        </div>
-        <span class="st-input-sub">Finished lower floor to finished upper floor (e.g., 9 ft = 108").</span>
-      </div>
-
-      <!-- Input Box 2 -->
-      <div class="st-input-box">
-        <label for="ideal_rise" class="st-input-label">2. Target Rise per Step</label>
-        <div class="st-affix-input">
-          <input type="number" step="0.1" id="ideal_rise" name="ideal_rise" value="<%= init_ideal_rise %>" min="4" max="9" oninput="calcStairs()">
-          <span class="st-affix-unit">in</span>
-        </div>
-        <span class="st-input-sub">IRC Maximum: 7.75". Ideal ergonomic target: 7.0" to 7.5".</span>
-      </div>
-
-      <!-- Input Box 3 -->
-      <div class="st-input-box">
-        <label for="ideal_run" class="st-input-label">3. Target Tread Run</label>
-        <div class="st-affix-input">
-          <input type="number" step="0.25" id="ideal_run" name="ideal_run" value="<%= init_ideal_run %>" min="8" max="18" oninput="calcStairs()">
-          <span class="st-affix-unit">in</span>
-        </div>
-        <span class="st-input-sub">IRC Minimum: 10.0". Standard residential: 10.5" to 11.0".</span>
-      </div>
-    </div>
-
-    <!-- Quick Height Preset Chips -->
-    <div class="st-preset-bar">
-      <span class="st-preset-title">Standard Heights:</span>
-      <button type="button" class="st-preset-btn" onclick="stSetHeight(96)">8 ft Ceiling (96")</button>
-      <button type="button" class="st-preset-btn" onclick="stSetHeight(102)">8.5 ft Ceiling (102")</button>
-      <button type="button" class="st-preset-btn" onclick="stSetHeight(108)">9 ft Ceiling (108")</button>
-      <button type="button" class="st-preset-btn" onclick="stSetHeight(120)">10 ft Ceiling (120")</button>
-      <button type="button" class="st-preset-btn" onclick="stSetHeight(36)">3 ft Deck / Porch (36")</button>
-    </div>
-
-    <!-- 2. ANSWERS IN ONE ROW -->
-    <div class="st-answer-section">
-      <div class="st-answer-header">
-        <span>Calculated Staircase Specifications</span>
-        <span style="font-weight:600;color:#64748b;">IRC Section R311.7 Standard</span>
-      </div>
-
-      <div class="st-answer-row">
-        <!-- Answer 1: Risers / Steps -->
-        <div class="st-ans-card primary">
-          <span class="st-ans-lbl">Steps (Risers)</span>
-          <div class="st-ans-val" id="res_num_risers"><%= num_risers %> Risers</div>
-          <span class="st-ans-sub">Exact: <strong id="res_actual_rise"><%= Number(actual_rise).toFixed(3) %></strong>" rise</span>
-        </div>
-
-        <!-- Answer 2: Treads -->
-        <div class="st-ans-card">
-          <span class="st-ans-lbl">Treads (Steps)</span>
-          <div class="st-ans-val" id="res_num_treads"><%= num_treads %> Treads</div>
-          <span class="st-ans-sub"><span id="res_tread_depth"><%= init_ideal_run %></span>" tread depth</span>
-        </div>
-
-        <!-- Answer 3: Total Horizontal Run -->
-        <div class="st-ans-card">
-          <span class="st-ans-lbl">Total Run Footprint</span>
-          <div class="st-ans-val" id="res_total_run"><%= Number(total_run).toFixed(1) %>"</div>
-          <span class="st-ans-sub"><strong id="res_total_run_ft"><%= (total_run / 12).toFixed(2) %></strong> ft horizontal</span>
-        </div>
-
-        <!-- Answer 4: Stringer Length -->
-        <div class="st-ans-card">
-          <span class="st-ans-lbl">Stringer Cut Length</span>
-          <div class="st-ans-val" id="res_stringer"><%= Number(stringer_length).toFixed(1) %>"</div>
-          <span class="st-ans-sub"><strong id="res_stringer_ft"><%= (stringer_length / 12).toFixed(2) %></strong> ft diagonal</span>
-        </div>
-
-        <!-- Answer 5: Incline Angle & Code Status -->
-        <div class="st-ans-card accent">
-          <span class="st-ans-lbl">Incline Angle</span>
-          <div class="st-ans-val" id="res_angle"><%= Number(angle).toFixed(1) %>&deg;</div>
-          <span class="st-ans-sub" id="res_code_badge">✓ IRC Code Pass</span>
-        </div>
-      </div>
-
-      <!-- Secondary Feedback / Ergonomics & Lumber Bar -->
-      <div class="st-feedback-bar">
-        <div class="st-fb-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <span>Comfort Rule (2R + T): <strong id="res_comfort">25.9"</strong> &mdash; <span id="res_comfort_desc" style="color:#059669;font-weight:700;">Ideal Stride Comfort</span></span>
-        </div>
-        <div class="st-fb-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          <span>Recommended Lumber: <strong class="st-fb-lumber" id="res_lumber">Order 16 ft 2x12 boards</strong></span>
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="st-actions-bar">
-        <button type="button" class="st-act-btn" onclick="window.print()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          Print Stair Specs
-        </button>
-        <button type="button" class="st-act-btn" onclick="stReset()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 2v6h6M21.5 22v-6h-6"/><path d="M22 11.5A10 10 0 0 0 3.2 7.2M2 12.5a10 10 0 0 0 18.8 4.3"/></svg>
-          Reset
-        </button>
-      </div>
-    </div>
-
   </section>
 
-  <!-- ========================================================================
-       SUPPORTING ARTICLE CONTENT & IRC CODE SPECIFICATIONS
-       ======================================================================== -->
-  <article class="st-content-section">
-    <h2>International Residential Code (IRC) Stair Guidelines</h2>
-    <p>Building a safe, code-compliant staircase requires precise adherence to the International Residential Code (IRC R311.7). Uniformity is the single most critical safety requirement: the greatest riser height within any flight of stairs cannot exceed the smallest by more than <strong>3/8 inch (9.5 mm)</strong>.</p>
+  <%- adMidContent1() %>
 
-    <h3>Core Residential Stair Specifications</h3>
-    <div class="st-table-wrap">
-      <table class="st-table">
+  <section class="ac-section">
+    <h2>How Stair Stringers Are Calculated (IRC R311.7 Standards)</h2>
+    <p>
+      Every safe residential staircase starts by measuring the exact <strong>finished-to-finished total rise</strong>—from the top of the lower finished floor (or concrete patio pad) to the top of the upper finished floor (or deck surface). Never round individual risers arbitrarily; divide the total rise into equal steps that stay at or under the IRC <strong>7-3/4 inch (7.75")</strong> maximum.
+    </p>
+    <div class="ac-formula">
+Riser Count          = ceil(Total Rise ÷ 7.75")   [or round(Total Rise ÷ Target Riser)]
+Actual Riser Height  = Total Rise ÷ Riser Count
+Tread Count          = Riser Count − 1  (top tread sits 1 riser below upper landing)
+Total Horizontal Run = Tread Count × Unit Tread Run
+Stringer Cut Length  = √((Riser Count × Actual Riser)² + (Tread Count × Unit Run)²)
+2×12 Throat Depth    = 11.25" − ((Actual Riser × Unit Run) ÷ √(Actual Riser² + Unit Run²))
+Bottom Riser Cut     = Actual Riser Height − Finish Tread Thickness
+    </div>
+
+    <h3>Critical US Framing &amp; Building Code Rules</h3>
+    <ul>
+      <li><strong>The Bottom-Step Tread Deduction ("Dropping the Stringer"):</strong> If you lay out identical 7-1/4" risers from top to bottom and nail 1" treads on top, the bottom step becomes 8-1/4" tall while the top step shrinks to 6-1/4"—failing inspection by 2 full inches. Always trim the <strong>finish tread thickness</strong> off the very bottom of the stringer before installation.</li>
+      <li><strong>3/8-Inch Uniformity Rule (IRC R311.7.5.1):</strong> The tallest and shortest risers—or widest and narrowest treads—within any flight cannot differ by more than <strong>3/8 inch (0.375")</strong>.</li>
+      <li><strong>2×12 Throat Depth Minimum:</strong> Standard US 2×12 framing lumber measures <strong>11-1/4" actual depth</strong>. After cutting a 7-1/4" × 10-1/2" notch, roughly <strong>5-1/4" of solid wood (throat)</strong> remains behind the notch. Most US inspectors require at least <strong>3-1/2" to 5"</strong> of uncut throat depth—never cut stair stringers out of 2×10 lumber.</li>
+      <li><strong>Wood vs. Composite Stringer Spacing:</strong> Solid 2× wood treads span up to <strong>16" O.C.</strong> (3 stringers minimum for a 36"-wide staircase, or 4 for zero bounce). Composite and PVC deck boards flex significantly in summer heat and require <strong>12" O.C.</strong> stringer spacing (minimum 4 stringers for 36" width, 5 for 48" width).</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>US Stair Stringer Quick-Reference Table (10.5" Tread Run, Flush Top)</h2>
+    <p>
+      Pre-calculated IRC R311.7 stair layouts using a comfortable <strong>10.5-inch unit tread run</strong> (exact fit for two 5/4×6 deck boards with a 1/4" gap) and standard even-foot <strong>2×12 stock lumber</strong>.
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
         <thead>
           <tr>
-            <th>Stair Component</th>
-            <th>IRC Code Requirement</th>
-            <th>Ergonomic Best Practice</th>
+            <th>Total Rise</th>
+            <th>Risers</th>
+            <th>Exact Riser</th>
+            <th>Cut Treads</th>
+            <th>Total Run</th>
+            <th>Stringer Length</th>
+            <th>2×12 Stock to Buy</th>
+            <th>2×12 Throat</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>Riser Height</strong></td>
-            <td>Maximum 7-3/4 inches (196 mm)</td>
-            <td>7.0 to 7.5 inches</td>
-          </tr>
-          <tr>
-            <td><strong>Tread Run</strong></td>
-            <td>Minimum 10.0 inches (254 mm)</td>
-            <td>10.5 to 11.0 inches</td>
-          </tr>
-          <tr>
-            <td><strong>Stair Width</strong></td>
-            <td>Minimum 36 inches clear width</td>
-            <td>38 to 42 inches</td>
-          </tr>
-          <tr>
-            <td><strong>Headroom Clearance</strong></td>
-            <td>Minimum 6 ft 8 in (80 inches)</td>
-            <td>7 ft 0 in (84 inches)</td>
-          </tr>
-          <tr>
-            <td><strong>Handrail Height</strong></td>
-            <td>34 to 38 inches vertically from tread</td>
-            <td>36 inches</td>
-          </tr>
-          <tr>
-            <td><strong>Stringer Lumber</strong></td>
-            <td>2x12 dimensional lumber with 3.5" throat</td>
-            <td>Solid No. 2 Douglas Fir or SPF</td>
-          </tr>
+          <tr><td><strong>24" (2 ft)</strong></td><td>4</td><td>6.00" (6")</td><td>3</td><td>31.5" (2' 7-1/2")</td><td>39.6" (3' 4")</td><td>8-ft 2×12</td><td>6.04"</td></tr>
+          <tr><td><strong>30" (2.5 ft)</strong></td><td>4</td><td>7.50" (7-1/2")</td><td>3</td><td>31.5" (2' 7-1/2")</td><td>43.5" (3' 8")</td><td>8-ft 2×12</td><td>5.15"</td></tr>
+          <tr><td><strong>36" (3 ft)</strong></td><td>5</td><td>7.20" (7-3/16")</td><td>4</td><td>42.0" (3' 6")</td><td>55.3" (4' 7")</td><td>8-ft 2×12</td><td>5.31"</td></tr>
+          <tr><td><strong>42" (3.5 ft)</strong></td><td>6</td><td>7.00" (7")</td><td>5</td><td>52.5" (4' 4-1/2")</td><td>67.2" (5' 7")</td><td>8-ft 2×12</td><td>5.43"</td></tr>
+          <tr><td><strong>48" (4 ft)</strong></td><td>7</td><td>6.86" (6-7/8")</td><td>6</td><td>63.0" (5' 3")</td><td>79.2" (6' 7")</td><td>8-ft 2×12</td><td>5.51"</td></tr>
+          <tr><td><strong>60" (5 ft)</strong></td><td>8</td><td>7.50" (7-1/2")</td><td>7</td><td>73.5" (6' 1-1/2")</td><td>94.9" (7' 11")</td><td>10-ft 2×12</td><td>5.15"</td></tr>
+          <tr><td><strong>72" (6 ft)</strong></td><td>10</td><td>7.20" (7-3/16")</td><td>9</td><td>94.5" (7' 10-1/2")</td><td>118.8" (9' 11")</td><td>12-ft 2×12</td><td>5.31"</td></tr>
+          <tr><td><strong>96" (8 ft)</strong></td><td>13</td><td>7.38" (7-3/8")</td><td>12</td><td>126.0" (10' 6")</td><td>158.4" (13' 2")</td><td>14-ft 2×12</td><td>5.21"</td></tr>
+          <tr><td><strong>108" (9 ft)</strong></td><td>15</td><td>7.20" (7-3/16")</td><td>14</td><td>147.0" (12' 3")</td><td>182.4" (15' 2")</td><td>16-ft 2×12</td><td>5.31"</td></tr>
+          <tr><td><strong>120" (10 ft)</strong></td><td>16</td><td>7.50" (7-1/2")</td><td>15</td><td>157.5" (13' 1-1/2")</td><td>198.0" (16' 6")</td><td>18-ft 2×12</td><td>5.15"</td></tr>
         </tbody>
       </table>
     </div>
+  </section>
 
-    <h3>The Ergonomic Comfort Rule (2R + T)</h3>
-    <p>For centuries, carpenters and architects have relied on Blondel's Formula to verify that stair proportions provide a natural, effortless walking stride:</p>
-    <div class="st-formula-box">
-      2 &times; Rise(in) + 1 &times; Tread(in) = 24 to 25.5 inches
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Stair Stringer Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: Interior Basement Staircase (108" Floor-to-Floor Rise)</h3>
+        <p>
+          Standard 8-ft basement ceiling + 12" floor joist/subfloor assembly = <strong>108" total rise</strong>, 36" stair width, 10.5" tread run, 1-1/16" oak treads, dropped top step.
+        </p>
+        <ul>
+          <li><strong>Risers:</strong> ceil(108 ÷ 7.75) = 14 (7.71"), or <strong>15 risers @ 7.20" (7-3/16")</strong> for smoother climb</li>
+          <li><strong>Treads &amp; Run:</strong> 14 treads × 10.5" = <strong>147.0" (12' 3") total run</strong></li>
+          <li><strong>2×12 Stock:</strong> √(108² + 147²) = 182.4" (15' 2-7/16") → buy <strong>3 or 4 sixteen-foot 2×12s</strong></li>
+          <li><strong>Bottom Cut:</strong> Trim 1-1/16" off bottom riser → <strong>6-1/8" bottom notch height</strong></li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: Elevated Backyard Composite Deck Steps (42" Rise, 48" Wide)</h3>
+        <p>
+          Deck surface sits <strong>42" above concrete landing pad</strong>, 48" wide steps, composite decking treads (1" thick, 10.5" run) requiring <strong>12" O.C. stringer spacing</strong>.
+        </p>
+        <ul>
+          <li><strong>Risers &amp; Treads:</strong> <strong>6 risers @ 7.00" exact</strong>, 5 treads × 10.5" = <strong>52.5" total run</strong></li>
+          <li><strong>Stringer Length:</strong> √(42² + 52.5²) = 67.2" (5' 7-1/4") → buy <strong>8-ft PT 2×12s</strong></li>
+          <li><strong>Stringer Count (@ 12" O.C.):</strong> ceil(48 ÷ 12) + 1 = <strong>5 PT 2×12×8 stringers</strong> (~$110 total)</li>
+          <li><strong>Bottom Cut:</strong> 7.00" − 1.00" composite tread = <strong>6.00" bottom riser</strong></li>
+        </ul>
+      </article>
     </div>
-    <p>If your calculated rise is 7.25 inches, the ideal tread depth is: 25 - (2 &times; 7.25) = 10.5 inches.</p>
+  </section>
 
-    <h3>Stringer Board Selection &amp; Cutting</h3>
-    <p>Stair stringers bear the entire structural load of the staircase. Always use <strong>2x12 No. 2 dimensional lumber</strong> free of large knots. After cutting your riser and tread notches, ensure the uncut throat of the stringer retains at least <strong>3.5 inches of continuous solid lumber</strong>. For exterior decks or stairs wider than 36 inches, install stringers every 16 inches on center (minimum 3 stringers).</p>
-
-    <!-- FAQ Accordion -->
-    <h2 style="margin-top:2.5rem;">Frequently Asked Questions About Stair Framing</h2>
-    <div class="st-faq-list">
-
-      <div class="st-faq-card open">
-        <div class="st-faq-q" onclick="stToggleFaq(this)">What is the maximum stair riser height allowed by building code?</div>
-        <div class="st-faq-a">Under Section R311.7.5.1 of the International Residential Code (IRC), the maximum riser height for residential stairs is 7-3/4 inches (196 mm). Commercial staircases governed by the IBC allow a maximum rise of 7 inches.</div>
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Stair Stringers</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. What is the maximum riser height and minimum tread depth under IRC code?</h3>
+        <p>Under <strong>IRC Section R311.7.5</strong>, the maximum residential stair riser height is <strong>7-3/4 inches (7.75")</strong> and the minimum tread depth is <strong>10 inches</strong>. The largest and smallest risers or treads in a flight cannot vary by more than 3/8 inch.</p>
       </div>
-
-      <div class="st-faq-card">
-        <div class="st-faq-q" onclick="stToggleFaq(this)">What is the minimum tread depth for stairs?</div>
-        <div class="st-faq-a">The IRC mandates a minimum tread depth of 10 inches (254 mm) measured horizontally from the nosing of one step to the nosing of the next. When treads are less than 11 inches, a 3/4-inch to 1-1/4-inch nosing projection is required.</div>
+      <div class="ac-faq-item">
+        <h3>2. How many stair stringers do I need for a 36-inch or 48-inch wide staircase?</h3>
+        <p>For solid 2× wood treads (16" O.C. max), a 36"-wide stair needs at least <strong>3 stringers</strong> (4 for extra stiffness) and a 48"-wide stair needs <strong>4 stringers</strong>. For composite or PVC treads (12" O.C. max), use <strong>4 stringers</strong> for 36" width and <strong>5 stringers</strong> for 48" width.</p>
       </div>
-
-      <div class="st-faq-card">
-        <div class="st-faq-q" onclick="stToggleFaq(this)">What is the standard rule for comfortable stair proportions?</div>
-        <div class="st-faq-a">The traditional rule of thumb (Blondel formula) states that 2 × Rise + 1 × Run should equal between 24 and 25.5 inches. For example, a 7.25-inch rise with a 10.5-inch run equals 25 inches, representing the ergonomic gold standard.</div>
+      <div class="ac-faq-item">
+        <h3>3. Why do I have to subtract the tread thickness from the bottom of the stringer?</h3>
+        <p>Installing a 1" or 1-1/2" tread raises every step by that exact thickness—leaving the bottom step too tall and the top step too short unless you trim the tread thickness off the bottom edge of the stringer before fastening it.</p>
       </div>
-
-      <div class="st-faq-card">
-        <div class="st-faq-q" onclick="stToggleFaq(this)">What lumber size is required for cutting stair stringers?</div>
-        <div class="st-faq-a">Stair stringers must be cut from 2x12 dimensional lumber. After cutting out the notches for the treads and risers, building codes require at least 3.5 inches of solid uncut wood (the stringer throat) along the back edge to maintain structural integrity.</div>
+      <div class="ac-faq-item">
+        <h3>4. What is the minimum throat depth for a 2×12 stair stringer?</h3>
+        <p>Most US residential inspectors require at least <strong>3-1/2 inches to 5 inches</strong> of uncut solid wood (throat depth) measured perpendicularly behind the deepest notch. Standard 2×12 lumber (11-1/4" actual) leaves roughly 5-1/4" of throat on a 7-1/4" × 10-1/2" layout.</p>
       </div>
-
-      <div class="st-faq-card">
-        <div class="st-faq-q" onclick="stToggleFaq(this)">How much headroom is required above a staircase?</div>
-        <div class="st-faq-a">The IRC requires a minimum headroom clearance of 6 feet 8 inches (80 inches / 2,032 mm) measured vertically from the leading edge of the stair tread nosing to the ceiling plane directly above.</div>
+      <div class="ac-faq-item">
+        <h3>5. Should the top tread sit flush with the deck or one step down?</h3>
+        <p>Mounting the stringers <strong>one riser down</strong> (hanging below the deck rim joist with Simpson LSC/LSCZ connectors) is preferred on US decks because it uses the deck edge itself as the top step, saves one tread width in footprint, and simplifies ledger attachment.</p>
       </div>
-
-      <div class="st-faq-card">
-        <div class="st-faq-q" onclick="stToggleFaq(this)">Why is the bottom riser cut shorter than the other risers?</div>
-        <div class="st-faq-a">When installing finished tread material (such as 1-inch oak or 5/4-inch deck boards), you must deduct the thickness of the tread from the bottom of the stringer. If you do not trim the bottom of the stringer, your first step will be too tall and your top step will be too short, creating a dangerous code violation.</div>
-      </div>
-
-      <div class="st-faq-card">
-        <div class="st-faq-q" onclick="stToggleFaq(this)">When is a stair landing required by building code?</div>
-        <div class="st-faq-a">Under the IRC, a floor or landing is required at the top and bottom of each stairway. Additionally, a flight of stairs cannot have a vertical rise greater than 147 inches (12 feet 3 inches) between floor levels or landings without an intermediate landing.</div>
-      </div>
-
-      <div class="st-faq-card">
-        <div class="st-faq-q" onclick="stToggleFaq(this)">What is the difference between open and closed stringers?</div>
-        <div class="st-faq-a">An open (cut) stringer has triangular saw cuts where the treads and risers rest on top of the board. A closed (housed) stringer has routed grooves or cleat supports on the inside face where the treads and risers slide into the wood, concealing the step edges.</div>
-      </div>
-
     </div>
-  </article>
+    <p class="ac-disclaimer">
+      Disclaimer: Calculations follow 2021/2024 International Residential Code (IRC R311.7) residential guidelines. Local municipalities (such as NYC, California, or commercial IBC jurisdictions) may enforce stricter tread, handrail, or guard requirements—verify with your local building department prior to cutting lumber.
+    </p>
+  </section>
 
-  <!-- Related Tools -->
-  <aside class="st-related-wrap">
-    <h2 class="st-related-title">Related Construction &amp; Carpentry Calculators</h2>
-    <div class="st-related-grid">
-      <a href="/construction/home-addition-cost-calculator" class="st-related-card">
-        <div style="font-size:1.3rem;margin-bottom:6px;">📐</div>
-        <div style="font-weight:700;color:#0f172a;font-size:.95rem;">Home Addition Cost</div>
-        <div style="color:#64748b;font-size:.82rem;margin-top:4px;">Square foot estimating &amp; itemized trade costs</div>
-      </a>
-      <a href="/construction/concrete-calculator" class="st-related-card">
-        <div style="font-size:1.3rem;margin-bottom:6px;">🏗️</div>
-        <div style="font-weight:700;color:#0f172a;font-size:.95rem;">Concrete Calculator Hub</div>
-        <div style="color:#64748b;font-size:.82rem;margin-top:4px;">Footing, slab, and staircase landing concrete</div>
-      </a>
-      <a href="/construction/linear-feet-calculator" class="st-related-card">
-        <div style="font-size:1.3rem;margin-bottom:6px;">📏</div>
-        <div style="font-weight:700;color:#0f172a;font-size:.95rem;">Linear Feet Calculator</div>
-        <div style="color:#64748b;font-size:.82rem;margin-top:4px;">Lumber, trim, and riser board converter</div>
-      </a>
-      <a href="/construction/asphalt-calculator" class="st-related-card">
-        <div style="font-size:1.3rem;margin-bottom:6px;">🛣️</div>
-        <div style="font-weight:700;color:#0f172a;font-size:.95rem;">Asphalt Calculator</div>
-        <div style="color:#64748b;font-size:.82rem;margin-top:4px;">Driveway and walkway material estimation</div>
-      </a>
-    </div>
-  </aside>
+  <%- adAfterFAQ() %>
 
-</div>
+  <section class="ac-section">
+    <h2>Related Framing, Deck &amp; Stair Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/deck-board-calculator">
+        <strong>Deck Board Calculator</strong>
+        <span>Calculate 5/4×6 PT, cedar, and composite deck boards &amp; screws.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/floor-joist-calculator">
+        <strong>Floor Joist Calculator</strong>
+        <span>Size IRC R502.3.1 floor &amp; deck joists, hangers, and subfloor sheets.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-stairs-calculator">
+        <strong>Concrete Stairs Calculator</strong>
+        <span>Estimate cubic yards and 80 lb concrete bags for poured steps.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rafter-calculator">
+        <strong>Roof Rafter Length Calculator</strong>
+        <span>Calculate common roof rafters, pitch multipliers &amp; birdsmouths.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/wall-stud-calculator">
+        <strong>Wall Stud Calculator</strong>
+        <span>Estimate 2×4/2×6 wall studs, double top plates, and sheathing.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/board-foot-calculator">
+        <strong>Board Foot Calculator</strong>
+        <span>Convert 2×12 stringers and hardwood orders into board feet &amp; cost.</span>
+      </a>
+    </nav>
+  </section>
 </main>
 
 <script>
-// ==========================================================================
-// REAL-TIME STAIR CALCULATOR JAVASCRIPT ENGINE
-// ==========================================================================
+(function () {
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
 
-function calcStairs() {
-  const totalRise = parseFloat(document.getElementById('total_rise').value) || 0;
-  const idealRise = parseFloat(document.getElementById('ideal_rise').value) || 7.5;
-  const idealRun  = parseFloat(document.getElementById('ideal_run').value) || 10.5;
-
-  if (totalRise <= 0 || idealRise <= 0 || idealRun <= 0) return;
-
-  const numRisers = Math.max(1, Math.round(totalRise / idealRise));
-  const actualRise = totalRise / numRisers;
-  const numTreads  = Math.max(0, numRisers - 1);
-  const totalRun   = numTreads * idealRun;
-  const stringerLength = Math.sqrt(Math.pow(totalRise, 2) + Math.pow(totalRun, 2));
-  const angle = totalRun > 0 ? Math.atan(totalRise / totalRun) * (180 / Math.PI) : 0;
-  const comfort = (2 * actualRise) + idealRun;
-
-  // Update Answer Row Elements
-  document.getElementById('res_num_risers').textContent = numRisers + ' Risers';
-  document.getElementById('res_actual_rise').textContent = actualRise.toFixed(2);
-  document.getElementById('res_num_treads').textContent  = numTreads + ' Treads';
-  document.getElementById('res_tread_depth').textContent = idealRun.toFixed(1);
-  document.getElementById('res_total_run').textContent   = totalRun.toFixed(1) + '"';
-  document.getElementById('res_total_run_ft').textContent = (totalRun / 12).toFixed(2);
-  document.getElementById('res_stringer').textContent    = stringerLength.toFixed(1) + '"';
-  document.getElementById('res_stringer_ft').textContent = (stringerLength / 12).toFixed(2);
-  document.getElementById('res_angle').textContent       = angle.toFixed(1) + '°';
-
-  // Code Status Check
-  const isCodeCompliant = actualRise <= 7.75 && idealRun >= 10.0;
-  const badgeEl = document.getElementById('res_code_badge');
-  if (isCodeCompliant) {
-    badgeEl.textContent = '✓ IRC Code Pass';
-    badgeEl.style.color = '#059669';
-  } else {
-    badgeEl.textContent = '⚠️ Check IRC Code';
-    badgeEl.style.color = '#dc2626';
+  function toFracIn(inches) {
+    var whole = Math.floor(inches);
+    var sixteenths = Math.round((inches - whole) * 16);
+    if (sixteenths === 16) { whole += 1; sixteenths = 0; }
+    if (sixteenths === 0) return whole + '"';
+    var n = sixteenths, d = 16;
+    while (n % 2 === 0 && d % 2 === 0) { n /= 2; d /= 2; }
+    return whole + '-' + n + '/' + d + '"';
   }
 
-  // Comfort Rule (2R + T)
-  document.getElementById('res_comfort').textContent = comfort.toFixed(1) + '"';
-  const comfortDescEl = document.getElementById('res_comfort_desc');
-  if (comfort >= 24 && comfort <= 25.5) {
-    comfortDescEl.textContent = 'Ideal Stride Comfort';
-    comfortDescEl.style.color = '#059669';
-  } else if (comfort < 24) {
-    comfortDescEl.textContent = 'Shallow / Short Stride';
-    comfortDescEl.style.color = '#b45309';
-  } else {
-    comfortDescEl.textContent = 'Steep / Long Stride';
-    comfortDescEl.style.color = '#b45309';
+  function toFtIn(inches) {
+    var ft = Math.floor(inches / 12);
+    var rem = inches - ft * 12;
+    return ft + "' " + toFracIn(rem);
   }
 
-  // Lumber Length Recommendation
-  const minLumberFt = Math.ceil((stringerLength / 12) + 0.5);
-  // Standard lumber lengths are even numbers (10, 12, 14, 16, 18, 20)
-  const standardLumberFt = minLumberFt % 2 === 0 ? minLumberFt : minLumberFt + 1;
-  document.getElementById('res_lumber').textContent = 'Order ' + Math.max(8, standardLumberFt) + ' ft 2x12 boards';
-}
+  function calculate() {
+    var totalRise = Math.max(10, num('st-rise'));
+    var target = Math.max(5.5, Math.min(7.75, num('st-target') || 7.25));
+    var treadRun = Math.max(8, num('st-tread') || 10.5);
+    var width = Math.max(24, num('st-width') || 36);
+    var mount = document.getElementById('st-mount').value;
+    var maxSpace = parseInt(document.getElementById('st-spacing').value, 10) || 16;
+    var tThick = num('st-tthick') || 1;
+    var boardPrice = num('st-cost');
 
-function stSetHeight(inches) {
-  document.getElementById('total_rise').value = inches;
-  calcStairs();
-}
+    var risers = Math.max(2, Math.round(totalRise / target));
+    while (totalRise / risers > 7.75 && risers < 40) { risers += 1; }
+    var actualRise = totalRise / risers;
+    var treads = mount === 'flush' ? Math.max(1, risers - 1) : risers;
+    var totalRun = treads * treadRun;
 
-function stReset() {
-  document.getElementById('total_rise').value = 108;
-  document.getElementById('ideal_rise').value = 7.5;
-  document.getElementById('ideal_run').value = 10.5;
-  calcStairs();
-}
+    var stringerRun = treads * treadRun;
+    var stringerRise = mount === 'flush' ? totalRise : totalRise;
+    var diagIn = Math.sqrt(stringerRise * stringerRise + stringerRun * stringerRun);
+    var diagFt = diagIn / 12;
+    var stockFt = Math.max(8, Math.ceil((diagFt + 0.5) / 2) * 2);
 
-function stToggleFaq(el) {
-  const card = el.closest('.st-faq-card');
-  const wasOpen = card.classList.contains('open');
-  document.querySelectorAll('.st-faq-card').forEach(c => c.classList.remove('open'));
-  if (!wasOpen) card.classList.add('open');
-}
+    var angleDeg = Math.atan2(actualRise, treadRun) * (180 / Math.PI);
+    var stepHyp = Math.sqrt(actualRise * actualRise + treadRun * treadRun);
+    var notchPerp = (actualRise * treadRun) / stepHyp;
+    var throatIn = 11.25 - notchPerp;
+    var bottomDrop = Math.max(0.5, actualRise - tThick);
 
-// Initial calculation on page load
-document.addEventListener('DOMContentLoaded', function() {
-  calcStairs();
-});
+    var innerSpan = Math.max(0, width - 3);
+    var stringerCount = Math.max(3, Math.ceil(innerSpan / maxSpace) + 1);
+    var lumberCost = stringerCount * boardPrice;
+
+    var issues = [];
+    if (actualRise > 7.75) issues.push('Riser ' + actualRise.toFixed(2) + '" exceeds 7.75" IRC max');
+    if (treadRun < 10) issues.push('Tread ' + treadRun.toFixed(2) + '" is below 10.0" IRC min');
+    if (width < 36) issues.push('Width ' + width + '" is below 36" IRC min');
+    if (throatIn < 3.5) issues.push('Throat ' + throatIn.toFixed(2) + '" is below 3.5" structural min');
+
+    document.getElementById('out-risers').textContent = risers + ' Risers @ ' + toFracIn(actualRise);
+    document.getElementById('out-sub').textContent =
+      actualRise.toFixed(3) + '" per step · ' + treads + ' cut treads @ ' + treadRun.toFixed(2) + '" run';
+
+    var codeEl = document.getElementById('out-code');
+    if (issues.length === 0) {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'IRC R311.7 PASS: Riser (' + actualRise.toFixed(2) + '" ≤ 7.75"), Tread (' + treadRun.toFixed(2) + '" ≥ 10.0"), Width (' + width + '" ≥ 36"), Throat (' + throatIn.toFixed(2) + '" ≥ 3.5").';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'CODE WARNING: ' + issues.join(' · ') + '.';
+    }
+
+    document.getElementById('out-stock').textContent = stockFt + '-ft 2×12';
+    document.getElementById('out-diag').textContent = toFtIn(diagIn) + ' (' + diagIn.toFixed(1) + '") exact diagonal';
+    document.getElementById('out-strcount').textContent = stringerCount + ' Stringers · $' + Math.round(lumberCost).toLocaleString('en-US');
+    document.getElementById('out-strnote').textContent = width + '" wide @ ' + maxSpace + '" max O.C.';
+
+    document.getElementById('bd-run').textContent = toFtIn(totalRun) + ' (' + totalRun.toFixed(1) + ' in)';
+    document.getElementById('bd-angle').textContent = angleDeg.toFixed(1) + '° (' + (angleDeg >= 30 && angleDeg <= 37 ? 'Ideal 30°–37°' : 'Outside 30°–37° comfort zone') + ')';
+    document.getElementById('bd-throat').textContent = throatIn.toFixed(2) + '" (' + (throatIn >= 5 ? 'Strong ≥ 5"' : throatIn >= 3.5 ? 'Acceptable ≥ 3.5"' : 'Too thin — use LVL/2×14') + ')';
+    document.getElementById('bd-drop').textContent = toFracIn(bottomDrop) + ' (' + actualRise.toFixed(2) + '" minus ' + tThick + '" tread)';
+  }
+
+  ['st-rise', 'st-target', 'st-tread', 'st-width', 'st-mount', 'st-spacing', 'st-tthick', 'st-cost'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('st-calc-btn').addEventListener('click', calculate);
+  document.getElementById('st-reset-btn').addEventListener('click', function () {
+    document.getElementById('st-rise').value = '108';
+    document.getElementById('st-target').value = '7.25';
+    document.getElementById('st-tread').value = '10.5';
+    document.getElementById('st-width').value = '36';
+    document.getElementById('st-mount').value = 'flush';
+    document.getElementById('st-spacing').value = '16';
+    document.getElementById('st-tthick').value = '1';
+    document.getElementById('st-cost').value = '32';
+    calculate();
+  });
+
+  calculate();
+})();
 </script>
+
 <%- include('../../partials/footer') %>

@@ -1,0 +1,461 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Board Foot Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Board Foot Calculator — Hardwood &amp; Dimensional Lumber Volume + 2026 Cost (US Imperial)</h1>
+    <p class="ac-lead">
+      Calculate exact board feet (BF), linear feet, rough-lumber milling waste, kiln-dried weight, and 2026 US hardwood lumber costs for 4/4, 5/4, 6/4, and 8/4 rough-sawn boards or standard dimensional softwoods (2×4, 2×6, 2×8, 2×10).
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Board Foot Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="bf-preset">Quick Lumber Thickness / Size</label>
+            <select id="bf-preset">
+              <option value="custom">Custom Dimensions</option>
+              <option value="4/4" selected>4/4 Rough Hardwood (1.00" nominal)</option>
+              <option value="5/4">5/4 Rough Hardwood (1.25" nominal)</option>
+              <option value="6/4">6/4 Rough Hardwood (1.50" nominal)</option>
+              <option value="8/4">8/4 Rough Hardwood (2.00" nominal)</option>
+              <option value="2x4">2×4 Dimensional Lumber (Nominal 2"×4")</option>
+              <option value="2x6">2×6 Dimensional Lumber (Nominal 2"×6")</option>
+              <option value="2x8">2×8 Dimensional Lumber (Nominal 2"×8")</option>
+              <option value="2x10">2×10 Dimensional Lumber (Nominal 2"×10")</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="bf-species">2026 US Lumber Species Preset</label>
+            <select id="bf-species">
+              <option value="walnut4">Black Walnut — 4/4 ($14.25/BF)</option>
+              <option value="walnut8">Black Walnut — 8/4 ($19.50/BF)</option>
+              <option value="whiteoak4" selected>White Oak (Plain Sawn) — 4/4 ($8.75/BF)</option>
+              <option value="qwo4">White Oak (Quartersawn) — 4/4 ($12.75/BF)</option>
+              <option value="maple4">Hard Maple (FAS) — 4/4 ($7.25/BF)</option>
+              <option value="cherry4">American Cherry — 4/4 ($6.00/BF)</option>
+              <option value="poplar4">Yellow Poplar — 4/4 ($4.25/BF)</option>
+              <option value="spf">SPF Framing Softwood ($1.15/BF)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="bf-thick">Thickness (inches)</label>
+            <input type="number" id="bf-thick" value="1" min="0.25" max="24" step="0.25">
+            <div class="ac-hint">4/4 = 1", 5/4 = 1.25", 8/4 = 2" (nominal before planing)</div>
+          </div>
+          <div class="ac-field">
+            <label for="bf-width">Width (inches)</label>
+            <input type="number" id="bf-width" value="6" min="0.5" max="48" step="0.25">
+            <div class="ac-hint">Hardwoods billed on rough width before ripping</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="bf-len">Board Length</label>
+            <input type="number" id="bf-len" value="8" min="0.5" max="100" step="0.5">
+          </div>
+          <div class="ac-field">
+            <label for="bf-lenunit">Length Unit</label>
+            <select id="bf-lenunit">
+              <option value="ft" selected>Feet (ft)</option>
+              <option value="in">Inches (in)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="bf-qty">Number of Boards (Pieces)</label>
+            <input type="number" id="bf-qty" value="12" min="1" max="5000" step="1">
+          </div>
+          <div class="ac-field">
+            <label for="bf-waste">Milling &amp; Defect Waste (%)</label>
+            <select id="bf-waste">
+              <option value="0">0% — Exact Net Volume</option>
+              <option value="10">10% — S4S Surfaced Lumber</option>
+              <option value="15" selected>15% — Standard FAS Rough Hardwood</option>
+              <option value="20">20% — Wide Panel Glue-Up / Matching Grain</option>
+              <option value="25">25% — #1 Common / Heavy Defect Sorting</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-field">
+          <label for="bf-price">Price per Board Foot ($ / BF)</label>
+          <input type="number" id="bf-price" value="8.75" min="0" max="200" step="0.25">
+          <div class="ac-hint">Enter your local hardwood dealer or sawmill BF quote</div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="bf-calc-btn">Calculate Board Feet</button>
+          <button type="button" class="ac-btn-reset" id="bf-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Total Lumber Order (Board Feet)</div>
+          <div class="ac-kpi-value" id="out-bf">—</div>
+          <div class="ac-kpi-sub" id="out-sub">Calculating net and waste-adjusted board feet...</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. Lumber Cost</div>
+            <div class="val" id="out-cost">—</div>
+            <div class="note" id="out-cost-note">Order BF × $/BF</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Board Feet per Piece</div>
+            <div class="val" id="out-each">—</div>
+            <div class="note" id="out-each-cost">Cost per individual board</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Lumberyard &amp; Shop Takeoff Breakdown</h3>
+          <div class="ac-brow"><span>Exact Net Volume (Before Waste)</span><strong id="bd-net">—</strong></div>
+          <div class="ac-brow"><span>Total Linear Footage</span><strong id="bd-linft">—</strong></div>
+          <div class="ac-brow"><span>Surface Face Area (Coverage)</span><strong id="bd-sqft">—</strong></div>
+          <div class="ac-brow"><span>Cubic Feet of Timber</span><strong id="bd-cuft">—</strong></div>
+          <div class="ac-brow"><span>Est. Kiln-Dried Weight (~3.8 lb/BF)</span><strong id="bd-wt">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How Board Feet Are Calculated (US Hardwood &amp; Softwood Rule)</h2>
+    <p>
+      In US and Canadian lumberyards, <strong>1 board foot (BF)</strong> equals a solid volume of <strong>144 cubic inches</strong>—for example, a board 1 inch thick, 12 inches wide, and 1 foot long (or 2" × 6" × 1 ft). Importantly, mills always measure board footage on <strong>rough nominal dimensions</strong> prior to kiln shrinkage and surfacing (S2S or S4S).
+    </p>
+    <div class="ac-formula">
+When Length is in FEET:
+  Board Feet (per piece) = (Thickness_in × Width_in × Length_ft) ÷ 12
+
+When Length is in INCHES:
+  Board Feet (per piece) = (Thickness_in × Width_in × Length_in) ÷ 144
+
+Order Total (with waste) = Board Feet × Piece Count × (1 + Waste% ÷ 100)
+Total Cost ($)           = Order Board Feet × Price per Board Foot
+    </div>
+    <h3>Lumberyard Buying Rules Woodworkers &amp; Builders Need to Know</h3>
+    <ul>
+      <li><strong>Quarter-System Thickness (4/4, 5/4, 8/4):</strong> Hardwood thickness is sold in quarters of an inch: <strong>4/4</strong> = 1" rough (planes clean to ~13/16" or 3/4"), <strong>5/4</strong> = 1-1/4" rough (planes to ~1-1/16"), and <strong>8/4</strong> = 2" rough (planes to ~1-3/4").</li>
+      <li><strong>Never Skip Milling Waste (15%–25%):</strong> Rough-sawn hardwood boards have end-checks, sapwood edges, and wane. Add <strong>15%–20%</strong> for FAS (Firsts &amp; Seconds) grade, or <strong>25%–30%</strong> when buying #1 Common or color-matching a dining table top.</li>
+      <li><strong>Dimensional Lumber Uses Nominal Size:</strong> A framing 2×4×8 actually measures 1-1/2" × 3-1/2" × 96", yet its billed board footage uses nominal 2 × 4 × 8 ÷ 12 = <strong>5.33 BF</strong>.</li>
+      <li><strong>Wide-Board Surcharges:</strong> Many US hardwood dealers add $1.00–$2.00/BF for extra-wide FAS boards exceeding 10"–12" wide, while bulk orders over 100 BF typically qualify for a 5%–10% tally discount.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>2026 US Hardwood &amp; Dimensional Lumber Board Foot Reference Chart</h2>
+    <p>
+      Representative 2026 US retail kiln-dried (KD) FAS hardwood prices per board foot and exact board footage for standard 8-foot and 10-foot stock:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Species / Stock Size</th>
+            <th>Thickness</th>
+            <th>BF per 6"×8' Board</th>
+            <th>BF per 8"×10' Board</th>
+            <th>2026 US 4/4 Price/BF</th>
+            <th>2026 US 8/4 Price/BF</th>
+            <th>Common Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Black Walnut (FAS)</strong></td><td>4/4 – 8/4</td><td>4.00 BF (4/4)</td><td>6.67 BF (4/4)</td><td>$12.00 – $16.50</td><td>$17.00 – $22.00</td><td>Heirloom dining tables, furniture</td></tr>
+          <tr><td><strong>White Oak (Plain Sawn)</strong></td><td>4/4 – 8/4</td><td>4.00 BF (4/4)</td><td>6.67 BF (4/4)</td><td>$7.50 – $10.00</td><td>$11.00 – $15.00</td><td>Cabinetry, stair treads, flooring</td></tr>
+          <tr><td><strong>White Oak (Quartersawn)</strong></td><td>4/4 – 8/4</td><td>4.00 BF (4/4)</td><td>6.67 BF (4/4)</td><td>$11.00 – $14.50</td><td>$11.50 – $17.85</td><td>Mission furniture, rift cabinets</td></tr>
+          <tr><td><strong>Hard Maple (Sugar Maple)</strong></td><td>4/4 – 8/4</td><td>4.00 BF (4/4)</td><td>6.67 BF (4/4)</td><td>$6.00 – $8.35</td><td>$6.75 – $9.20</td><td>Butcher blocks, workbenches</td></tr>
+          <tr><td><strong>American Cherry (FAS)</strong></td><td>4/4 – 8/4</td><td>4.00 BF (4/4)</td><td>6.67 BF (4/4)</td><td>$5.25 – $6.75</td><td>$7.00 – $8.70</td><td>Cabinets, bedroom furniture</td></tr>
+          <tr><td><strong>Yellow Poplar (FAS)</strong></td><td>4/4 – 8/4</td><td>4.00 BF (4/4)</td><td>6.67 BF (4/4)</td><td>$3.25 – $5.35</td><td>$3.50 – $5.70</td><td>Paint-grade trim, drawer boxes</td></tr>
+          <tr><td><strong>2×4 SPF Framing Stud</strong></td><td>2" nominal</td><td>5.33 BF (2×4×8')</td><td>6.67 BF (2×4×10')</td><td>~$0.85 – $1.25/BF</td><td>N/A</td><td>Interior partitions, wall framing</td></tr>
+          <tr><td><strong>2×6 SPF Framing Lumber</strong></td><td>2" nominal</td><td>8.00 BF (2×6×8')</td><td>10.00 BF (2×6×10')</td><td>~$0.95 – $1.35/BF</td><td>N/A</td><td>Exterior walls, deck joists</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Board Foot Estimating Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 8/4 Black Walnut Dining Table Top (38" × 84")</h3>
+        <p>
+          Glue-up table slab finishing at 1-3/4" thick, 38" wide, and 84" (7 ft) long, milled from rough 8/4 FAS Black Walnut with 20% defect &amp; kerf waste.
+        </p>
+        <ul>
+          <li><strong>Net Volume:</strong> (2" × 38" × 84") ÷ 144 = <strong>44.33 BF</strong></li>
+          <li><strong>With 20% Milling Waste:</strong> 44.33 × 1.20 = <strong>53.20 BF</strong> (buy ~55 BF rough)</li>
+          <li><strong>2026 Dealer Budget (@ $19.50/BF):</strong> 55 × $19.50 = <strong>~$1,073</strong> (top only, excl. base)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 4/4 White Oak Built-In Bookshelf (18 Boards @ 1"×8"×8')</h3>
+        <p>
+          Ordering rough 4/4 Plain-Sawn White Oak for 18 boards measuring 8 inches wide by 8 feet long, with 15% waste allowance.
+        </p>
+        <ul>
+          <li><strong>Per Board:</strong> (1" × 8" × 8 ft) ÷ 12 = <strong>5.33 BF per board</strong></li>
+          <li><strong>Net + 15% Waste:</strong> (5.33 × 18) × 1.15 = 96.0 × 1.15 = <strong>110.4 BF</strong></li>
+          <li><strong>2026 Cost (@ $8.75/BF):</strong> <strong>~$966</strong> (qualifies for 100+ BF dealer volume discount)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Board Feet &amp; Lumber Pricing</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. What is the exact formula to calculate board feet?</h3>
+        <p>Multiply <strong>Thickness (in) × Width (in) × Length (ft) ÷ 12</strong>. If all three measurements are in inches, multiply <strong>Thickness × Width × Length ÷ 144</strong>. One board foot always equals 144 cubic inches of timber.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How many board feet are in a standard 2×4×8?</h3>
+        <p>Using standard US nominal billing dimensions, a 2×4×8 contains <strong>5.33 board feet</strong> (2 × 4 × 8 ÷ 12 = 5.333 BF). A 2×6×8 contains 8.00 BF, and a 2×4×12 contains 8.00 BF.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. What do 4/4, 5/4, and 8/4 mean at a hardwood lumberyard?</h3>
+        <p>The quarter system measures rough-sawn thickness in quarters of an inch before planing: <strong>4/4</strong> is 1 inch rough (surfaces to ~3/4"–13/16"), <strong>5/4</strong> is 1-1/4 inches rough (~1" surfaced), and <strong>8/4</strong> is 2 inches rough (~1-3/4" surfaced).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. How much waste should I add when buying rough hardwood lumber?</h3>
+        <p>Add <strong>15% to 20%</strong> for FAS (Firsts &amp; Seconds) kiln-dried hardwood to cover end-snipe, straight-line ripping, and sapwood removal. For #1 Common boards or strict grain-matched panels, add <strong>25% to 30%</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. What is the difference between linear feet and board feet?</h3>
+        <p><strong>Linear feet (LF)</strong> measures only the length of a board regardless of width or thickness (a 1×4×8 and a 2×12×8 are both 8 linear feet). <strong>Board feet (BF)</strong> measures 3D lumber volume, so the 2×12×8 holds 16 BF while the 1×4×8 holds only 2.67 BF.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Hardwood prices vary significantly by region, kiln-dried grade (FAS vs. #1 Common), board width, and surfacing fees (S2S/S4S). Verify live tally sheet pricing with your local sawmill or hardwood distributor.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Framing, Lumber &amp; Carpentry Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/wall-stud-calculator">
+        <strong>Wall Stud Calculator</strong>
+        <span>Calculate 2×4/2×6 wall studs, double top plates, and corners.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rafter-calculator">
+        <strong>Roof Rafter Length Calculator</strong>
+        <span>Calculate common rafter cut lengths, pitch multipliers &amp; birdsmouths.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/linear-feet-calculator">
+        <strong>Linear Feet Calculator</strong>
+        <span>Convert board counts and wall runs into total linear footage.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/stair-calculator">
+        <strong>Stair Stringer Calculator</strong>
+        <span>Calculate IRC-compliant stair rise, tread run, and 2×12 stringers.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/home-addition-cost-calculator">
+        <strong>Home Addition Cost Calculator</strong>
+        <span>Estimate full framing, concrete, and finish budgets per sq ft.</span>
+      </a>
+      <a class="ac-rel-link" href="/blog/nominal-vs-actual-lumber-dimensions">
+        <strong>Nominal vs. Actual Lumber Guide</strong>
+        <span>Reference chart for dressed softwood &amp; hardwood thicknesses.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  var PRESETS = {
+    '4/4': { t: 1.0, w: 6 },
+    '5/4': { t: 1.25, w: 6 },
+    '6/4': { t: 1.5, w: 6 },
+    '8/4': { t: 2.0, w: 6 },
+    '2x4': { t: 2.0, w: 4 },
+    '2x6': { t: 2.0, w: 6 },
+    '2x8': { t: 2.0, w: 8 },
+    '2x10': { t: 2.0, w: 10 }
+  };
+
+  var SPECIES = {
+    walnut4:   { price: 14.25, lbBf: 3.17 },
+    walnut8:   { price: 19.50, lbBf: 3.17 },
+    whiteoak4: { price: 8.75,  lbBf: 3.92 },
+    qwo4:      { price: 12.75, lbBf: 3.92 },
+    maple4:    { price: 7.25,  lbBf: 3.67 },
+    cherry4:   { price: 6.00,  lbBf: 2.92 },
+    poplar4:   { price: 4.25,  lbBf: 2.42 },
+    spf:       { price: 1.15,  lbBf: 2.33 }
+  };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  document.getElementById('bf-preset').addEventListener('change', function (e) {
+    var p = PRESETS[e.target.value];
+    if (p) {
+      document.getElementById('bf-thick').value = String(p.t);
+      document.getElementById('bf-width').value = String(p.w);
+    }
+    calculate();
+  });
+
+  document.getElementById('bf-species').addEventListener('change', function (e) {
+    var s = SPECIES[e.target.value];
+    if (s) {
+      document.getElementById('bf-price').value = s.price.toFixed(2);
+    }
+    calculate();
+  });
+
+  function calculate() {
+    var t = num('bf-thick');
+    var w = num('bf-width');
+    var l = num('bf-len');
+    var unit = document.getElementById('bf-lenunit').value;
+    var qty = Math.max(1, Math.round(num('bf-qty')));
+    var waste = num('bf-waste');
+    var price = num('bf-price');
+    var sp = SPECIES[document.getElementById('bf-species').value] || { lbBf: 3.5 };
+
+    var lenFt = unit === 'in' ? l / 12 : l;
+    var bfEach = (t * w * lenFt) / 12;
+    var netBf = bfEach * qty;
+    var orderBf = netBf * (1 + waste / 100);
+    var totalCost = orderBf * price;
+    var eachCost = bfEach * price;
+    var linFt = lenFt * qty;
+    var faceSqFt = (w / 12) * linFt;
+    var cuFt = orderBf / 12;
+    var weightLbs = orderBf * sp.lbBf;
+
+    document.getElementById('out-bf').textContent = orderBf.toFixed(2) + ' BF';
+    document.getElementById('out-sub').textContent =
+      netBf.toFixed(2) + ' net BF + ' + waste + '% milling & defect waste';
+    document.getElementById('out-cost').textContent = '$' + Math.round(totalCost).toLocaleString('en-US');
+    document.getElementById('out-cost-note').textContent = orderBf.toFixed(1) + ' BF × $' + price.toFixed(2) + '/BF';
+    document.getElementById('out-each').textContent = bfEach.toFixed(2) + ' BF';
+    document.getElementById('out-each-cost').textContent = '~$' + eachCost.toFixed(2) + ' net per board';
+
+    document.getElementById('bd-net').textContent = netBf.toFixed(2) + ' BF (' + qty + ' boards)';
+    document.getElementById('bd-linft').textContent = linFt.toFixed(1) + ' linear ft';
+    document.getElementById('bd-sqft').textContent = faceSqFt.toFixed(1) + ' sq ft face coverage';
+    document.getElementById('bd-cuft').textContent = cuFt.toFixed(2) + ' cu ft';
+    document.getElementById('bd-wt').textContent = '~' + Math.round(weightLbs).toLocaleString('en-US') + ' lbs (kiln-dried)';
+  }
+
+  ['bf-thick', 'bf-width', 'bf-len', 'bf-lenunit', 'bf-qty', 'bf-waste', 'bf-price'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('bf-calc-btn').addEventListener('click', calculate);
+  document.getElementById('bf-reset-btn').addEventListener('click', function () {
+    document.getElementById('bf-preset').value = '4/4';
+    document.getElementById('bf-species').value = 'whiteoak4';
+    document.getElementById('bf-thick').value = '1';
+    document.getElementById('bf-width').value = '6';
+    document.getElementById('bf-len').value = '8';
+    document.getElementById('bf-lenunit').value = 'ft';
+    document.getElementById('bf-qty').value = '12';
+    document.getElementById('bf-waste').value = '15';
+    document.getElementById('bf-price').value = '8.75';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

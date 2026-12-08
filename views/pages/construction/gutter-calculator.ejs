@@ -1,0 +1,460 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 1.95rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.12; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.22rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Gutter Size &amp; Downspout Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Gutter Size &amp; Downspout Calculator — 5&quot; vs. 6&quot; K-Style, SMACNA Runoff &amp; 2026 Cost</h1>
+    <p class="ac-lead">
+      Size residential 5-inch vs. 6-inch K-style and half-round gutters and 2&quot;×3&quot; vs. 3&quot;×4&quot; downspouts using the official <strong>SMACNA</strong> roof pitch factor and NOAA peak rainfall intensity formula—plus calculate gutter slope drop, hidden hangers, elbows, and 2026 seamless aluminum or copper pricing.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Gutter Size and Downspout Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="gt-len">Single Roof Section Eave Length (feet)</label>
+            <input type="number" id="gt-len" value="48" min="8" max="200" step="2">
+            <div class="ac-hint">Length of the largest single roof drainage section</div>
+          </div>
+          <div class="ac-field">
+            <label for="gt-depth">Roof Section Horizontal Depth (feet)</label>
+            <input type="number" id="gt-depth" value="20" min="5" max="80" step="1">
+            <div class="ac-hint">Eave to ridge horizontal run (e.g., 16–24 ft for typical homes)</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="gt-pitch">Roof Pitch (SMACNA Pitch Factor)</label>
+            <select id="gt-pitch">
+              <option value="1.00">Flat to 3/12 Pitch (1.00× Factor)</option>
+              <option value="1.05">4/12 to 5/12 Pitch (1.05× Factor)</option>
+              <option value="1.10" selected>6/12 to 8/12 Pitch (1.10× Factor)</option>
+              <option value="1.20">9/12 to 11/12 Pitch (1.20× Factor)</option>
+              <option value="1.30">12/12+ Steep / Metal Roof (1.30× Factor)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="gt-rain">US Peak Rainfall Intensity (5-Min / 10-Yr)</label>
+            <select id="gt-rain">
+              <option value="3.5">3.5 in/hr — Pacific NW / Mountain West (Seattle, Denver)</option>
+              <option value="5.0" selected>5.0 in/hr — Midwest &amp; Northeast (Chicago, Ohio, NY)</option>
+              <option value="6.5">6.5 in/hr — Mid-Atlantic &amp; Plains (Dallas, Kansas City, DC)</option>
+              <option value="8.0">8.0 in/hr — Southeast &amp; Gulf Coast (Atlanta, Houston, Miami)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="gt-profile">Gutter Profile Style</label>
+            <select id="gt-profile">
+              <option value="kstyle" selected>K-Style Seamless (Standard — Higher Capacity)</option>
+              <option value="halfround">Half-Round (Historic / Architectural — ~30% Less Capacity)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="gt-total-lf">Total House Gutter Run (linear ft)</label>
+            <input type="number" id="gt-total-lf" value="160" min="10" max="1000" step="5">
+            <div class="ac-hint">Combined eaves around entire house for cost &amp; hanger takeoff</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="gt-stories">Building Height / Downspout Drop</label>
+            <select id="gt-stories">
+              <option value="10" selected>1-Story (~10 ft downspout drop)</option>
+              <option value="20">2-Story (~20 ft downspout drop)</option>
+              <option value="30">3-Story (~30 ft downspout drop)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="gt-mat">Gutter Material (2026 Seamless Avg)</label>
+            <select id="gt-mat">
+              <option value="8|13|4.5" selected>Seamless Aluminum 0.027&quot;/0.032&quot; ($8–$13/LF installed)</option>
+              <option value="12|19|7.0">Galvanized / Painted Steel ($12–$19/LF installed)</option>
+              <option value="28|48|20.0">16-oz Architectural Copper ($28–$48/LF installed)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="gt-calc-btn">Calculate Gutter &amp; Downspout Size</button>
+          <button type="button" class="ac-btn-reset" id="gt-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Recommended Gutter &amp; Downspout Size</div>
+          <div class="ac-kpi-value" id="out-size">5&quot; K-Style + 3&quot;×4&quot; Spouts</div>
+          <div class="ac-kpi-sub" id="out-sub">5,280 sq ft·in/hr design load · 2 downspouts on this 48-ft run</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-warn" id="out-code">
+          SLOPE &amp; RUN ADVISORY: 48-ft gutter run exceeds 40 ft — set a high point at the 24-ft midpoint and slope both halves 1/4&quot; per 10 ft (0.60&quot; drop each way) to 2 end downspouts.
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Peak Storm Runoff</div>
+            <div class="val" id="out-gpm">55.1 GPM</div>
+            <div class="note" id="out-area-note">1,056 sq ft pitch-adjusted area</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">2026 Seamless Installed</div>
+            <div class="val" id="out-cost">$1,440 – $2,280</div>
+            <div class="note" id="out-diy-note">DIY sectional materials: ~$890</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Whole-House Gutter &amp; Hardware Takeoff</h3>
+          <div class="ac-brow"><span>Downspouts Needed (This Run / Whole House)</span><strong id="bd-spouts">2 on run / 5 house total</strong></div>
+          <div class="ac-brow"><span>Total Downspout Footage (incl. offsets)</span><strong id="bd-spoutlf">60 lin ft (6 × 10-ft sticks)</strong></div>
+          <div class="ac-brow"><span>Hidden Screw-In Hangers (24&quot; O.C.)</span><strong id="bd-hangers">82 hangers</strong></div>
+          <div class="ac-brow"><span>Required Gutter Pitch Drop (1/4&quot; per 10&prime;)</span><strong id="bd-slope">0.60&quot; each way (center-split)</strong></div>
+          <div class="ac-brow"><span>Elbows (A/B) &amp; Downspout Straps</span><strong id="bd-elbows">15 elbows · 10 straps</strong></div>
+          <div class="ac-brow"><span>End Caps, Outlets &amp; Seam Sealant</span><strong id="bd-caps">8 end caps · 5 outlets · 3 tubes</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <article class="ac-section">
+    <h2>The SMACNA Roof Drainage Formula Explained</h2>
+    <p>
+      Standard residential contractors often default to 5-inch gutters on every house—and then wonder why valleys overshoot during heavy Midwest or Gulf Coast thunderstorms. The <strong>Sheet Metal and Air Conditioning Contractors' National Association (SMACNA)</strong> Architectural Sheet Metal Manual sizes gutters and downspouts using three exact variables: horizontal roof drainage area, roof pitch factor, and local 5-minute / 10-year peak rainfall intensity.
+    </p>
+    <div class="ac-formula">
+Horizontal Drainage Area = Eave Length (ft) × Horizontal Roof Depth (ft)
+Pitch-Adjusted Area      = Horizontal Drainage Area × SMACNA Pitch Factor
+SMACNA Design Load       = Pitch-Adjusted Area × Peak Rainfall Intensity (in/hr)
+Peak Runoff Flow (GPM)   = (Pitch-Adjusted Area × Rainfall Intensity) ÷ 96.23
+Downspout Outlets Needed = max(ceil(Run Length ÷ 40 ft), ceil(Pitch-Adjusted Area ÷ Spout Capacity))
+    </div>
+    <h3>5-Inch vs. 6-Inch Gutters: 4 Instant Upgrade Triggers</h3>
+    <ul>
+      <li><strong>SMACNA Design Load &gt; 5,520 (K-Style) or &gt; 3,840 (Half-Round):</strong> A standard 5&quot; K-style gutter safely drains up to <strong>5,520 sq ft·in/hr</strong> (roughly 1,100 sq ft of roof in a 5 in/hr storm). Upgrading to a 6&quot; K-style gutter jumps capacity by nearly <strong>45% to 7,960 sq ft·in/hr</strong>—for typically only $1 to $2 more per linear foot.</li>
+      <li><strong>Metal Roofs &amp; Steep Pitches (8/12+):</strong> Standing seam and PBR metal roofs shed rain at high velocity; 6&quot; gutters with splash guards prevent fast-moving sheet flow from overshooting the outer lip.</li>
+      <li><strong>Roof Valleys &amp; Upper-Story Dump Spouts:</strong> Whenever an upper-story downspout discharges onto a lower roof or two dormers funnel into a valley, double the localized load and install 6&quot; gutter + 3&quot;×4&quot; downspouts.</li>
+      <li><strong>Heavy Tree Canopy:</strong> 3&quot;×4&quot; downspouts provide <strong>12 sq in</strong> of cross-section—double the <strong>6 sq in</strong> of 2&quot;×3&quot; downspouts—dramatically reducing pine-needle and maple-leaf clogs.</li>
+    </ul>
+  </article>
+
+  <section class="ac-section">
+    <h2>SMACNA Gutter Capacity, Downspout Sizing &amp; 2026 Installed Cost Table</h2>
+    <p>
+      Engineering capacity benchmarks for common US residential gutter profiles and downspout sizes at a standard 1/16&quot;–1/4&quot; per 10-ft slope:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Gutter Profile &amp; Size</th>
+            <th>SMACNA Load Limit</th>
+            <th>Max Area @ 5 in/hr</th>
+            <th>Recommended Downspout</th>
+            <th>Spout Max Area (Std)</th>
+            <th>2026 Aluminum Installed</th>
+            <th>2026 Copper Installed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5&quot; K-Style (0.027&quot; alum)</td><td>5,520 sq ft·in/hr</td><td>~1,100 sq ft</td><td>2&quot;×3&quot; or 3&quot;×4&quot;</td><td>600 / 1,200 sq ft</td><td>$7 – $11 / LF</td><td>$25 – $38 / LF</td></tr>
+          <tr><td>5&quot; K-Style (0.032&quot; heavy)</td><td>5,520 sq ft·in/hr</td><td>~1,100 sq ft</td><td>3&quot;×4&quot; preferred</td><td>1,200 sq ft</td><td>$9 – $13 / LF</td><td>$28 – $42 / LF</td></tr>
+          <tr><td><strong>6&quot; K-Style (0.032&quot; heavy)</strong></td><td><strong>7,960 sq ft·in/hr</strong></td><td><strong>~1,590 sq ft</strong></td><td><strong>3&quot;×4&quot; rectangular</strong></td><td><strong>1,200 sq ft</strong></td><td><strong>$10 – $15 / LF</strong></td><td><strong>$32 – $50 / LF</strong></td></tr>
+          <tr><td>7&quot; Commercial Box / K-Style</td><td>11,800 sq ft·in/hr</td><td>~2,360 sq ft</td><td>4&quot;×5&quot; commercial</td><td>2,000 sq ft</td><td>$16 – $24 / LF</td><td>$45 – $65 / LF</td></tr>
+          <tr><td>5&quot; Half-Round</td><td>3,840 sq ft·in/hr</td><td>~770 sq ft</td><td>3&quot; round</td><td>700 sq ft</td><td>$11 – $16 / LF</td><td>$30 – $48 / LF</td></tr>
+          <tr><td>6&quot; Half-Round</td><td>5,600 sq ft·in/hr</td><td>~1,120 sq ft</td><td>4&quot; round</td><td>1,250 sq ft</td><td>$13 – $19 / LF</td><td>$36 – $56 / LF</td></tr>
+          <tr><td>2&quot;×3&quot; Downspout (6 sq in)</td><td>~3,000 sq ft·in/hr</td><td>~600 sq ft</td><td>—</td><td>600 sq ft / spout</td><td>$7 – $10 / LF</td><td>$22 – $34 / LF</td></tr>
+          <tr><td>3&quot;×4&quot; Downspout (12 sq in)</td><td>~6,000 sq ft·in/hr</td><td>~1,200 sq ft</td><td>—</td><td>1,200 sq ft / spout</td><td>$9 – $13 / LF</td><td>$28 – $44 / LF</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Worked US Gutter Sizing Examples</h2>
+    <div class="ac-ex-grid">
+      <div class="ac-ex-card">
+        <h3>Example 1: Ohio Ranch — 40&prime; Eave × 18&prime; Roof Depth (5/12 Pitch)</h3>
+        <p><strong>Runoff Math:</strong> Horizontal drainage area = 40 × 18 = 720 sq ft. Pitch factor for 5/12 = 1.05 → 756 adjusted sq ft. Midwest 5-min rainfall intensity = 5.0 in/hr → SMACNA Design Load = <strong>3,780 sq ft·in/hr</strong> (39.3 GPM).</p>
+        <p><strong>Sizing Result:</strong> Well within a <strong>5&quot; K-style gutter</strong> (5,520 limit). One 3&quot;×4&quot; downspout (1,200 sq ft capacity) handles the 40-ft run cleanly with a 1-inch total slope drop (1/4&quot; per 10 ft).</p>
+        <p><strong>2026 Cost:</strong> For 140 linear feet total around the house in 0.032&quot; seamless aluminum, expect <strong>$1,250–$1,850 installed</strong>.</p>
+      </div>
+      <div class="ac-ex-card">
+        <h3>Example 2: Houston 2-Story — 52&prime; Eave × 22&prime; Depth (8/12 Pitch)</h3>
+        <p><strong>Runoff Math:</strong> Horizontal area = 52 × 22 = 1,144 sq ft × 1.10 pitch factor = 1,258 adjusted sq ft. Gulf Coast peak intensity = 8.0 in/hr → Design Load = <strong>10,067 sq ft·in/hr</strong> (104.6 GPM).</p>
+        <p><strong>Sizing Result:</strong> Far exceeds a 5&quot; gutter (5,520) and even a single-outlet 6&quot; run (7,960). Solution: install <strong>6&quot; K-style seamless gutters</strong> sloped both ways from a center high point (26 ft each side, splitting load to 5,034 per outlet) into <strong>two 3&quot;×4&quot; downspouts</strong>.</p>
+        <p><strong>2026 Cost:</strong> 200 linear feet of 6&quot; heavy-gauge aluminum on a 2-story home runs <strong>$2,200–$3,200 installed</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>When should I upgrade from 5-inch to 6-inch gutters?</h3>
+        <p>Upgrade to 6-inch K-style gutters whenever a single roof drainage section exceeds 1,000–1,100 sq ft, the roof pitch is 8/12 or steeper, you have a fast-shedding metal or tile roof, a gutter run exceeds 40 feet, or you live in a heavy thunderstorm region (Southeast, Gulf Coast, or Southern Plains). 6-inch gutters hold nearly 50% more water for only $1–$2 extra per linear foot.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How many square feet of roof can one downspout drain?</h3>
+        <p>Under standard US rainfall conditions, one 2&quot;×3&quot; downspout drains roughly 600 square feet of roof area, while one 3&quot;×4&quot; downspout drains up to 1,200 square feet—twice the volume with far fewer leaf clogs. Regardless of roof area, place at least one downspout for every 35 to 40 linear feet of gutter run.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How much should rain gutters slope toward the downspout?</h3>
+        <p>Slope gutters 1/4 inch for every 10 feet of run (minimum 1/16 inch per foot, or 1/2 inch over 20 feet). For any gutter run longer than 40 feet, set the high point in the center of the eave and slope both halves downward toward downspouts at each end so the fascia drop never looks crooked.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How much do seamless gutters cost per linear foot in 2026?</h3>
+        <p>In 2026, professionally installed seamless aluminum gutters (0.027&quot; or heavy 0.032&quot; coil) average $8 to $13 per linear foot for 5-inch K-style and $10 to $15 per linear foot for 6-inch K-style, including downspouts and hidden hangers. Galvanized steel runs $12–$19/LF, and 16-oz copper gutters average $28–$48+/LF installed.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How far apart should gutter hangers be spaced?</h3>
+        <p>Install hidden screw-in aluminum gutter hangers every 24 inches on center in northern US snow and ice zones (every 18 inches in heavy mountain snow) and no wider than 32 inches on center in mild climates. Always drive hanger screws directly into the rafter tails behind the fascia board rather than just the fascia trim.</p>
+      </div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Roofing, Drainage &amp; Exterior Calculators</h2>
+    <div class="ac-related-grid">
+      <a class="ac-rel-link" href="/construction/roof-pitch-calculator">
+        <strong>Roof Pitch &amp; Slope Calculator</strong>
+        <span>Find your exact X/12 pitch and sloped area before sizing gutters.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/roof-shingle-calculator">
+        <strong>Roof Shingle Bundle Calculator</strong>
+        <span>Estimate shingles, drip edge &amp; eaves perimeter for roof replacement.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/metal-roofing-calculator">
+        <strong>Metal Roofing Panel Calculator</strong>
+        <span>Size eave overhangs (1.5&quot;–2&quot;) and 6&quot; gutters for fast-shedding metal roofs.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/vinyl-siding-calculator">
+        <strong>Vinyl Siding Calculator</strong>
+        <span>Calculate siding boxes, J-channel &amp; trim for exterior wall upgrades.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/hardie-plank-calculator">
+        <strong>Hardie Plank Siding Calculator</strong>
+        <span>Protect fiber cement clearances by routing roof runoff away from walls.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/gravel-calculator">
+        <strong>Gravel &amp; Crushed Stone Calculator</strong>
+        <span>Calculate #57 drainage stone for downspout splash pads &amp; dry wells.</span>
+      </a>
+    </div>
+    <p class="ac-disclaimer">
+      <strong>Estimating Disclaimer:</strong> Gutter and downspout recommendations follow SMACNA Architectural Sheet Metal Manual design-load limits and IRC R801.3 roof drainage principles. Always extend downspouts at least 4 to 6 feet away from basement foundations or into underground storm piping.
+    </p>
+  </section>
+</main>
+
+<script>
+(function () {
+  function calculate() {
+    var len = Math.max(8, parseFloat(document.getElementById('gt-len').value) || 0);
+    var depth = Math.max(5, parseFloat(document.getElementById('gt-depth').value) || 0);
+    var pitchFactor = parseFloat(document.getElementById('gt-pitch').value) || 1.10;
+    var rain = parseFloat(document.getElementById('gt-rain').value) || 5.0;
+    var profile = document.getElementById('gt-profile').value;
+    var totalLF = Math.max(10, parseFloat(document.getElementById('gt-total-lf').value) || 160);
+    var dropFt = parseInt(document.getElementById('gt-stories').value, 10) || 10;
+
+    var matParts = document.getElementById('gt-mat').value.split('|');
+    var rateLow = parseFloat(matParts[0]) || 8;
+    var rateHigh = parseFloat(matParts[1]) || 13;
+    var diyRate = parseFloat(matParts[2]) || 4.5;
+
+    var horizArea = len * depth;
+    var adjArea = horizArea * pitchFactor;
+    var designLoad = adjArea * rain; // sq ft * in/hr (SMACNA)
+    var peakGpm = designLoad / 96.23; // 1 in/hr on 96.23 sq ft = 1 GPM
+
+    // Center-split if run > 40 ft (halves load per outlet)
+    var splitRun = len > 40;
+    var loadPerOutlet = splitRun ? designLoad / 2 : designLoad;
+
+    var limit5 = profile === 'kstyle' ? 5520 : 3840;
+    var limit6 = profile === 'kstyle' ? 7960 : 5600;
+    var profName = profile === 'kstyle' ? 'K-Style' : 'Half-Round';
+
+    var gutterSize = 5;
+    if (loadPerOutlet > limit5 || pitchFactor >= 1.25 || rain >= 7.5) {
+      gutterSize = 6;
+    }
+    var needsExtraOutlets = loadPerOutlet > limit6;
+
+    // Downspout size & count on this run
+    var spoutSize = (gutterSize === 6 || adjArea > 600 || rain >= 6.0)
+      ? (profile === 'kstyle' ? '3"×4"' : '4" Round')
+      : (profile === 'kstyle' ? '2"×3"' : '3" Round');
+    var spoutCap = spoutSize.indexOf('3"') === 0 || spoutSize.indexOf('4"') === 0 ? 1200 : 600;
+    var spoutsByArea = Math.ceil((adjArea * (rain / 5.0)) / spoutCap);
+    var spoutsByLen = Math.ceil(len / 40);
+    var runSpouts = Math.max(1, spoutsByArea, spoutsByLen, needsExtraOutlets ? 3 : 1);
+
+    // Whole house takeoff scaled by totalLF
+    var houseSpouts = Math.max(runSpouts, Math.ceil(totalLF / 35));
+    var spoutTotalLF = houseSpouts * (dropFt + 2); // +2 ft for eave offset & kickout
+    var spoutSticks = Math.ceil(spoutTotalLF / 10);
+    var hangers = Math.ceil(totalLF / 2) + 2; // 24" O.C.
+    var elbows = houseSpouts * 3;
+    var straps = houseSpouts * Math.max(2, Math.ceil(dropFt / 6));
+    var endCaps = Math.max(4, Math.ceil(totalLF / 25) * 2);
+    var sealantTubes = Math.max(2, Math.ceil(totalLF / 55));
+
+    // Slope calculation: 0.25" per 10 ft
+    var effSlopeRun = splitRun ? len / 2 : len;
+    var slopeDropIn = (effSlopeRun / 10) * 0.25;
+
+    // 6-inch upgrade adder (~$1.50/LF installed, ~$1.00/LF DIY)
+    var sizeAdder = gutterSize === 6 ? 1.5 : 0;
+    var storyMult = dropFt >= 30 ? 1.25 : (dropFt >= 20 ? 1.12 : 1.0);
+    var totalFootForPrice = totalLF + (spoutTotalLF * 0.5);
+    var costLow = Math.round(totalFootForPrice * (rateLow + sizeAdder) * storyMult);
+    var costHigh = Math.round(totalFootForPrice * (rateHigh + sizeAdder) * storyMult);
+    var diyMat = Math.round((totalLF + spoutTotalLF) * (diyRate + (gutterSize === 6 ? 1.0 : 0)));
+
+    document.getElementById('out-size').textContent =
+      gutterSize + '" ' + profName + ' + ' + spoutSize + ' Spouts';
+    document.getElementById('out-sub').textContent =
+      Math.round(designLoad).toLocaleString('en-US') + ' sq ft·in/hr SMACNA load · ' +
+      runSpouts + ' downspout' + (runSpouts === 1 ? '' : 's') + ' on this ' + len + '-ft run';
+
+    var codeEl = document.getElementById('out-code');
+    if (needsExtraOutlets) {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'HIGH-RUNOFF WARNING: Peak storm flow (' + peakGpm.toFixed(1) + ' GPM) exceeds a 2-outlet 6" ' + profName + ' run. Install ' + runSpouts + ' ' + spoutSize + ' downspouts or upgrade to 7" commercial box gutters.';
+    } else if (splitRun) {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'SLOPE & RUN ADVISORY: ' + len + '-ft run exceeds 40 ft — set a high point at ' + (len / 2).toFixed(0) + ' ft and slope both halves 1/4" per 10 ft (' + slopeDropIn.toFixed(2) + '" drop each way) to ' + runSpouts + ' downspouts.';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'SMACNA CAPACITY PASS: ' + gutterSize + '" ' + profName + ' gutter with ' + runSpouts + ' ' + spoutSize + ' downspout' + (runSpouts === 1 ? '' : 's') + ' handles ' + peakGpm.toFixed(1) + ' GPM cleanly. Pitch ' + slopeDropIn.toFixed(2) + '" total drop across ' + len + ' ft.';
+    }
+
+    document.getElementById('out-gpm').textContent = peakGpm.toFixed(1) + ' GPM';
+    document.getElementById('out-area-note').textContent = Math.round(adjArea).toLocaleString('en-US') + ' sq ft pitch-adjusted area';
+    document.getElementById('out-cost').textContent = '$' + costLow.toLocaleString('en-US') + ' – $' + costHigh.toLocaleString('en-US');
+    document.getElementById('out-diy-note').textContent = 'DIY sectional materials: ~$' + diyMat.toLocaleString('en-US');
+
+    document.getElementById('bd-spouts').textContent = runSpouts + ' on run / ' + houseSpouts + ' house total';
+    document.getElementById('bd-spoutlf').textContent = spoutTotalLF + ' lin ft (' + spoutSticks + ' × 10-ft sticks)';
+    document.getElementById('bd-hangers').textContent = hangers + ' hidden hangers';
+    document.getElementById('bd-slope').textContent = slopeDropIn.toFixed(2) + '" ' + (splitRun ? 'each way (center-split)' : 'total drop');
+    document.getElementById('bd-elbows').textContent = elbows + ' elbows · ' + straps + ' straps';
+    document.getElementById('bd-caps').textContent = endCaps + ' caps · ' + houseSpouts + ' outlets · ' + sealantTubes + ' tubes';
+  }
+
+  ['gt-len', 'gt-depth', 'gt-pitch', 'gt-rain', 'gt-profile', 'gt-total-lf', 'gt-stories', 'gt-mat'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+
+  document.getElementById('gt-calc-btn').addEventListener('click', calculate);
+  document.getElementById('gt-reset-btn').addEventListener('click', function () {
+    document.getElementById('gt-len').value = '48';
+    document.getElementById('gt-depth').value = '20';
+    document.getElementById('gt-pitch').value = '1.10';
+    document.getElementById('gt-rain').value = '5.0';
+    document.getElementById('gt-profile').value = 'kstyle';
+    document.getElementById('gt-total-lf').value = '160';
+    document.getElementById('gt-stories').value = '10';
+    document.getElementById('gt-mat').value = '8|13|4.5';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

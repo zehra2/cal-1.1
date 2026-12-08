@@ -1,0 +1,455 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.05rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.24rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Vinyl Siding Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Vinyl Siding Calculator — Squares, Cartons, J-Channel, Starter Strip &amp; 2026 Cost</h1>
+    <p class="ac-lead">
+      Estimate exact vinyl siding squares (100 sq ft each), full cartons (boxes), individual Double 4&quot; or Double 5&quot; panels, starter strip, J-channel, outside &amp; inside corner posts, housewrap rolls, and 2026 US DIY material vs. turnkey installation costs.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Vinyl Siding Material and Cost Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="vs-perim">Total Exterior Wall Perimeter (feet)</label>
+            <input type="number" id="vs-perim" value="160" min="20" max="1500" step="2">
+            <div class="ac-hint">Sum of all 4+ ground-level exterior walls (e.g., 50+30+50+30 = 160 ft)</div>
+          </div>
+          <div class="ac-field">
+            <label for="vs-height">Average Wall Height (feet)</label>
+            <input type="number" id="vs-height" value="9" min="4" max="35" step="0.5">
+            <div class="ac-hint">1-story: 8–10 ft · 2-story: 17–20 ft</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="vs-gable">Total Gable End Area (sq ft)</label>
+            <input type="number" id="vs-gable" value="240" min="0" max="5000" step="10">
+            <div class="ac-hint">Each gable triangle = (Base × Peak Height) ÷ 2</div>
+          </div>
+          <div class="ac-field">
+            <label for="vs-openings">Windows &amp; Doors Deduction (sq ft)</label>
+            <input type="number" id="vs-openings" value="220" min="0" max="3000" step="10">
+            <div class="ac-hint">Rule of thumb: 15 sq ft/window · 21 sq ft/entry door · 112 sq ft/2-car garage</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="vs-profile">Vinyl Siding Profile &amp; Box Coverage</label>
+            <select id="vs-profile">
+              <option value="200|24|Double 4&quot; Traditional (12'6&quot;)" selected>Double 4&quot; (D4) — 200 sq ft / 24 panels per box</option>
+              <option value="200|20|Double 5&quot; Traditional (12'0&quot;)">Double 5&quot; (D5) — 200 sq ft / 20 panels per box</option>
+              <option value="200|22|Double 4.5&quot; Dutch Lap (12'1&quot;)">Double 4.5&quot; Dutch Lap — 200 sq ft / 22 panels per box</option>
+              <option value="100|16|Vertical Board &amp; Batten (10'0&quot;)">Board &amp; Batten Vertical — 100 sq ft / 16 panels per box</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="vs-grade">Vinyl Thickness / Grade (2026 Price/Sq)</label>
+            <select id="vs-grade">
+              <option value="125|480|650">Builder Grade 0.040&quot; (~$125/sq mat)</option>
+              <option value="165|550|780" selected>Residential Standard 0.044&quot; (~$165/sq mat)</option>
+              <option value="215|650|920">Heavyweight 0.046&quot; CertainTeed / Mastic (~$215/sq mat)</option>
+              <option value="340|820|1200">Insulated Foam-Backed Vinyl (~$340/sq mat)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="vs-waste">Cutting &amp; Gable Waste Factor</label>
+            <select id="vs-waste">
+              <option value="10" selected>10% — Simple Rectangle / Ranch</option>
+              <option value="12">12% — Standard 2-Story w/ Gables</option>
+              <option value="15">15% — Cut-Up Walls, Dormers &amp; Bays</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="vs-corners">Total Outside + Inside Corners</label>
+            <input type="number" id="vs-corners" value="6" min="2" max="40" step="1">
+            <div class="ac-hint">10-ft corner posts (2-story walls require 2 sticks per corner)</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="vs-open-cnt">Number of Windows &amp; Exterior Doors</label>
+            <input type="number" id="vs-open-cnt" value="12" min="0" max="80" step="1">
+            <div class="ac-hint">Drives 12-ft J-channel takeoff (~16 LF avg per opening)</div>
+          </div>
+          <div class="ac-field">
+            <label for="vs-sqprice">Siding Price Override ($ per Square)</label>
+            <input type="number" id="vs-sqprice" value="165" min="75" max="600" step="5">
+            <div class="ac-hint">1 square = 100 sq ft (typically half of a 200 sq ft carton)</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="vs-calc-btn">Calculate Siding Materials</button>
+          <button type="button" class="ac-btn-reset" id="vs-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Vinyl Siding to Order</div>
+          <div class="ac-kpi-value" id="out-boxes">9 Cartons (16.1 Sq)</div>
+          <div class="ac-kpi-sub" id="out-sub">1,460 net wall sq ft + 10% waste = 1,606 sq ft (~216 panels)</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-code">
+          IRC R703.11 &amp; VSI RULE: Leave 1/4&quot;–3/8&quot; expansion gap in all J-channels/corners and 1/32&quot; nail-head clearance so panels slide freely during thermal expansion.
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. DIY Materials Total</div>
+            <div class="val" id="out-mat">$3,740</div>
+            <div class="note" id="out-mat-note">Panels + trim, corners, wrap &amp; nails</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">2026 Installed Range</div>
+            <div class="val" id="out-turnkey">$8,850 – $12,550</div>
+            <div class="note" id="out-tk-note">~$5.50–$7.80 / sq ft turnkey</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Complete Vinyl Siding Accessory Takeoff</h3>
+          <div class="ac-brow"><span>Starter Strip (12.5-ft aluminum/vinyl)</span><strong id="bd-starter">14 pcs</strong></div>
+          <div class="ac-brow"><span>J-Channel (12-ft sticks — openings &amp; gables)</span><strong id="bd-jchan">24 pcs</strong></div>
+          <div class="ac-brow"><span>Corner Posts (10-ft outside/inside)</span><strong id="bd-corners">6 pcs</strong></div>
+          <div class="ac-brow"><span>Undersill / Utility Trim (12-ft sticks)</span><strong id="bd-undersill">15 pcs</strong></div>
+          <div class="ac-brow"><span>Housewrap / WRB (9&prime;×100&prime; = 900 sq ft rolls)</span><strong id="bd-wrap">2 rolls</strong></div>
+          <div class="ac-brow"><span>1-1/2&quot; Galvanized/Aluminum Siding Nails</span><strong id="bd-nails">25 lbs (~1.5 lb/sq)</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <article class="ac-section">
+    <h2>How Vinyl Siding Squares, Cartons &amp; Trim Accessories Are Calculated</h2>
+    <p>
+      In the US exterior remodeling trade, vinyl siding is priced and ordered in <strong>squares</strong>—where <strong>1 square equals 100 square feet</strong> of wall coverage—and shipped in factory <strong>cartons (boxes)</strong> that hold exactly <strong>2 squares (200 sq ft)</strong> for standard horizontal lap profiles like Double 4&quot; (D4) and Double 5&quot; (D5), or <strong>1 square (100 sq ft)</strong> for vertical board-and-batten and insulated foam-backed siding.
+    </p>
+    <div class="ac-formula">
+Gross Wall Area (sq ft) = (Wall Perimeter × Wall Height) + Gable Triangle Areas
+Net Wall Area (sq ft)   = Gross Wall Area − Window &amp; Door Openings Deduction
+Order Area (sq ft)      = Net Wall Area × (1 + Waste% ÷ 100)
+Siding Squares          = Order Area ÷ 100
+Full Cartons (Boxes)    = ceil(Order Area ÷ Sq Ft per Carton)
+J-Channel Sticks (12')  = ceil(((Openings × 16 LF) + Gable Rake LF) × 1.10 ÷ 12)
+    </div>
+    <h3>Contractor Field Rules That Prevent Shortages</h3>
+    <ul>
+      <li><strong>Do not over-deduct small windows:</strong> Professional siding crews ignore openings under 10 sq ft (like small bath or basement windows) because the panel cut-outs cannot be reused without misaligned factory lock seams.</li>
+      <li><strong>Match dye lots on one order:</strong> Always round up to full cartons and keep 4 to 6 spare panels in the garage. Vinyl pigments shift subtly between manufacturing runs, and sun-weathered siding is hard to color-match years later.</li>
+      <li><strong>Never nail vinyl tight (IRC R703.11):</strong> A 12-foot vinyl panel expands and contracts roughly <strong>1/2 inch to 5/8 inch</strong> between winter lows and summer highs. Drive corrosion-resistant roofing/siding nails centered in the oblong nailing slot, leaving a dime's thickness (1/32&quot;) between the nail head and the nailing hem so panels never buckle or oil-can.</li>
+      <li><strong>Starter strip dictates levelness:</strong> Chalk a laser-level line around the entire foundation perimeter before hanging metal or vinyl starter strip. Every horizontal course above it mirrors any dip in the starter strip.</li>
+    </ul>
+  </article>
+
+  <section class="ac-section">
+    <h2>2026 US Vinyl Siding Profiles, Panel Counts &amp; Cost Comparison</h2>
+    <p>
+      Comparing major US brands (CertainTeed MainStreet / Monogram, Ply Gem Mastic, Royal Woodland, and Alside Charter Oak) across panel thickness, carton yield, and 2026 installed market pricing:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Siding Grade / Profile</th>
+            <th>Thickness</th>
+            <th>Panels / Box</th>
+            <th>Box Coverage</th>
+            <th>2026 Material / Sq</th>
+            <th>2026 Installed / Sq</th>
+            <th>Best Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Builder Economy D4 / D5</td><td>0.040&quot;</td><td>24 / 20</td><td>200 sq ft (2 sq)</td><td>$110 – $140</td><td>$450 – $650</td><td>Rentals, garages, sheds</td></tr>
+          <tr><td>Standard Residential D4</td><td>0.042&quot;–0.044&quot;</td><td>24</td><td>200 sq ft (2 sq)</td><td>$145 – $185</td><td>$525 – $780</td><td>Most US single-family homes</td></tr>
+          <tr><td>Double 4.5&quot; Dutch Lap</td><td>0.044&quot;</td><td>22</td><td>200 sq ft (2 sq)</td><td>$155 – $195</td><td>$550 – $820</td><td>Deep shadow lines, Cape/Colonial</td></tr>
+          <tr><td>Double 5&quot; Traditional</td><td>0.044&quot;</td><td>20</td><td>200 sq ft (2 sq)</td><td>$150 – $190</td><td>$540 – $800</td><td>2-story homes, fewer seams</td></tr>
+          <tr><td>Heavyweight / Wind-Rated</td><td>0.046&quot;–0.048&quot;</td><td>20–24</td><td>200 sq ft (2 sq)</td><td>$195 – $250</td><td>$650 – $950</td><td>High-wind / hail zones, dark colors</td></tr>
+          <tr><td>Vertical Board &amp; Batten</td><td>0.048&quot;–0.052&quot;</td><td>16–18</td><td>100 sq ft (1 sq)</td><td>$230 – $310</td><td>$725 – $1,050</td><td>Modern farmhouse accents &amp; gables</td></tr>
+          <tr><td>Insulated Foam-Backed</td><td>0.046&quot; + EPS</td><td>12–16</td><td>100 sq ft (1 sq)</td><td>$300 – $420</td><td>$820 – $1,250</td><td>R-2.0 to R-3.0 energy upgrade, rigidity</td></tr>
+          <tr><td>Vinyl Shake / Scallop</td><td>0.080&quot;–0.100&quot;</td><td>20–22</td><td>100 sq ft (1 sq)</td><td>$360 – $520</td><td>$950 – $1,450</td><td>Gable accents, Craftsman dormers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Worked US Vinyl Siding Examples</h2>
+    <div class="ac-ex-grid">
+      <div class="ac-ex-card">
+        <h3>Example 1: 1,500 sq ft Single-Story Ranch (50&prime;×30&prime;)</h3>
+        <p><strong>Dimensions:</strong> Perimeter = 160 ft × 9 ft wall height = 1,440 sq ft. Two gable ends (30&prime; wide × 7.5&prime; peak on 6/12 pitch) = 2 × 112.5 = 225 sq ft. Gross wall = 1,665 sq ft.</p>
+        <p><strong>Deductions &amp; Waste:</strong> Subtract 10 windows (150 sq ft) + 2 doors (42 sq ft) = 192 sq ft → 1,473 net sq ft. Add 10% waste = 1,620 sq ft (16.2 squares).</p>
+        <p><strong>Order List:</strong> 9 cartons of 0.044&quot; Double 4&quot; siding (1,800 sq ft total, leaving spare panels), 14 starter strips, 22 J-channels, 4 outside corners, and 2 rolls of housewrap. <strong>2026 DIY materials: ~$3,850</strong>; <strong>installed: ~$9,200–$12,600</strong>.</p>
+      </div>
+      <div class="ac-ex-card">
+        <h3>Example 2: 2,400 sq ft Two-Story Colonial (40&prime;×30&prime;)</h3>
+        <p><strong>Dimensions:</strong> Perimeter = 140 ft × 18 ft height = 2,520 sq ft. Two gable triangles (30&prime; × 7.5&prime;) = 225 sq ft. Gross wall = 2,745 sq ft.</p>
+        <p><strong>Deductions &amp; Waste:</strong> Subtract 16 windows (240 sq ft) + 2 entry doors (42 sq ft) + 16&prime;×7&prime; garage door (112 sq ft) = 394 sq ft → 2,351 net sq ft. Add 12% waste = 2,633 sq ft (26.4 squares).</p>
+        <p><strong>Order List:</strong> 14 cartons of 0.046&quot; heavyweight D4.5 Dutch Lap siding, 12 starter strips, 35 J-channels, 8 corner post sticks (2 stacked per corner), and 4 rolls of housewrap. <strong>2026 installed budget: ~$17,500–$24,500</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>How many square feet are in a box (carton) of vinyl siding?</h3>
+        <p>One standard carton (box) of horizontal Double 4&quot;, Double 4.5&quot;, or Double 5&quot; vinyl siding covers exactly 200 square feet (2 squares) and contains 20 to 24 panels depending on panel exposure and length (typically 12&prime;0&quot; to 12&prime;6&quot;). Vertical board-and-batten, vinyl shake, and foam-backed insulated siding are usually packaged in 1-square (100 sq ft) boxes because of their bulk.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How much vinyl siding do I need for a 2,000 sq ft house?</h3>
+        <p>A typical 2,000 sq ft two-story US house has roughly 2,000 to 2,400 net square feet of exterior wall area after subtracting windows and doors. With a 10% to 12% waste allowance, plan on ordering 23 to 27 squares—which equals 12 to 14 full 200 sq ft cartons of horizontal vinyl siding.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>What is the difference between 0.040&quot;, 0.044&quot;, and 0.046&quot; vinyl siding thickness?</h3>
+        <p>0.040&quot; is entry-level builder grade prone to waviness over uneven sheathing. 0.044&quot; is the standard US residential grade with better wind resistance and color retention. 0.046&quot; to 0.048&quot; heavyweight siding uses reinforced rolled nail hems rated up to 160–200 mph wind loads and hides wall framing imperfections far better.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How much does vinyl siding cost per square in 2026 (DIY vs. installed)?</h3>
+        <p>In 2026, DIY vinyl siding materials run $125 to $250 per square ($1.25–$2.50/sq ft) for standard to heavyweight non-insulated vinyl, plus 25%–35% for trim, starter strip, J-channel, corners, and housewrap. Professional turnkey installation—including tear-off, disposal, housewrap, and window capping—averages $550 to $950 per square ($5.50–$9.50/sq ft), or $820–$1,250/sq for insulated vinyl.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>Why shouldn't vinyl siding nails be driven tight against the wall?</h3>
+        <p>Vinyl expands and contracts significantly with temperature swings—up to 5/8 inch over a 12-foot panel. Per IRC R703.11 and Vinyl Siding Institute (VSI) guidelines, panels must hang loosely from the center of each nail slot with a 1/32&quot; gap under the nail head and a 1/4&quot;–3/8&quot; gap inside corner posts and J-channels so the siding never warps or cracks.</p>
+      </div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Exterior &amp; Construction Calculators</h2>
+    <div class="ac-related-grid">
+      <a class="ac-rel-link" href="/construction/hardie-plank-calculator">
+        <strong>Hardie Plank Siding Calculator</strong>
+        <span>Compare 8.25&quot;/7.25&quot; fiber cement plank counts &amp; 2026 ColorPlus costs.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/gutter-calculator">
+        <strong>Gutter Size &amp; Downspout Calculator</strong>
+        <span>Size 5&quot; vs 6&quot; seamless K-style gutters using SMACNA rainfall rules.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/roof-shingle-calculator">
+        <strong>Roof Shingle Bundle Calculator</strong>
+        <span>Estimate architectural shingle bundles, underlayment &amp; ridge cap.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/plywood-sheathing-calculator">
+        <strong>Plywood &amp; OSB Sheathing Calculator</strong>
+        <span>Calculate 4×8 structural wall sheathing sheets underneath siding.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/wall-stud-calculator">
+        <strong>Wall Stud Framing Calculator</strong>
+        <span>Count 16&quot; O.C. studs, plates &amp; headers for new exterior walls.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/metal-roofing-calculator">
+        <strong>Metal Roofing Panel Calculator</strong>
+        <span>Estimate 36&quot; PBR and 16&quot; standing seam metal roof panels &amp; trim.</span>
+      </a>
+    </div>
+    <p class="ac-disclaimer">
+      <strong>Estimating Disclaimer:</strong> Box panel counts, J-channel runs, and 2026 national cost ranges are planning estimates based on VSI and IRC R703.11 guidelines. Always verify carton coverage on the manufacturer label (CertainTeed, Ply Gem, Alside, Royal) and add extra trim for decorative shutters, gable vents, or aluminum fascia/window wrap.
+    </p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var gradeEl = document.getElementById('vs-grade');
+  var sqPriceEl = document.getElementById('vs-sqprice');
+
+  gradeEl.addEventListener('change', function () {
+    var parts = gradeEl.value.split('|');
+    sqPriceEl.value = parts[0];
+    calculate();
+  });
+
+  function calculate() {
+    var perim = Math.max(10, parseFloat(document.getElementById('vs-perim').value) || 0);
+    var height = Math.max(4, parseFloat(document.getElementById('vs-height').value) || 0);
+    var gable = Math.max(0, parseFloat(document.getElementById('vs-gable').value) || 0);
+    var openings = Math.max(0, parseFloat(document.getElementById('vs-openings').value) || 0);
+    var wastePct = parseFloat(document.getElementById('vs-waste').value) || 10;
+    var corners = Math.max(0, parseInt(document.getElementById('vs-corners').value, 10) || 0);
+    var openCnt = Math.max(0, parseInt(document.getElementById('vs-open-cnt').value, 10) || 0);
+    var sqPrice = Math.max(50, parseFloat(sqPriceEl.value) || 165);
+
+    var profParts = document.getElementById('vs-profile').value.split('|');
+    var boxSqFt = parseFloat(profParts[0]) || 200;
+    var panelsPerBox = parseInt(profParts[1], 10) || 24;
+
+    var gradeParts = gradeEl.value.split('|');
+    var instLow = parseFloat(gradeParts[1]) || 550;
+    var instHigh = parseFloat(gradeParts[2]) || 780;
+
+    var grossSqFt = (perim * height) + gable;
+    var netSqFt = Math.max(100, grossSqFt - openings);
+    var orderSqFt = netSqFt * (1 + wastePct / 100);
+    var squares = orderSqFt / 100;
+    var boxes = Math.ceil(orderSqFt / boxSqFt);
+    var totalPanels = boxes * panelsPerBox;
+
+    // Accessories
+    var starterPcs = Math.ceil((perim * 1.05) / 12.5);
+    var gableLinear = gable > 0 ? Math.sqrt(gable) * 3.2 : 0;
+    var jChanLF = ((openCnt * 16) + gableLinear) * 1.10;
+    var jChanPcs = Math.max(4, Math.ceil(jChanLF / 12));
+    var sticksPerCorner = Math.max(1, Math.ceil(height / 10));
+    var cornerPcs = corners * sticksPerCorner;
+    var undersillPcs = Math.ceil((perim + openCnt * 4) / 12);
+    var wrapRolls = Math.max(1, Math.ceil((grossSqFt * 1.10) / 900));
+    var nailLbs = Math.max(5, Math.ceil(squares * 1.5));
+
+    // Costs (2026 US retail averages)
+    var sidingCost = (boxes * (boxSqFt / 100)) * sqPrice;
+    var accCost = (starterPcs * 7.5) + (jChanPcs * 8.5) + (cornerPcs * 24) + (undersillPcs * 7) + (wrapRolls * 145) + (nailLbs * 5.25);
+    var totalMat = sidingCost + accCost;
+    var tkLow = Math.round(squares * instLow);
+    var tkHigh = Math.round(squares * instHigh);
+
+    document.getElementById('out-boxes').textContent = boxes + ' Carton' + (boxes === 1 ? '' : 's') + ' (' + squares.toFixed(1) + ' Sq)';
+    document.getElementById('out-sub').textContent =
+      Math.round(netSqFt).toLocaleString('en-US') + ' net sq ft + ' + wastePct + '% waste = ' +
+      Math.round(orderSqFt).toLocaleString('en-US') + ' sq ft (' + totalPanels.toLocaleString('en-US') + ' panels)';
+
+    var codeEl = document.getElementById('out-code');
+    if (boxSqFt === 100) {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'VERTICAL / SPECIALTY PROFILE NOTE: Packaged in 100 sq ft (1-square) cartons. Install horizontal furring strips or 7/16" OSB solid nailing base per IRC R703.11 and leave 1/4" top/bottom expansion clearance.';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'IRC R703.11 & VSI RULE: Leave 1/4"–3/8" expansion gap inside all J-channels/corners and 1/32" nail-head clearance in center of nail slots so 12-ft panels expand freely.';
+    }
+
+    document.getElementById('out-mat').textContent = '$' + Math.round(totalMat).toLocaleString('en-US');
+    document.getElementById('out-mat-note').textContent =
+      '$' + Math.round(sidingCost).toLocaleString('en-US') + ' siding + $' + Math.round(accCost).toLocaleString('en-US') + ' trim, wrap & nails';
+    document.getElementById('out-turnkey').textContent = '$' + tkLow.toLocaleString('en-US') + ' – $' + tkHigh.toLocaleString('en-US');
+    document.getElementById('out-tk-note').textContent = '~$' + (instLow / 100).toFixed(2) + '–$' + (instHigh / 100).toFixed(2) + ' / sq ft (installed)';
+
+    document.getElementById('bd-starter').textContent = starterPcs + ' pcs (12.5-ft strips)';
+    document.getElementById('bd-jchan').textContent = jChanPcs + ' pcs (~' + Math.round(jChanLF) + ' lin ft)';
+    document.getElementById('bd-corners').textContent = cornerPcs + ' pcs (10-ft · ' + sticksPerCorner + '/corner)';
+    document.getElementById('bd-undersill').textContent = undersillPcs + ' pcs (12-ft finish trim)';
+    document.getElementById('bd-wrap').textContent = wrapRolls + ' roll(s) (9\'×100\' Tyvek/WRB)';
+    document.getElementById('bd-nails').textContent = nailLbs + ' lbs (~1.5 lb/sq, 1-1/2" galv)';
+  }
+
+  ['vs-perim', 'vs-height', 'vs-gable', 'vs-openings', 'vs-profile', 'vs-waste', 'vs-corners', 'vs-open-cnt', 'vs-sqprice'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+
+  document.getElementById('vs-calc-btn').addEventListener('click', calculate);
+  document.getElementById('vs-reset-btn').addEventListener('click', function () {
+    document.getElementById('vs-perim').value = '160';
+    document.getElementById('vs-height').value = '9';
+    document.getElementById('vs-gable').value = '240';
+    document.getElementById('vs-openings').value = '220';
+    document.getElementById('vs-profile').value = '200|24|Double 4" Traditional (12\'6")';
+    document.getElementById('vs-grade').value = '165|550|780';
+    document.getElementById('vs-waste').value = '10';
+    document.getElementById('vs-corners').value = '6';
+    document.getElementById('vs-open-cnt').value = '12';
+    document.getElementById('vs-sqprice').value = '165';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

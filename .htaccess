@@ -1,0 +1,103 @@
+# ==============================================================================
+# AmericaCalculator.com — Production Apache .htaccess (Synced with server.ts)
+# ==============================================================================
+Options -Indexes -MultiViews
+RewriteEngine On
+
+# 1. Enforce HTTPS and non-www canonical host
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.americacalculator\.com$ [NC]
+RewriteRule ^ https://americacalculator.com%{REQUEST_URI} [R=301,L]
+
+# 2. Block internal source / automation directories
+RewriteRule ^(\.agent|scripts|src|views|node_modules)/ - [F,L]
+
+# 3. 301 Redirects for legacy .php, deleted off-niche, typo, and thin stub URLs
+RewriteRule ^index\.php$ / [R=301,L]
+
+# Deleted off-niche calculators -> homepage
+RewriteRule ^calculators/(calculator-bacalaureat|racine-carree|blox-fruits|palworld-breeding|grow-a-garden|terminus|saturn-return|rvu|corrected-calcium|ffmi|asq|random-country|map|calculadora-de-horas|calculo-da-hora)\.php$ / [R=301,L]
+RewriteRule ^calculators/dental-implant-cost-calculator(\.php)?$ / [R=301,L]
+RewriteRule ^business/pain-and-suffering-calculator/?$ / [R=301,L]
+
+# Migrated calculators -> cluster canonical URLs
+RewriteRule ^calculators/sba-loan\.php$ /loan-calculators/sba-loan-calculator [R=301,L]
+RewriteRule ^calculators/rv-loan\.php$ /loan-calculators/rv-loan-calculator [R=301,L]
+RewriteRule ^calculators/land-loan\.php$ /loan-calculators/land-loan-calculator [R=301,L]
+RewriteRule ^calculators/interest-only-loan\.php$ /loan-calculators/interest-only-loan-calculator [R=301,L]
+RewriteRule ^calculators/cd-interest(\.php)?$ /loan-calculators/cd-interest-calculator [R=301,L]
+RewriteRule ^calculators/cap-rate\.php$ /real-estate/cap-rate-calculator [R=301,L]
+RewriteRule ^calculators/markup\.php$ /business/markup-calculator [R=301,L]
+RewriteRule ^calculators/freelance-rate\.php$ /business/freelance-rate-calculator [R=301,L]
+RewriteRule ^business/freelance-rate(\.php)?$ /business/freelance-rate-calculator [R=301,L]
+RewriteRule ^calculators/freight-class\.php$ /business/freight-class-calculator [R=301,L]
+RewriteRule ^calculators/concrete\.php$ /construction/concrete-calculator [R=301,L]
+RewriteRule ^calculators/home-addition-cost\.php$ /construction/home-addition-cost-calculator [R=301,L]
+RewriteRule ^calculators/cubic-yard\.php$ /construction/cubic-yard-calculator [R=301,L]
+RewriteRule ^calculators/board-foot\.php$ /blog/how-to-calculate-board-feet-lumber [R=301,L]
+RewriteRule ^construction/board-foot-calculator/?$ /blog/how-to-calculate-board-feet-lumber [R=301,L]
+RewriteRule ^calculators/stair\.php$ /construction/stair-calculator [R=301,L]
+RewriteRule ^calculators/asphalt\.php$ /construction/asphalt-calculator [R=301,L]
+RewriteRule ^calculators/bottleneck\.php$ /technology/bottleneck-calculator [R=301,L]
+RewriteRule ^calculators/voltage-drop\.php$ /technology/voltage-drop-calculator [R=301,L]
+RewriteRule ^calculators/dave-ramsey-investment\.php$ /calculators/investment-growth-calculator [R=301,L]
+RewriteRule ^calculators/ohio-paycheck\.php$ /ohio/paycheck-calculator [R=301,L]
+RewriteRule ^calculators/overtime\.php$ /ohio/overtime-calculator [R=301,L]
+
+# Consolidated thin state hub stubs -> full state paycheck calculators
+RewriteRule ^(california|florida|new-york|pennsylvania|texas)/?$ /$1/paycheck-calculator [R=301,L]
+
+# Consolidated duplicate ROI & mortgage URLs
+RewriteRule ^business/real-estate-roi-calculator/?$ /real-estate/roi-calculator [R=301,L]
+RewriteRule ^business/rental-property-roi-calculator/?$ /real-estate/rental-property-calculator [R=301,L]
+RewriteRule ^loan-calculators/mortgage-calculator/?$ /real-estate/mortgage-calculator [R=301,L]
+RewriteRule ^real-estate/house-hacking-calculator/?$ /real-estate/rental-yield-calculator [R=301,L]
+RewriteRule ^real-estate/noi-calculator/?$ /real-estate/cap-rate-calculator [R=301,L]
+
+# Typo & legacy slug fixes
+RewriteRule ^calculators/retirement-saving/?$ /calculators/retirement-savings [R=301,L]
+RewriteRule ^disclaimer/?$ /terms-and-conditions [R=301,L]
+RewriteRule ^terms-and-condition/?$ /terms-and-conditions [R=301,L]
+RewriteRule ^blog/how-to-calculate-closing-cost/?$ /blog/how-to-calculate-closing-costs [R=301,L]
+RewriteRule ^blog/nominal-vs-actual-lumber-dimension/?$ /blog/nominal-vs-actual-lumber-dimensions [R=301,L]
+RewriteRule ^blog/how-much-are-closing-costs-in-texa/?$ /blog/how-much-are-closing-costs-in-texas [R=301,L]
+RewriteRule ^real-estate/closing-cost-calculator-texa/?$ /real-estate/closing-cost-calculator-texas [R=301,L]
+RewriteRule ^downloads/roi-calculator-excel-template-2026-usa/?$ /downloads/roi-calculator-excel-template-2026-usa.xlsx [R=301,L]
+
+# 4. Strip remaining .php extension externally (301 to clean URL)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 5. Enforce trailing slash on canonical cluster hubs
+RewriteRule ^(blog|business|construction|downloads|loan-calculators|ohio|real-estate)$ /$1/ [R=301,L]
+
+# 6. X-Robots-Tag: noindex, nofollow on off-niche & academic math routes
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/math(/.*)?$" NOINDEX_ROUTE=1
+  SetEnvIf Request_URI "^/technology/?$" NOINDEX_ROUTE=1
+  SetEnvIf Request_URI "^/technology/bottleneck-calculator/?$" NOINDEX_ROUTE=1
+  SetEnvIf Request_URI "^/business/(ltv-cac-calculator|automation-roi-calculator)/?$" NOINDEX_ROUTE=1
+  SetEnvIf Request_URI "^/calculators/(rref|determinant|inverse-matrix|mixed-fraction|partial-derivative|differential-equation)/?$" NOINDEX_ROUTE=1
+  Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX_ROUTE
+
+  # Security headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 7. Compression & Browser Caching
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+</IfModule>
+
+ErrorDocument 404 /404

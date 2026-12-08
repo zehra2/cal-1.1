@@ -1,0 +1,464 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.15rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Deck Board Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Deck Board Calculator — 5/4×6 Wood, Composite Boards, Hidden Clips &amp; 2026 Cost</h1>
+    <p class="ac-lead">
+      Calculate exact decking board counts, linear feet, deck screw or hidden fastener box quantities, and 2026 US material budgets for pressure-treated pine, Western Red Cedar, and capped composite decking using actual 5-1/2" board widths and drainage gaps.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Deck Board Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="db-len">Deck Length — Parallel to Boards (ft)</label>
+            <input type="number" id="db-len" value="16" min="4" max="120" step="0.5">
+            <div class="ac-hint">Direction your deck boards run</div>
+          </div>
+          <div class="ac-field">
+            <label for="db-wid">Deck Width — Across Boards (ft)</label>
+            <input type="number" id="db-wid" value="12" min="4" max="80" step="0.5">
+            <div class="ac-hint">Measured perpendicular to deck boards</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="db-mat">Decking Material (2026 US Avg)</label>
+            <select id="db-mat">
+              <option value="pt" selected>5/4×6 Pressure-Treated Pine (~$1.25/LF)</option>
+              <option value="cedar">5/4×6 Western Red Cedar (~$3.65/LF)</option>
+              <option value="comp_entry">Composite — Entry Capped (Trex Enhance ~$3.10/LF)</option>
+              <option value="comp_prem">Composite — Premium Capped (Transcend/Azek ~$6.85/LF)</option>
+              <option value="ipe">5/4×6 Ipe / Hardwood (~$7.50/LF)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="db-width">Actual Board Width (inches)</label>
+            <select id="db-width">
+              <option value="5.5" selected>5.50" (Standard 5/4×6, 2×6 &amp; Composite)</option>
+              <option value="3.5">3.50" (5/4×4 or Narrow Hardwood)</option>
+              <option value="7.25">7.25" (2×8 Heavy Timber Decking)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="db-stock">Stock Board Length to Buy (ft)</label>
+            <select id="db-stock">
+              <option value="8">8-ft Boards</option>
+              <option value="12">12-ft Boards</option>
+              <option value="16" selected>16-ft Boards (Most Common)</option>
+              <option value="20">20-ft Boards (Minimal Butt Joints)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="db-gap">Board Drainage Gap (inches)</label>
+            <select id="db-gap">
+              <option value="0.125" selected>1/8" (Wet Pressure-Treated Pine)</option>
+              <option value="0.1875">3/16" (Composite / Hidden Fasteners)</option>
+              <option value="0.25">1/4" (Dry Cedar / High-Drainage)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="db-pattern">Decking Pattern &amp; Waste</label>
+            <select id="db-pattern">
+              <option value="10" selected>Straight 90° Layout (+10% Waste)</option>
+              <option value="12">Picture-Frame Border (+12% Waste)</option>
+              <option value="15">Diagonal 45° Layout (+15% Waste)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="db-joist">Joist Spacing &amp; Fastener Type</label>
+            <select id="db-joist">
+              <option value="16_screw" selected>16" O.C. Joists — #10 Face Screws</option>
+              <option value="12_screw">12" O.C. Joists — #10 Face Screws</option>
+              <option value="16_clip">16" O.C. Joists — Hidden Clips (Grooved)</option>
+              <option value="12_clip">12" O.C. Joists — Hidden Clips (Grooved)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-field">
+          <label for="db-price">Price Per Board ($ USD — for selected stock length)</label>
+          <input type="number" id="db-price" value="20.00" min="4" max="250" step="0.50">
+          <div class="ac-hint">Auto-fills on material/length change; override with local lumberyard quote</div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="db-calc-btn">Calculate Deck Boards</button>
+          <button type="button" class="ac-btn-reset" id="db-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Total Deck Boards to Buy</div>
+          <div class="ac-kpi-value" id="out-boards">29 Boards (16-ft)</div>
+          <div class="ac-kpi-sub" id="out-sub">26 net rows across 12 ft + 10% waste (464 lin ft)</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Surface Material Cost</div>
+            <div class="val" id="out-cost">$650</div>
+            <div class="note" id="out-cost-note">$580 boards + ~$70 fasteners</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Fasteners Needed</div>
+            <div class="val" id="out-fast">744 Screws</div>
+            <div class="note" id="out-boxes">3 boxes (350-ct #10 × 2-1/2")</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Deck Surface &amp; Hardware Takeoff</h3>
+          <div class="ac-brow"><span>Total Deck Area</span><strong id="bd-area">192 sq ft (16' × 12')</strong></div>
+          <div class="ac-brow"><span>Effective Coverage / Board Row</span><strong id="bd-cov">5.625" (5.50" board + 1/8" gap)</strong></div>
+          <div class="ac-brow"><span>Board Rows Across Width</span><strong id="bd-rows">26 rows</strong></div>
+          <div class="ac-brow"><span>Total Linear Footage (+ Waste)</span><strong id="bd-lf">464 linear ft</strong></div>
+          <div class="ac-brow"><span>Decking Cost Per Sq Ft</span><strong id="bd-sqft">$3.39 / sq ft (surface + hardware)</strong></div>
+          <div class="ac-brow"><span>Joist Flashing Tape (Recommended)</span><strong id="bd-tape">~180 lin ft (4 rolls @ 50 ft)</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How Deck Board &amp; Fastener Quantities Are Calculated</h2>
+    <p>
+      Standard US <strong>5/4×6</strong> wood decking and composite boards measure <strong>5-1/2 inches wide</strong> (never 6 inches). Failing to use actual board width plus the drainage gap is the #1 reason DIY deck orders come up 8% to 10% short halfway through installation.
+    </p>
+    <div class="ac-formula">
+Effective Width (in) = Actual Board Width (5.5") + Drainage Gap (0.125" to 0.25")
+Board Rows           = ceil((Deck Width × 12) ÷ Effective Width)
+Net Linear Feet      = Board Rows × Deck Length (ft)
+Order Linear Feet    = Net Linear Feet × (1 + Waste% ÷ 100)
+Total Stock Boards   = ceil(Order Linear Feet ÷ Stock Board Length)
+Face Screws (16"OC)  = ceil(Board Rows × (ceil(Deck Length × 12 ÷ Joist Spacing) + 1) × 2 × 1.10)
+    </div>
+
+    <h3>Practical US Deck Building Assumptions</h3>
+    <ul>
+      <li><strong>Wet Pressure-Treated Shrinkage:</strong> Freshly treated 5/4×6 pine from big-box stores is heavy with moisture and will shrink 1/8"–3/16" in width over its first dry summer. Butt wet PT boards tight or leave only a <strong>1/8" gap</strong> so gaps don't widen to 3/8".</li>
+      <li><strong>Composite Joist Spacing &amp; Diagonal Cuts:</strong> Most capped composites allow <strong>16" O.C.</strong> joists for straight 90° layouts, but require <strong>12" O.C. joists</strong> for 45° diagonal decking and all stair treads to prevent summertime sag.</li>
+      <li><strong>Eliminate Butt Joints When Possible:</strong> Buying 16-ft boards for a 16-ft deck eliminates mid-span butt seams—saving double blocking, preventing water rot at cut ends, and giving a cleaner custom look.</li>
+      <li><strong>Hidden Fasteners vs. Face Screws:</strong> Standard #10 × 2-1/2" coated or stainless deck screws require roughly <strong>350 screws per 100 sq ft</strong> at 16" O.C. Grooved composite clips install ~175–200 clips per 100 sq ft (1 clip between adjacent boards at each joist) plus perimeter starter/cortex plugs.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>2026 US Deck Board &amp; Material Cost Reference Table (5/4×6, 16-ft Boards)</h2>
+    <p>
+      Quick-reference decking takeoffs for popular US backyard deck footprints using standard <strong>5.5"-wide boards</strong>, <strong>1/8" gap</strong>, <strong>10% straight waste</strong>, and 16" O.C. joists (deck surface boards only; substructure framing sold separately).
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Deck Size</th>
+            <th>Area</th>
+            <th>16-ft Boards (+10%)</th>
+            <th>#10 Screws</th>
+            <th>PT Pine (2026)</th>
+            <th>Cedar (2026)</th>
+            <th>Entry Composite</th>
+            <th>Premium Composite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>10 × 12 ft</strong></td><td>120 sq ft</td><td>18 boards</td><td>480 screws</td><td>~$360</td><td>~$1,050</td><td>~$890</td><td>~$1,970</td></tr>
+          <tr><td><strong>12 × 12 ft</strong></td><td>144 sq ft</td><td>22 boards</td><td>570 screws</td><td>~$440</td><td>~$1,285</td><td>~$1,090</td><td>~$2,410</td></tr>
+          <tr><td><strong>12 × 16 ft</strong></td><td>192 sq ft</td><td>29 boards</td><td>745 screws</td><td>~$580</td><td>~$1,695</td><td>~$1,440</td><td>~$3,180</td></tr>
+          <tr><td><strong>12 × 20 ft</strong></td><td>240 sq ft</td><td>36 boards</td><td>920 screws</td><td>~$720</td><td>~$2,100</td><td>~$1,785</td><td>~$3,945</td></tr>
+          <tr><td><strong>14 × 20 ft</strong></td><td>280 sq ft</td><td>42 boards</td><td>1,060 screws</td><td>~$840</td><td>~$2,450</td><td>~$2,085</td><td>~$4,600</td></tr>
+          <tr><td><strong>16 × 20 ft</strong></td><td>320 sq ft</td><td>48 boards</td><td>1,210 screws</td><td>~$960</td><td>~$2,805</td><td>~$2,380</td><td>~$5,260</td></tr>
+          <tr><td><strong>16 × 24 ft</strong></td><td>384 sq ft</td><td>57 boards</td><td>1,440 screws</td><td>~$1,140</td><td>~$3,330</td><td>~$2,830</td><td>~$6,250</td></tr>
+          <tr><td><strong>20 × 24 ft</strong></td><td>480 sq ft</td><td>71 boards</td><td>1,790 screws</td><td>~$1,420</td><td>~$4,145</td><td>~$3,520</td><td>~$7,780</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Deck Board Estimating Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 12×16 ft Pressure-Treated Pine Deck (Straight 90° Layout)</h3>
+        <p>
+          Deck boards run parallel to the 16-ft house wall across the 12-ft depth, using 16-ft 5/4×6 PT boards (zero butt joints) with a 1/8" gap and 16" O.C. joists.
+        </p>
+        <ul>
+          <li><strong>Rows Needed:</strong> ceil((12 × 12) ÷ 5.625) = <strong>26 board rows</strong></li>
+          <li><strong>With 10% Waste:</strong> ceil(26 × 16 × 1.10 ÷ 16) = <strong>29 sixteen-foot boards</strong></li>
+          <li><strong>Fasteners:</strong> 26 rows × 13 joists × 2 × 1.10 = <strong>744 screws</strong> (3 boxes of 350-ct #10 × 2-1/2")</li>
+          <li><strong>2026 Surface Cost (@ $20/board):</strong> $580 boards + $75 screws = <strong>~$655 total</strong></li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 14×20 ft Capped Composite Deck (45° Diagonal + Hidden Clips)</h3>
+        <p>
+          280 sq ft deck framed at <strong>12" O.C.</strong> for diagonal 45° grooved composite decking (+15% diagonal miter waste), using 20-ft mid-tier capped composite boards ($98/board).
+        </p>
+        <ul>
+          <li><strong>Linear Feet (+15% Waste):</strong> (ceil(168 ÷ 5.6875) × 20) × 1.15 = <strong>690 linear ft</strong></li>
+          <li><strong>20-ft Boards:</strong> ceil(690 ÷ 20) = <strong>35 twenty-foot boards</strong> (~$3,430)</li>
+          <li><strong>Hidden Clips (@ 12" O.C.):</strong> ~700 clips → <strong>8 ninety-count boxes</strong> (or 1 contractor pail)</li>
+          <li><strong>Border Note:</strong> Add 4 square-edge boards if installing a solid picture-frame perimeter</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Deck Boards</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many 16-foot deck boards do I need for a 12×16 deck?</h3>
+        <p>Using standard 5/4×6 decking (5.5" actual width) with a 1/8" gap, a 12×16 ft deck takes <strong>26 board rows</strong>. Adding 10% waste for end-trimming and defective boards brings your order to <strong>29 sixteen-foot boards</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How many linear feet of 5/4×6 decking equal 100 square feet?</h3>
+        <p>At 5-1/2" actual width plus a 1/8"–3/16" gap, 100 square feet requires approximately <strong>212 to 214 net linear feet</strong>—or <strong>235 linear feet</strong> once a standard 10% contractor waste factor is included.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How many deck screws do I need per 100 square feet?</h3>
+        <p>With joists spaced at <strong>16" O.C.</strong> and two screws per board at every joist crossing, plan on roughly <strong>350 deck screws per 100 sq ft</strong> (about 450 screws per 100 sq ft if joists are spaced at 12" O.C.).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. How much extra waste should I add for diagonal (45°) deck boards?</h3>
+        <p>Straight 90° layouts require <strong>10% waste</strong>. Diagonal 45° deck patterns create angled cut-offs along every perimeter edge and require <strong>15% waste</strong> (plus 12" O.C. joist spacing for composite boards).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. Is 5/4×6 or 2×6 lumber better for a wood deck?</h3>
+        <p><strong>5/4×6 decking</strong> (1" actual thickness, radius-eased edges) is the US residential standard—it looks cleaner, drains water faster, and costs less than 2×6. Reserve <strong>2×6 decking</strong> (1-1/2" actual) for heavy commercial boardwalks or 24" O.C. joist spans.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Estimates cover top decking boards and surface fasteners only—joists, beams, posts, concrete piers, railings, and stairs are calculated separately. Verify composite expansion-gap and joist-spacing rules in your manufacturer's warranty guide.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Deck, Framing &amp; Foundation Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/floor-joist-calculator">
+        <strong>Floor &amp; Deck Joist Calculator</strong>
+        <span>Size deck joists, IRC clear spans, rim boards, and hangers.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/stair-calculator">
+        <strong>Stair Stringer Calculator</strong>
+        <span>Layout IRC-compliant deck steps and 2×12 PT stair stringers.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/sonotube-concrete-calculator">
+        <strong>Sonotube Concrete Calculator</strong>
+        <span>Calculate concrete bags for round deck footing piers.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/board-foot-calculator">
+        <strong>Board Foot Calculator</strong>
+        <span>Convert cedar, ipe, and framing lumber into board feet &amp; cost.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/linear-feet-calculator">
+        <strong>Linear Feet Calculator</strong>
+        <span>Total deck railing, fascia, trim, and skirting linear footage.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size frost-depth concrete footings for heavy deck posts.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  var MAT_LF_PRICE = {
+    pt: 1.25,
+    cedar: 3.65,
+    comp_entry: 3.10,
+    comp_prem: 6.85,
+    ipe: 7.50
+  };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function syncBoardPrice() {
+    var mat = document.getElementById('db-mat').value;
+    var stock = parseInt(document.getElementById('db-stock').value, 10) || 16;
+    var p = (MAT_LF_PRICE[mat] || 1.25) * stock;
+    document.getElementById('db-price').value = p.toFixed(2);
+    if (mat === 'comp_entry' || mat === 'comp_prem') {
+      document.getElementById('db-gap').value = '0.1875';
+    }
+  }
+
+  document.getElementById('db-mat').addEventListener('change', function () { syncBoardPrice(); calculate(); });
+  document.getElementById('db-stock').addEventListener('change', function () { syncBoardPrice(); calculate(); });
+
+  function calculate() {
+    var len = Math.max(2, num('db-len'));
+    var wid = Math.max(2, num('db-wid'));
+    var bWid = num('db-width') || 5.5;
+    var stock = parseInt(document.getElementById('db-stock').value, 10) || 16;
+    var gap = num('db-gap');
+    var waste = num('db-pattern');
+    var joistOpt = document.getElementById('db-joist').value;
+    var boardPrice = num('db-price');
+
+    var parts = joistOpt.split('_');
+    var jSpace = parseInt(parts[0], 10) || 16;
+    var isClip = parts[1] === 'clip';
+
+    var effWidth = bWid + gap;
+    var rows = Math.ceil((wid * 12) / effWidth);
+    var netLf = rows * len;
+    var orderLf = netLf * (1 + waste / 100);
+    var totalBoards = Math.ceil(orderLf / stock);
+
+    var joistCount = Math.ceil((len * 12) / jSpace) + 1;
+    var fastCount = isClip
+      ? Math.ceil((rows + 1) * joistCount * 1.08)
+      : Math.ceil(rows * joistCount * 2 * 1.10);
+
+    var boxes = isClip ? Math.ceil(fastCount / 90) : Math.ceil(fastCount / 350);
+    var fastCost = isClip ? boxes * 42 : boxes * 26;
+    var boardCost = totalBoards * boardPrice;
+    var totalCost = boardCost + fastCost;
+
+    var area = len * wid;
+    var costPerSqFt = area > 0 ? totalCost / area : 0;
+    var tapeLf = Math.ceil((joistCount * wid) + (len * 2));
+    var tapeRolls = Math.ceil(tapeLf / 50);
+
+    document.getElementById('out-boards').textContent = totalBoards + ' Boards (' + stock + '-ft)';
+    document.getElementById('out-sub').textContent =
+      rows + ' net rows across ' + wid + ' ft + ' + waste + '% waste (' + Math.ceil(orderLf) + ' lin ft)';
+    document.getElementById('out-cost').textContent = '$' + Math.round(totalCost).toLocaleString('en-US');
+    document.getElementById('out-cost-note').textContent =
+      '$' + Math.round(boardCost).toLocaleString('en-US') + ' boards + ~$' + Math.round(fastCost).toLocaleString('en-US') + (isClip ? ' hidden clips' : ' deck screws');
+    document.getElementById('out-fast').textContent = fastCount.toLocaleString('en-US') + (isClip ? ' Clips' : ' Screws');
+    document.getElementById('out-boxes').textContent = isClip
+      ? boxes + ' boxes (90-ct hidden fasteners @ ' + jSpace + '" O.C.)'
+      : boxes + ' boxes (350-ct #10 × 2-1/2" @ ' + jSpace + '" O.C.)';
+
+    document.getElementById('bd-area').textContent = Math.round(area).toLocaleString('en-US') + ' sq ft (' + len + "' × " + wid + "')";
+    document.getElementById('bd-cov').textContent = effWidth.toFixed(3) + '" (' + bWid.toFixed(2) + '" board + ' + gap + '" gap)';
+    document.getElementById('bd-rows').textContent = rows + ' rows';
+    document.getElementById('bd-lf').textContent = Math.ceil(orderLf).toLocaleString('en-US') + ' linear ft';
+    document.getElementById('bd-sqft').textContent = '$' + costPerSqFt.toFixed(2) + ' / sq ft (surface + hardware)';
+    document.getElementById('bd-tape').textContent = '~' + tapeLf + ' lin ft (' + tapeRolls + ' rolls @ 50 ft)';
+  }
+
+  ['db-len', 'db-wid', 'db-width', 'db-gap', 'db-pattern', 'db-joist', 'db-price'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('db-calc-btn').addEventListener('click', calculate);
+  document.getElementById('db-reset-btn').addEventListener('click', function () {
+    document.getElementById('db-len').value = '16';
+    document.getElementById('db-wid').value = '12';
+    document.getElementById('db-mat').value = 'pt';
+    document.getElementById('db-width').value = '5.5';
+    document.getElementById('db-stock').value = '16';
+    document.getElementById('db-gap').value = '0.125';
+    document.getElementById('db-pattern').value = '10';
+    document.getElementById('db-joist').value = '16_screw';
+    document.getElementById('db-price').value = '20.00';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

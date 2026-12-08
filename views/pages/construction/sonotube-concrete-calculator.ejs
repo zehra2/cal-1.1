@@ -1,0 +1,391 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Sonotube &amp; Concrete Column Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Sonotube &amp; Concrete Column Calculator — 60lb &amp; 80lb Bags (US Imperial)</h1>
+    <p class="ac-lead">
+      Calculate exact cubic feet, cubic yards, and 60 lb or 80 lb concrete bags for round Sonotube concrete forms, IRC R507.3 deck piers, porch columns, and bell-base footings. Includes optional Bigfoot/flared base pad volume and 10% jobsite overage.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Sonotube Concrete Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="st-dia">Sonotube Inside Diameter (in)</label>
+            <select id="st-dia">
+              <option value="6">6 inch (Light fence / mailbox post)</option>
+              <option value="8">8 inch (Small porch / light deck)</option>
+              <option value="10">10 inch (Standard 4×4 or 6×6 post base)</option>
+              <option value="12" selected>12 inch (IRC Standard 6×6 Deck Pier)</option>
+              <option value="14">14 inch (Heavy multi-story deck)</option>
+              <option value="16">16 inch (Pole barn / heavy beam pier)</option>
+              <option value="18">18 inch (Commercial / bridge pier)</option>
+              <option value="24">24 inch (Heavy structural column)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="st-depth">Column Height / Depth (feet)</label>
+            <input type="number" id="st-depth" value="4" min="0.5" max="20" step="0.25">
+            <div class="ac-hint">Standard northern US frost depth: 3.5–4.0 ft (42"–48")</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="st-qty">Number of Tubes / Piers</label>
+            <input type="number" id="st-qty" value="8" min="1" max="200" step="1">
+          </div>
+          <div class="ac-field">
+            <label for="st-bell">Include Flared Footing Pad?</label>
+            <select id="st-bell">
+              <option value="0" selected>No — Straight Cylinder Only</option>
+              <option value="1.2">Yes — Standard Bell / 18"×8" Pad (+1.2 cu ft/pier)</option>
+              <option value="2.1">Yes — Heavy 24"×8" IRC Pad (+2.1 cu ft/pier)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="st-waste">Over-Dig &amp; Spill Waste (%)</label>
+            <select id="st-waste">
+              <option value="0">0% (Exact cylinder math)</option>
+              <option value="5">5% (Clean above-grade tubes)</option>
+              <option value="10" selected>10% (Standard contractor overage)</option>
+              <option value="15">15% (Rough augered clay/rock holes)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="st-price">80 lb Bag Retail Price ($ USD)</label>
+            <input type="number" id="st-price" value="6.47" min="2" max="25" step="0.05">
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" id="st-calc-btn" class="ac-btn-primary">Calculate Sonotubes</button>
+          <button type="button" id="st-reset-btn" class="ac-btn-reset">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">80 lb Concrete Bags Needed</div>
+          <div class="ac-kpi-value" id="out-b80">47 Bags</div>
+          <div class="ac-kpi-sub" id="out-sub">8 piers (12" dia × 4 ft) including 10% overage</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">60 lb Bags Needed</div>
+            <div class="val" id="out-b60">62 Bags</div>
+            <div class="note" id="out-per-pier">~5.8 bags (80 lb) per pier</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Total Concrete Volume</div>
+            <div class="val" id="out-yd">1.02 cu yd</div>
+            <div class="note" id="out-ft">27.65 cu ft total</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Pier Material &amp; Weight Summary</h3>
+          <div class="ac-brow"><span>Single Pier Cylinder Volume</span><strong id="bd-single">3.14 cu ft (6 × 80lb exact)</strong></div>
+          <div class="ac-brow"><span>Estimated 80 lb Bag Material Cost</span><strong id="bd-cost">$304</strong></div>
+          <div class="ac-brow"><span>Total Dry Bag Weight</span><strong id="bd-weight">3,760 lbs (1.12 pallets)</strong></div>
+          <div class="ac-brow"><span>Recommended Delivery Method</span><strong id="bd-method">Bagged Mix (Under 1.5 yd³)</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>Sonotube Concrete Formula &amp; IRC R507.3 Deck Footing Rules</h2>
+    <p>
+      Sonotube cardboard cylinders are engineered concrete forms sized by <strong>inside diameter in inches</strong>. Under <strong>IRC Section R507.3</strong>, deck and porch footings must extend below local frost depth (or at least 12 inches below undisturbed soil in non-frost zones) and provide enough bearing surface for the deck's tributary load and local soil-bearing capacity (typically 1,500–3,000 psf).
+    </p>
+    <div class="ac-formula">
+Radius (ft)          = (Diameter in inches ÷ 2) ÷ 12
+Cylinder Volume/Pier = π × Radius² × Height (ft)
+Total Cu Ft          = (Cylinder Volume + Base Pad Volume) × Pier Count × (1 + Waste% ÷ 100)
+Total Cubic Yards    = Total Cu Ft ÷ 27
+
+80 lb Bags (0.60 ft³)= ceil(Total Cu Ft ÷ 0.60)
+60 lb Bags (0.45 ft³)= ceil(Total Cu Ft ÷ 0.45)
+    </div>
+    <h3>Key Inspector &amp; Framing Rules for Sonotube Piers</h3>
+    <ul>
+      <li><strong>Minimum 10"–12" Diameter for 6×6 Deck Posts:</strong> While an 8" tube looks wider than a 5.5"×5.5" nominal 6×6 post, diagonal post corners measure 7.78 inches—leaving virtually zero concrete edge clearance for Simpson Strong-Tie standoff post bases (ABU66/ABA66Z). Most US inspectors require at least a <strong>12-inch Sonotube</strong> for 6×6 posts.</li>
+      <li><strong>Bell Footings (IRC Table R507.3.1):</strong> A straight 12-inch tube only offers 0.79 sq ft of soil bearing area. On soft clay (1,500 psf soil), building inspectors commonly require a wider 18"–24" × 6"–8" concrete footing pad or plastic Bigfoot bell form at the bottom of the hole—adding roughly <strong>1.2 to 2.1 cu ft (2–4 extra 80 lb bags) per pier</strong>.</li>
+      <li><strong>Keep Wood Out of Concrete:</strong> Never bury untreated or even pressure-treated structural deck posts directly inside wet concrete when code allows an elevated galvanized post base with a 1-inch standoff above grade to prevent rot.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>Reference Table: Concrete Bags per 4-Foot (48") Sonotube Pier</h2>
+    <p>
+      Exact concrete volume and whole-bag counts for standard 4-foot-deep Sonotube cylinders (straight shaft, before optional base bell pad):
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Tube Diameter</th>
+            <th>Base Area</th>
+            <th>Vol / 4-ft Pier</th>
+            <th>60 lb Bags / Pier</th>
+            <th>80 lb Bags / Pier</th>
+            <th>6 Piers (80 lb +10%)</th>
+            <th>10 Piers (80 lb +10%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>6 in</strong></td><td>0.20 sq ft</td><td>0.79 cu ft</td><td>2 bags</td><td>2 bags</td><td>9 bags</td><td>15 bags</td></tr>
+          <tr><td><strong>8 in</strong></td><td>0.35 sq ft</td><td>1.40 cu ft</td><td>4 bags</td><td>3 bags</td><td>16 bags</td><td>26 bags</td></tr>
+          <tr><td><strong>10 in</strong></td><td>0.55 sq ft</td><td>2.18 cu ft</td><td>5 bags</td><td>4 bags</td><td>24 bags</td><td>40 bags</td></tr>
+          <tr><td><strong>12 in</strong></td><td>0.79 sq ft</td><td>3.14 cu ft</td><td>7 bags</td><td>6 bags</td><td>35 bags</td><td>58 bags</td></tr>
+          <tr><td><strong>14 in</strong></td><td>1.07 sq ft</td><td>4.28 cu ft</td><td>10 bags</td><td>8 bags</td><td>48 bags</td><td>79 bags</td></tr>
+          <tr><td><strong>16 in</strong></td><td>1.40 sq ft</td><td>5.59 cu ft</td><td>13 bags</td><td>10 bags</td><td>62 bags</td><td>103 bags</td></tr>
+          <tr><td><strong>18 in</strong></td><td>1.77 sq ft</td><td>7.07 cu ft</td><td>16 bags</td><td>12 bags</td><td>78 bags</td><td>130 bags</td></tr>
+          <tr><td><strong>24 in</strong></td><td>3.14 sq ft</td><td>12.57 cu ft</td><td>28 bags</td><td>21 bags</td><td>139 bags</td><td>231 bags</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Sonotube Pier Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 8 Residential Deck Piers (12" × 4 ft Deep)</h3>
+        <p>
+          A homeowner in Ohio or Michigan builds a 16×20 ft ledger-attached deck supported by 8 straight <strong>12-inch Sonotubes set 48 inches deep</strong> below the frost line, adding 10% waste.
+        </p>
+        <ul>
+          <li><strong>Volume per Pier:</strong> π × (0.50 ft)² × 4 ft = <strong>3.14 cu ft</strong></li>
+          <li><strong>Total for 8 Piers + 10%:</strong> 3.14 × 8 × 1.10 = <strong>27.65 cu ft</strong> (1.02 cu yd)</li>
+          <li><strong>Bag Order:</strong> 27.65 ÷ 0.60 = <strong>47 bags of 80 lb concrete</strong> (~$304) or <strong>62 bags of 60 lb concrete</strong></li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 10 Porch Piers (12" × 4 ft + 18" Flared Bell Footing Pads)</h3>
+        <p>
+          Local soil tests at 1,500 psf, so the inspector requires 18" × 8" flared bell bases (+1.2 cu ft each) underneath 10 twelve-inch tubes, with 10% waste.
+        </p>
+        <ul>
+          <li><strong>Volume per Pier (Tube + Bell):</strong> 3.14 + 1.20 = <strong>4.34 cu ft</strong></li>
+          <li><strong>Total for 10 Piers + 10%:</strong> 4.34 × 10 × 1.10 = <strong>47.74 cu ft</strong> (1.77 cu yd)</li>
+          <li><strong>Estimator Decision:</strong> 80 bags of 80 lb concrete weighs 6,400 lbs—renting a towable Cart-Away trailer or ordering 2 yards ready-mix saves an entire day of mixer labor.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Sonotube Concrete Forms</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many 80 lb bags of concrete fill a 12-inch × 4-foot Sonotube?</h3>
+        <p>A 12-inch diameter by 4-foot deep Sonotube holds <strong>3.14 cubic feet</strong>, which takes <strong>6 bags of 80 lb concrete</strong> (5.24 exact) or <strong>7 bags of 60 lb concrete</strong> before accounting for a flared bottom pad.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How many 60 lb bags fit in an 8-inch × 4-foot Sonotube?</h3>
+        <p>An 8-inch × 4-foot tube holds <strong>1.40 cubic feet</strong>, requiring <strong>4 bags of 60 lb concrete</strong> (3.11 exact) or <strong>3 bags of 80 lb concrete</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. Should I cut Sonotubes flush with the ground or stick them above grade?</h3>
+        <p>Set the top of the Sonotube <strong>2 to 6 inches above finished grade</strong> and crown the concrete slightly so rainwater drains away from your galvanized post base and lumber.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. Do you backfill around a Sonotube before pouring concrete?</h3>
+        <p>Yes—plumb the tube with a 4-foot level, brace the top with 2×4 batter boards, and backfill compacted dirt halfway up the hole so the wet concrete pressure does not lift or kick the tube out of alignment.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. Can I peel the cardboard Sonotube off after concrete hardens?</h3>
+        <p>Yes. Leave the buried portion below ground, and strip the exposed above-grade wax-coated cardboard after 24–48 hours using a utility knife so the pier cures evenly and resists moisture blistering.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Estimates reflect standard cylindrical concrete math and ASTM C387 bag yields. Verify pier diameter, frost depth, rebar cages, and IRC R507.3 footing pad widths with your local US building inspector prior to digging.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Concrete &amp; Deck Construction Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/concrete-bag-calculator">
+        <strong>Concrete Bag Calculator</strong>
+        <span>40 lb, 60 lb &amp; 80 lb bags per cubic yard for slabs and footings.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size continuous strip foundations and square footing pads.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-slab-calculator">
+        <strong>Concrete Slab Calculator</strong>
+        <span>Ready-mix cubic yards, rebar grid, and 2026 delivered slab cost.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-yardage-calculator">
+        <strong>Concrete Yardage Calculator</strong>
+        <span>Convert square feet and inches into ready-mix yards instantly.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/stair-calculator">
+        <strong>Deck Stair Stringer Calculator</strong>
+        <span>Compute IRC-compliant deck stair rise, run, and stringer cuts.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/cubic-yard-calculator">
+        <strong>Cubic Yard Calculator</strong>
+        <span>Estimate drainage gravel under deck piers and backfill dirt.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function calculate() {
+    var dia = num('st-dia');
+    var depth = num('st-depth');
+    var qty = Math.max(1, Math.round(num('st-qty')));
+    var bellCuFt = num('st-bell');
+    var waste = num('st-waste');
+    var price80 = num('st-price');
+
+    var rFt = (dia / 2) / 12;
+    var singleCyl = Math.PI * rFt * rFt * depth;
+    var singleTotal = singleCyl + bellCuFt;
+    var totalCuFt = singleTotal * qty * (1 + waste / 100);
+    var totalYd = totalCuFt / 27;
+
+    var bags80 = Math.ceil(totalCuFt / 0.60);
+    var bags60 = Math.ceil(totalCuFt / 0.45);
+    var singleBags80 = Math.ceil(singleTotal / 0.60);
+    var perPierAvg = bags80 / qty;
+    var cost80 = bags80 * price80;
+    var weightLbs = bags80 * 80;
+    var pallets = bags80 / 42;
+
+    document.getElementById('out-b80').textContent = bags80.toLocaleString('en-US') + ' Bags';
+    document.getElementById('out-sub').textContent =
+      qty + ' piers (' + dia + '" dia × ' + depth + ' ft' + (bellCuFt > 0 ? ' + bell pad' : '') + ') incl. ' + waste + '% waste';
+    document.getElementById('out-b60').textContent = bags60.toLocaleString('en-US') + ' Bags';
+    document.getElementById('out-per-pier').textContent = '~' + perPierAvg.toFixed(1) + ' bags (80 lb) per pier';
+    document.getElementById('out-yd').textContent = totalYd.toFixed(2) + ' cu yd';
+    document.getElementById('out-ft').textContent = totalCuFt.toFixed(2) + ' cu ft total';
+
+    document.getElementById('bd-single').textContent =
+      singleTotal.toFixed(2) + ' cu ft (' + singleBags80 + ' × 80 lb exact)';
+    document.getElementById('bd-cost').textContent = '$' + Math.round(cost80).toLocaleString('en-US');
+    document.getElementById('bd-weight').textContent =
+      weightLbs.toLocaleString('en-US') + ' lbs (' + pallets.toFixed(2) + ' pallets)';
+    document.getElementById('bd-method').textContent =
+      totalYd >= 1.5 ? 'Consider Ready-Mix / Buggy (≥1.5 yd³)' : 'Bagged Mix Sweet Spot (<1.5 yd³)';
+  }
+
+  ['st-dia', 'st-depth', 'st-qty', 'st-bell', 'st-waste', 'st-price'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('st-calc-btn').addEventListener('click', calculate);
+  document.getElementById('st-reset-btn').addEventListener('click', function () {
+    document.getElementById('st-dia').value = '12';
+    document.getElementById('st-depth').value = '4';
+    document.getElementById('st-qty').value = '8';
+    document.getElementById('st-bell').value = '0';
+    document.getElementById('st-waste').value = '10';
+    document.getElementById('st-price').value = '6.47';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

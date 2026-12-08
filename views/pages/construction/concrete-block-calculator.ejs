@@ -1,0 +1,410 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Concrete Block (CMU) Wall Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Concrete Block (CMU) Wall Calculator — 8×8×16 Blocks, Mortar &amp; Grout (US Imperial)</h1>
+    <p class="ac-lead">
+      Estimate exact US standard Concrete Masonry Units (8×8×16, 6×8×16, or 12×8×16 CMU blocks), 80 lb pre-blended Type S mortar bags, 70 lb masonry cement equivalent, core-fill grout cubic yards, and 2026 material costs for stem walls, basements, and block garages.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Concrete Block Wall Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="cmu-len">Total Wall Length (feet)</label>
+            <input type="number" id="cmu-len" value="40" min="1" max="2000" step="1">
+          </div>
+          <div class="ac-field">
+            <label for="cmu-ht">Wall Height (feet)</label>
+            <input type="number" id="cmu-ht" value="8" min="0.67" max="40" step="0.67">
+            <div class="ac-hint">12 courses of 8" block = 8.0 ft tall</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="cmu-open">Door / Window Openings (sq ft)</label>
+            <input type="number" id="cmu-open" value="21" min="0" max="5000" step="1">
+            <div class="ac-hint">Std. 3×7 ft entry door = 21 sq ft; 8×7 garage door = 56 sq ft</div>
+          </div>
+          <div class="ac-field">
+            <label for="cmu-size">CMU Block Nominal Size</label>
+            <select id="cmu-size">
+              <option value="8" selected>8 × 8 × 16 in (Standard Foundation/Garage)</option>
+              <option value="6">6 × 8 × 16 in (Partition / Garden Wall)</option>
+              <option value="12">12 × 8 × 16 in (Heavy Retaining / Commercial)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="cmu-grout">Core Grout Fill Pattern</label>
+            <select id="cmu-grout">
+              <option value="0.25" selected>Partial — Every 32" O.C. (Rebar Cells)</option>
+              <option value="0.167">Partial — Every 48" O.C. (Light Wall)</option>
+              <option value="1.0">Solid Grouted — 100% of Cores Filled</option>
+              <option value="0">None — Unfilled Hollow Cores</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="cmu-waste">Breakage &amp; Cut Waste (%)</label>
+            <select id="cmu-waste">
+              <option value="5" selected>5% (Straight walls, few cuts)</option>
+              <option value="10">10% (Multiple corners &amp; openings)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="cmu-bprice">Price per CMU Block ($ USD)</label>
+            <input type="number" id="cmu-bprice" value="2.35" min="0.50" max="15" step="0.05">
+            <div class="ac-hint">2026 US retail: $1.80–$3.00 per 8×8×16 block</div>
+          </div>
+          <div class="ac-field">
+            <label for="cmu-mprice">80 lb Type S Mortar Bag ($ USD)</label>
+            <input type="number" id="cmu-mprice" value="8.25" min="3" max="20" step="0.25">
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" id="cmu-calc-btn" class="ac-btn-primary">Calculate CMU Wall</button>
+          <button type="button" id="cmu-reset-btn" class="ac-btn-reset">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Concrete Blocks (CMU) Needed</div>
+          <div class="ac-kpi-value" id="out-blocks">354 Blocks</div>
+          <div class="ac-kpi-sub" id="out-sub">299 net sq ft × 1.125 blocks/sq ft + 5% breakage waste</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">80 lb Pre-Blended Mortar</div>
+            <div class="val" id="out-mortar80">27 Bags</div>
+            <div class="note" id="out-mortar70">Or ~12 bags 70 lb Type S cement + sand</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Core Grout Fill Volume</div>
+            <div class="val" id="out-grout">0.44 cu yd</div>
+            <div class="note" id="out-grout-bags">~20 bags of 80 lb coarse grout</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Masonry Material &amp; Pallet Takeoff</h3>
+          <div class="ac-brow"><span>Net Wall Area (Gross − Openings)</span><strong id="bd-area">299 sq ft (12 courses high)</strong></div>
+          <div class="ac-brow"><span>Block Pallets (90 blocks/pallet)</span><strong id="bd-pallets">3.93 pallets (~12,744 lbs)</strong></div>
+          <div class="ac-brow"><span>Est. Blocks Cost</span><strong id="bd-bcost">$832</strong></div>
+          <div class="ac-brow"><span>Est. Mortar + Core Grout Cost</span><strong id="bd-mcost">$423</strong></div>
+          <div class="ac-brow"><strong>Estimated Total Raw Material Cost</strong><strong id="bd-total">$1,255</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>CMU Block Wall Formulas &amp; US Masonry Estimating Rules</h2>
+    <p>
+      Standard US hollow concrete blocks measure <strong>7-5/8" × 7-5/8" × 15-5/8" actual</strong> so that when laid with a <strong>3/8-inch mortar joint</strong>, each unit occupies an exact <strong>8" × 16" (0.8889 sq ft)</strong> grid on the wall face—locking in the industry constant of <strong>1.125 blocks per square foot</strong>.
+    </p>
+    <div class="ac-formula">
+Net Wall Area (sq ft) = (Wall Length × Wall Height) − Total Openings Area
+Exact CMU Blocks      = Net Wall Area × 1.125
+Order CMU Blocks      = ceil(Exact CMU Blocks × (1 + Waste% ÷ 100))
+
+80 lb Pre-Mixed Type S Mortar = ceil(Order Blocks ÷ 13)   (~7.5 to 8 bags per 100 blocks)
+70 lb Masonry Cement + Sand   = ceil((Order Blocks ÷ 100) × 3.5)  (+ ~1 cu yd mason sand per 9 bags)
+Full Core Grout (8" CMU)      = (Order Blocks ÷ 100) × 0.48 cu yd × Grout Fill Ratio
+    </div>
+    <h3>Critical Masonry Field Rules Contractors Never Skip</h3>
+    <ul>
+      <li><strong>Pre-Blended Mortar vs. Masonry Cement (Don't Under-Order!):</strong> An 80 lb bag of pre-blended Type S mortar mix (like Quikrete #1136, sand already inside) lays only <strong>12 to 14 blocks</strong> (~7.5–8 bags per 100 blocks). By contrast, a 70 lb bag of pure Type S masonry cement mixed 1:3 with bulk mason sand lays ~30 blocks (~3.5 bags per 100 blocks).</li>
+      <li><strong>Type S vs. Type N Mortar:</strong> Always specify <strong>Type S mortar</strong> (1,800 PSI minimum per ASTM C270) for below-grade foundation walls, retaining walls, and structural load-bearing CMU walls. Use Type N (750 PSI) only for above-grade non-load-bearing veneers or garden walls.</li>
+      <li><strong>Horizontal Joint Reinforcement:</strong> Install galvanized ladder or truss wire reinforcement every second course (16" vertically) and a bond beam with two #4 rebar sticks in the top course to prevent step-cracking.</li>
+      <li><strong>Half-Blocks &amp; Corner Sash Blocks:</strong> Order roughly 1 half-block (8×8×8) for every two courses at each wall end or doorway jamb so masons spend less time saw-cutting full stretcher blocks.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>Quick-Reference CMU Block Table (8×8×16 Standard US Block)</h2>
+    <p>
+      Standard material takeoff for 8×8×16 concrete block walls including <strong>5% breakage waste</strong>, 80 lb pre-blended Type S mortar bags, and solid-grouted core volume:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Net Wall Area</th>
+            <th>Example Wall Size</th>
+            <th>Blocks (+5% Waste)</th>
+            <th>80 lb Mortar Bags</th>
+            <th>70 lb Cement Bags</th>
+            <th>Solid Grout (100% Fill)</th>
+            <th>Grout @ 32" O.C.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>50 sq ft</strong></td><td>12.5 ft × 4 ft</td><td>60 blocks</td><td>5 bags</td><td>2 bags</td><td>0.29 yd³</td><td>0.07 yd³</td></tr>
+          <tr><td><strong>100 sq ft</strong></td><td>25 ft × 4 ft</td><td>119 blocks</td><td>10 bags</td><td>5 bags</td><td>0.57 yd³</td><td>0.14 yd³</td></tr>
+          <tr><td><strong>160 sq ft</strong></td><td>20 ft × 8 ft</td><td>189 blocks</td><td>15 bags</td><td>7 bags</td><td>0.91 yd³</td><td>0.23 yd³</td></tr>
+          <tr><td><strong>240 sq ft</strong></td><td>30 ft × 8 ft</td><td>284 blocks</td><td>22 bags</td><td>10 bags</td><td>1.36 yd³</td><td>0.34 yd³</td></tr>
+          <tr><td><strong>320 sq ft</strong></td><td>40 ft × 8 ft</td><td>378 blocks</td><td>30 bags</td><td>14 bags</td><td>1.81 yd³</td><td>0.45 yd³</td></tr>
+          <tr><td><strong>400 sq ft</strong></td><td>50 ft × 8 ft</td><td>473 blocks</td><td>37 bags</td><td>17 bags</td><td>2.27 yd³</td><td>0.57 yd³</td></tr>
+          <tr><td><strong>640 sq ft</strong></td><td>80 ft × 8 ft</td><td>756 blocks</td><td>59 bags</td><td>27 bags</td><td>3.63 yd³</td><td>0.91 yd³</td></tr>
+          <tr><td><strong>960 sq ft</strong></td><td>120 ft × 8 ft (Garage)</td><td>1,134 blocks</td><td>88 bags</td><td>40 bags</td><td>5.44 yd³</td><td>1.36 yd³</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US CMU Block Wall Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 40×8 ft Backyard Block Wall With One Entry Gate</h3>
+        <p>
+          A 40 ft long × 8 ft high (12-course) perimeter block wall with one 3×7 ft doorway opening (21 sq ft), reinforced and grouted every 32" O.C., using 5% waste.
+        </p>
+        <ul>
+          <li><strong>Net Wall Area:</strong> (40 × 8) − 21 = <strong>299 sq ft</strong></li>
+          <li><strong>8×8×16 Blocks Needed:</strong> 299 × 1.125 × 1.05 = <strong>354 blocks</strong> (~4 pallets)</li>
+          <li><strong>Mortar &amp; Core Grout:</strong> <strong>27 bags</strong> of 80 lb Type S mortar + <strong>0.44 cu yd</strong> coarse grout (~20 bags)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 24×36 ft Detached Block Garage (10 ft Walls)</h3>
+        <p>
+          Perimeter = 120 linear feet × 10 ft high (1,200 gross sq ft) minus two 9×7 ft garage doors (126 sq ft) and one man-door (21 sq ft) = <strong>1,053 net sq ft</strong>, with 10% cut waste for jambs and bond beams.
+        </p>
+        <ul>
+          <li><strong>CMU Blocks Needed:</strong> 1,053 × 1.125 × 1.10 = <strong>1,304 blocks</strong> (~14.5 pallets)</li>
+          <li><strong>Bulk Mortar (70 lb Type S Cement + Sand):</strong> ~46 bags cement + 5 tons mason sand</li>
+          <li><strong>Grout (32" O.C. + Top Bond Beam):</strong> ~2.25 cu yd ready-mix coarse masonry grout</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Concrete Block Walls</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How many 8×8×16 concrete blocks are in 100 square feet?</h3>
+        <p>Exactly <strong>112.5 blocks</strong> (100 × 1.125) cover 100 square feet of wall face including standard 3/8-inch mortar joints. With 5% breakage and cut waste, order <strong>119 blocks per 100 sq ft</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How many 80 lb bags of mortar do I need per 100 concrete blocks?</h3>
+        <p>Plan on <strong>7 to 8 bags of 80 lb pre-blended Type S mortar mix</strong> per 100 blocks (12–14 blocks per bag). If you mix your own mortar on-site from 70 lb bags of Type S masonry cement and bulk sand, you only need <strong>3 to 3.5 bags of masonry cement</strong> per 100 blocks.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How many concrete blocks come on a standard pallet?</h3>
+        <p>Most US masonry supply yards stack <strong>90 to 108 standard 8×8×16 blocks per pallet</strong> (weighing 3,200 to 3,900 lbs per cube depending on heavyweight vs. lightweight aggregate).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. How much concrete grout does it take to fill 100 hollow 8-inch blocks?</h3>
+        <p>Solid-filling 100% of the hollow cores in 100 standard 8×8×16 blocks requires roughly <strong>0.45 to 0.50 cubic yards</strong> of coarse masonry grout (~20–23 bags of 80 lb grout mix).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. What size concrete footing do I need under an 8-inch CMU block wall?</h3>
+        <p>Under IRC Table R403.1, an 8-inch CMU wall typically sits on a continuous concrete strip footing at least <strong>16 inches wide by 8 inches thick</strong> poured below local frost depth with two continuous #4 rebar runs.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Block, mortar, and grout estimates follow standard ASTM C90 modular masonry math for planning purposes. Confirm vertical rebar spacing, bond-beam schedules, and footing sizes with your local building department.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Concrete &amp; Masonry Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size the continuous concrete strip footing under your CMU wall.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rebar-calculator">
+        <strong>Rebar Grid &amp; Weight Calculator</strong>
+        <span>Estimate #4/#5 rebar sticks and weight for walls and slabs.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-slab-calculator">
+        <strong>Concrete Slab Calculator</strong>
+        <span>Calculate floor slab ready-mix yards and delivered 2026 cost.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-bag-calculator">
+        <strong>Concrete Bag Calculator</strong>
+        <span>Estimate 40, 60, and 80 lb bags for small masonry repairs.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-stairs-calculator">
+        <strong>Concrete Stairs Calculator</strong>
+        <span>Calculate cubic yards and bags for poured exterior concrete steps.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/sonotube-concrete-calculator">
+        <strong>Sonotube &amp; Column Calculator</strong>
+        <span>Calculate concrete volume for round piers and columns.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  var GROUT_PER_100 = { 6: 0.34, 8: 0.48, 12: 0.78 };
+  var BLOCK_WEIGHT = { 6: 28, 8: 36, 12: 48 };
+  var PER_PALLET = { 6: 120, 8: 90, 12: 60 };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function calculate() {
+    var len = num('cmu-len');
+    var ht = num('cmu-ht');
+    var openSqFt = num('cmu-open');
+    var sz = parseInt(document.getElementById('cmu-size').value, 10) || 8;
+    var groutRatio = parseFloat(document.getElementById('cmu-grout').value) || 0;
+    var waste = num('cmu-waste');
+    var bPrice = num('cmu-bprice');
+    var mPrice = num('cmu-mprice');
+
+    var netArea = Math.max(0, (len * ht) - openSqFt);
+    var exactBlocks = netArea * 1.125;
+    var totalBlocks = Math.ceil(exactBlocks * (1 + waste / 100));
+    var courses = Math.ceil((ht * 12) / 8);
+
+    var mortar80 = Math.ceil(totalBlocks / 13);
+    var mortar70 = Math.ceil((totalBlocks / 100) * 3.5);
+    var groutYd = (totalBlocks / 100) * (GROUT_PER_100[sz] || 0.48) * groutRatio;
+    var groutBags = Math.ceil((groutYd * 27) / 0.60);
+
+    var pallets = totalBlocks / (PER_PALLET[sz] || 90);
+    var weightLbs = totalBlocks * (BLOCK_WEIGHT[sz] || 36);
+    var bCost = totalBlocks * bPrice;
+    var mCost = (mortar80 * mPrice) + (groutYd >= 1.5 ? groutYd * 175 : groutBags * 10.5);
+    var totalCost = bCost + mCost;
+
+    document.getElementById('out-blocks').textContent = totalBlocks.toLocaleString('en-US') + ' Blocks';
+    document.getElementById('out-sub').textContent =
+      Math.round(netArea).toLocaleString('en-US') + ' net sq ft × 1.125 blocks/sq ft + ' + waste + '% waste';
+    document.getElementById('out-mortar80').textContent = mortar80.toLocaleString('en-US') + ' Bags';
+    document.getElementById('out-mortar70').textContent = 'Or ~' + mortar70 + ' bags 70 lb Type S cement + sand';
+    document.getElementById('out-grout').textContent = groutYd.toFixed(2) + ' cu yd';
+    document.getElementById('out-grout-bags').textContent =
+      groutYd > 0 ? '~' + groutBags.toLocaleString('en-US') + ' bags of 80 lb coarse grout' : 'Hollow cores unfilled';
+
+    document.getElementById('bd-area').textContent = Math.round(netArea).toLocaleString('en-US') + ' sq ft (' + courses + ' courses high)';
+    document.getElementById('bd-pallets').textContent =
+      pallets.toFixed(2) + ' pallets (~' + weightLbs.toLocaleString('en-US') + ' lbs)';
+    document.getElementById('bd-bcost').textContent = '$' + Math.round(bCost).toLocaleString('en-US');
+    document.getElementById('bd-mcost').textContent = '$' + Math.round(mCost).toLocaleString('en-US');
+    document.getElementById('bd-total').textContent = '$' + Math.round(totalCost).toLocaleString('en-US');
+  }
+
+  ['cmu-len', 'cmu-ht', 'cmu-open', 'cmu-size', 'cmu-grout', 'cmu-waste', 'cmu-bprice', 'cmu-mprice'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('cmu-calc-btn').addEventListener('click', calculate);
+  document.getElementById('cmu-reset-btn').addEventListener('click', function () {
+    document.getElementById('cmu-len').value = '40';
+    document.getElementById('cmu-ht').value = '8';
+    document.getElementById('cmu-open').value = '21';
+    document.getElementById('cmu-size').value = '8';
+    document.getElementById('cmu-grout').value = '0.25';
+    document.getElementById('cmu-waste').value = '5';
+    document.getElementById('cmu-bprice').value = '2.35';
+    document.getElementById('cmu-mprice').value = '8.25';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

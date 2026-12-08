@@ -1,0 +1,489 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 880px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.02rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.12; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.22rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-ai-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 10px; padding: 1.15rem 1.35rem; margin-bottom: 1.65rem; }
+  .ac-ai-box h2 { font-size: 1.08rem; color: #1e3a8a; margin: 0 0 0.45rem; font-weight: 800; }
+  .ac-ai-box p { margin: 0; font-size: 0.95rem; color: #1e293b; line-height: 1.65; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Drywall Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Drywall Calculator — 4×8 &amp; 4×12 Sheets, Joint Compound, Tape, Screws &amp; 2026 Cost</h1>
+    <p class="ac-lead">
+      Estimate exact drywall sheets (4×8, 4×10, or 4×12 in 1/2&quot; UltraLight, 5/8&quot; Type X fire-rated, or moisture-resistant board), 4.5-gallon joint compound buckets by finish level (Level 1–5), paper/mesh tape rolls, 1-1/4&quot; coarse drywall screws, corner bead, and 2026 US DIY vs. Level 4 installed costs.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Drywall Sheet Mud and Tape Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="dw-len">Room Length (feet)</label>
+            <input type="number" id="dw-len" value="16" min="3" max="200" step="0.5">
+            <div class="ac-hint">Or enter total room perimeter ÷ 4 for multi-room takeoffs</div>
+          </div>
+          <div class="ac-field">
+            <label for="dw-wid">Room Width (feet)</label>
+            <input type="number" id="dw-wid" value="12" min="3" max="200" step="0.5">
+            <div class="ac-hint">16&prime; × 12&prime; = 192 sq ft floor / ceiling</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="dw-ht">Ceiling Height (feet)</label>
+            <input type="number" id="dw-ht" value="8" min="6" max="20" step="0.5">
+            <div class="ac-hint">8-ft walls fit 2 horizontal rows of 4-ft panels cleanly</div>
+          </div>
+          <div class="ac-field">
+            <label for="dw-ceil">Include Ceiling Drywall?</label>
+            <select id="dw-ceil">
+              <option value="yes" selected>Yes — Walls + Ceiling</option>
+              <option value="no">No — Walls Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="dw-size">Drywall Sheet Size</label>
+            <select id="dw-size">
+              <option value="32|4x8|13.50" selected>4&prime; × 8&prime; Standard (32 sq ft/sheet — Best for DIY)</option>
+              <option value="40|4x10|17.00">4&prime; × 10&prime; Medium (40 sq ft/sheet — Fewer Butt Joints)</option>
+              <option value="48|4x12|20.50">4&prime; × 12&prime; Pro Sheet (48 sq ft/sheet — Fastest Hanging)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="dw-type">Board Thickness &amp; Grade</label>
+            <select id="dw-type">
+              <option value="1.0|1/2&quot; Regular / UltraLight|1.60" selected>1/2&quot; Regular / UltraLight (Interior Walls &amp; 16&quot; O.C. Ceilings)</option>
+              <option value="1.25|5/8&quot; Type X Fire-Rated|2.20">5/8&quot; Type X Fire-Rated (Garages, Shared Walls &amp; 24&quot; O.C. Ceilings)</option>
+              <option value="1.22|1/2&quot; Mold/Moisture-Resistant|1.70">1/2&quot; Green / Purple Moisture-Resistant (Bathrooms &amp; Basements)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="dw-open">Doors &amp; Windows Count (Deduction)</label>
+            <input type="number" id="dw-open" value="3" min="0" max="50" step="1">
+            <div class="ac-hint">Deducts ~18 sq ft avg per opening (keep low for cutting waste)</div>
+          </div>
+          <div class="ac-field">
+            <label for="dw-level">GA-214 Finish Level (Joint Compound)</label>
+            <select id="dw-level">
+              <option value="0.65|Level 2 (Garage / Fire-Tape)">Level 2 — Fire Tape Only (Garages &amp; Closets)</option>
+              <option value="1.0|Level 4 (Standard Paint-Ready)" selected>Level 4 — Standard Flat/Eggshell Paint Finish (Most Homes)</option>
+              <option value="1.45|Level 5 (Full Skim Coat)">Level 5 — Full Skim Coat (Gloss Paint / Critical Sunlight)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="dw-waste">Cutting Waste Allowance (%)</label>
+            <select id="dw-waste">
+              <option value="10" selected>10% — Rectangular Room</option>
+              <option value="15">15% — Closets, Soffits &amp; Angled Ceilings</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="dw-sprice">Sheet Price Override ($ USD)</label>
+            <input type="number" id="dw-sprice" value="13.50" min="8" max="45" step="0.5">
+            <div class="ac-hint">2026 Home Depot/Lowe's avg: $11–$15 (1/2&quot; 4×8) · $15–$20 (5/8&quot; Type X)</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="dw-calc-btn">Calculate Drywall Takeoff</button>
+          <button type="button" class="ac-btn-reset" id="dw-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Drywall Sheets to Order</div>
+          <div class="ac-kpi-value" id="out-sheets">21 Sheets (4×8)</div>
+          <div class="ac-kpi-sub" id="out-sub">586 net sq ft + 10% waste = 645 sq ft (448 wall + 192 ceiling − 54 openings)</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-code">
+          IRC R302.6 &amp; CEILING CHECK: 1/2&quot; UltraLight is code-compliant for interior walls and 16&quot; O.C. ceilings. Upgrade to 5/8&quot; Type X on attached garage walls/ceilings and 24&quot; O.C. trusses.
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. DIY Materials Total</div>
+            <div class="val" id="out-diy">$395</div>
+            <div class="note" id="out-diy-note">Sheets + mud, tape, screws &amp; bead</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">2026 Pro Hung &amp; Finished</div>
+            <div class="val" id="out-pro">$1,350 – $2,060</div>
+            <div class="note" id="out-pro-note">~$2.10–$3.20 / sq ft (Level 4)</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Mud, Tape, Fasteners &amp; Delivery Takeoff</h3>
+          <div class="ac-brow"><span>Joint Compound (4.5-gal USG Plus 3 pails)</span><strong id="bd-mud">2 buckets (~450 sq ft/pail)</strong></div>
+          <div class="ac-brow"><span>Drywall Joint Tape (250-ft paper/mesh rolls)</span><strong id="bd-tape">1 roll (~225 lin ft)</strong></div>
+          <div class="ac-brow"><span>Drywall Screws (1-1/4&quot; or 1-5/8&quot; coarse)</span><strong id="bd-screws">735 screws (~2.5 lbs)</strong></div>
+          <div class="ac-brow"><span>Outside Corner Bead (8-ft metal/vinyl sticks)</span><strong id="bd-bead">4 sticks (allowance)</strong></div>
+          <div class="ac-brow"><span>Total Drywall Delivery Weight</span><strong id="bd-weight">1,075 lbs (~51 lbs/sheet)</strong></div>
+          <div class="ac-brow"><span>Primer Needed Before Painting (PVA Sealer)</span><strong id="bd-primer">2 gallons (~350 sq ft/gal)</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ac-ai-box" aria-label="Direct Answer Drywall Calculation">
+    <h2>Quick Formula: How to Calculate Drywall Sheets, Mud &amp; Tape</h2>
+    <p>
+      To calculate drywall, add total wall area (<strong>Perimeter × Ceiling Height</strong>) plus ceiling area (<strong>Length × Width</strong>), subtract large doors and windows, add <strong>10% waste</strong>, and divide by <strong>32 sq ft</strong> for 4×8 sheets (or 48 sq ft for 4×12 sheets). Plan on <strong>1 bucket (4.5 gallons) of joint compound per 450 sq ft</strong> for a standard Level 4 finish, <strong>350–400 linear feet of joint tape per 1,000 sq ft</strong>, and <strong>32–36 drywall screws per 4×8 sheet</strong> (about 1 lb of 1-1/4&quot; screws per 300 sq ft).
+    </p>
+  </aside>
+
+  <%- adMidContent1() %>
+
+  <article class="ac-section">
+    <h2>Drywall Sheet, Joint Compound &amp; Screw Calculation Formulas</h2>
+    <p>
+      Accurate gypsum board takeoffs prevent expensive second delivery trips and reduce butt-joint finishing time. Always hang wall panels <strong>horizontally (perpendicular to wall studs)</strong> to bridge stud irregularities and position the tapered horizontal seam at waist height for faster taping.
+    </p>
+    <div class="ac-formula">
+Wall Area (sq ft)      = 2 × (Room Length + Room Width) × Ceiling Height
+Total Net Area (sq ft) = Wall Area + Ceiling Area − (Openings × 18 sq ft)
+Order Area (sq ft)     = Total Net Area × (1 + Waste% ÷ 100)
+Drywall Sheets         = ceil(Order Area ÷ Sheet Sq Ft)   [4×8 = 32 | 4×10 = 40 | 4×12 = 48]
+4.5-Gal Mud Buckets    = ceil((Order Area ÷ 450) × Finish Level Multiplier)
+Drywall Tape (lin ft)  = Order Area × 0.37  (≈ 1 × 500-ft roll per 1,350 sq ft)
+Drywall Screws         = Sheets × 35 (4×8) or 50 (4×12)   [≈ 1 lb per 8–9 sheets]
+    </div>
+
+    <h3>IRC Building Code Rules for Drywall Thickness &amp; Fasteners</h3>
+    <ul>
+      <li><strong>Garage Fire Separation (IRC R302.6):</strong> Any wall separating an attached garage from living space requires at least <strong>1/2-inch gypsum board</strong> on the garage side, and any garage ceiling beneath habitable rooms above requires <strong>5/8-inch Type X fire-rated gypsum board</strong> (taped to at least Level 1/2).</li>
+      <li><strong>24&quot; O.C. Ceiling Trusses (Sag Prevention):</strong> Standard 1/2&quot; regular drywall sags under blown-in attic insulation on 24-inch on-center roof trusses. Use <strong>5/8&quot; Type X</strong> or dedicated <strong>1/2&quot; sag-resistant ceiling board</strong> on all 24&quot; O.C. ceilings.</li>
+      <li><strong>Screw Length &amp; Spacing:</strong> Use <strong>1-1/4&quot; coarse-thread screws</strong> for 1/2&quot; board (1-5/8&quot; for 5/8&quot; Type X) spaced every <strong>12 inches on ceilings</strong> and <strong>16 inches in wall fields</strong> (8 inches along perimeter edges), driving heads just dimpled below the paper without tearing it.</li>
+    </ul>
+  </article>
+
+  <section class="ac-section">
+    <h2>Drywall Sheet Count &amp; 2026 Cost Reference Table by Room Size</h2>
+    <p>
+      Quick-reference 2026 takeoff table for common US rooms with 8-foot ceilings (walls + ceiling, 1 door + 2 windows deducted, +10% cutting waste, 1/2&quot; UltraLight 4×8 sheets at $13.50/sheet):
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Room Size (8&prime; Ceiling)</th>
+            <th>Net Sq Ft (W+C)</th>
+            <th>4×8 Sheets (+10%)</th>
+            <th>4×12 Sheets (+10%)</th>
+            <th>4.5-Gal Mud Pails</th>
+            <th>1-1/4&quot; Screws</th>
+            <th>2026 DIY Materials</th>
+            <th>2026 Level 4 Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>8&prime; × 10&prime; Bath / Office</td><td>324 sq ft</td><td>12 sheets</td><td>8 sheets</td><td>1 bucket</td><td>1.5 lbs</td><td>$230</td><td>$750 – $1,150</td></tr>
+          <tr><td>10&prime; × 12&prime; Bedroom</td><td>422 sq ft</td><td>15 sheets</td><td>10 sheets</td><td>1 bucket</td><td>2.0 lbs</td><td>$285</td><td>$975 – $1,480</td></tr>
+          <tr><td><strong>12&prime; × 12&prime; Bedroom</strong></td><td><strong>474 sq ft</strong></td><td><strong>17 sheets</strong></td><td><strong>11 sheets</strong></td><td><strong>2 buckets</strong></td><td><strong>2.0 lbs</strong></td><td><strong>$330</strong></td><td><strong>$1,090 – $1,660</strong></td></tr>
+          <tr><td>12&prime; × 16&prime; Living Room</td><td>586 sq ft</td><td>21 sheets</td><td>14 sheets</td><td>2 buckets</td><td>2.5 lbs</td><td>$395</td><td>$1,350 – $2,060</td></tr>
+          <tr><td>14&prime; × 18&prime; Primary Suite</td><td>706 sq ft</td><td>25 sheets</td><td>17 sheets</td><td>2 buckets</td><td>3.0 lbs</td><td>$465</td><td>$1,630 – $2,480</td></tr>
+          <tr><td>16&prime; × 20&prime; Family Room</td><td>842 sq ft</td><td>29 sheets</td><td>20 sheets</td><td>2 buckets</td><td>3.5 lbs</td><td>$535</td><td>$1,940 – $2,950</td></tr>
+          <tr><td>20&prime; × 22&prime; 2-Car Garage (5/8&quot;)</td><td>960 sq ft</td><td>33 sheets</td><td>22 sheets</td><td>2 buckets (L2)</td><td>4.5 lbs</td><td>$740</td><td>$1,750 – $2,600</td></tr>
+          <tr><td>1,000 sq ft Basement Finish</td><td>2,400 sq ft</td><td>83 sheets</td><td>55 sheets</td><td>6 buckets</td><td>10.0 lbs</td><td>$1,520</td><td>$5,500 – $8,400</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Worked US Drywall Takeoff Examples</h2>
+    <div class="ac-ex-grid">
+      <div class="ac-ex-card">
+        <h3>Example 1: 12&prime; × 14&prime; Bedroom Remodel (8-ft Ceiling)</h3>
+        <p><strong>Surface Area:</strong> Perimeter = 2 × (12 + 14) = 52 ft × 8 ft = 416 sq ft walls + 168 sq ft ceiling = 584 sq ft gross. Subtract 1 entry door (21 sq ft) + 1 closet door (24 sq ft) + 1 window (15 sq ft) = 60 sq ft → <strong>524 net sq ft</strong>.</p>
+        <p><strong>Order List (+10% Waste = 576 sq ft):</strong> 576 ÷ 32 = <strong>18 sheets of 1/2&quot; UltraLight 4×8 drywall</strong> (or 12 sheets of 4×12), <strong>2 × 4.5-gal buckets</strong> of USG Plus 3 lightweight joint compound, 1 × 250-ft roll of paper tape, and a 5-lb box of 1-1/4&quot; coarse drywall screws. <strong>2026 DIY materials: ~$350</strong>.</p>
+      </div>
+      <div class="ac-ex-card">
+        <h3>Example 2: Attached 2-Car Garage (20&prime; × 22&prime; × 9&prime; High — 5/8&quot; Type X)</h3>
+        <p><strong>Code Requirement:</strong> Under IRC R302.6, a bedroom above the garage requires 5/8&quot; Type X fire-rated drywall on the ceiling and house-side wall (using 5/8&quot; throughout keeps mud transitions flush).</p>
+        <p><strong>Order List:</strong> Walls (84 ft × 9 ft = 756 sq ft − 112 sq ft garage door − 21 sq ft man door = 623 sq ft) + 440 sq ft ceiling = 1,063 net sq ft + 10% = <strong>1,169 sq ft → 37 sheets of 4×8 5/8&quot; Type X</strong> (weighing ~2,600 lbs — schedule boom/curb delivery!). Tape to Level 2 fire-tape with 2 pails of all-purpose compound and 1-5/8&quot; screws.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>How many 4×8 sheets of drywall do I need for a 12×12 room?</h3>
+        <p>A standard 12×12 room with an 8-foot ceiling has 384 sq ft of walls plus 144 sq ft of ceiling (528 sq ft gross). After subtracting a door and two windows (~54 sq ft) and adding 10% waste, you need 17 sheets of 4×8 drywall for walls and ceiling, or 12 sheets for walls only.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>Should I buy 4×8, 4×10, or 4×12 drywall sheets?</h3>
+        <p>Choose 4×8 sheets for DIY jobs, basements with tight stair turns, or solo installation—a 1/2&quot; UltraLight 4×8 weighs roughly 42–51 lbs. Choose 4×12 sheets for large open rooms and professional crews because they eliminate 33% of vertical butt joints and cut mudding and sanding time dramatically.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How many buckets of joint compound (mud) do I need per 1,000 sq ft?</h3>
+        <p>One 4.5-gallon bucket of pre-mixed joint compound covers roughly 450 square feet at a standard Level 4 paint-ready finish—meaning you need 2 to 3 buckets per 1,000 sq ft of drywall (or 4 buckets if applying a Level 5 full skim coat). Use all-purpose green-lid mud for embedding paper tape and lightweight blue-lid Plus 3 for top coats.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>When is 5/8-inch Type X fire-rated drywall required by US building code?</h3>
+        <p>Under IRC R302.6, 5/8-inch Type X fire-rated gypsum board is required on attached garage ceilings beneath habitable rooms, shared townhome/duplex fire walls, utility/boiler rooms in multi-family buildings, and residential ceilings framed at 24 inches on center to prevent insulation sag.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How many drywall screws do I need per sheet?</h3>
+        <p>Plan on 32 to 36 screws per 4×8 sheet (about 1 screw per square foot) when framing is spaced 16 inches on center—which works out to roughly 1 pound of 1-1/4&quot; coarse drywall screws for every 8 to 9 sheets (300 sq ft).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How much does drywall cost hung and finished (Level 4) in 2026?</h3>
+        <p>In 2026, hiring a professional US drywall crew to supply, hang, tape, mud, and sand to a paint-ready Level 4 finish averages $2.00 to $3.50 per square foot of wall and ceiling surface area ($65 to $110 per 4×8 sheet installed). DIY materials alone average $0.55 to $0.75 per square foot.</p>
+      </div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Framing, Interior &amp; Renovation Calculators</h2>
+    <div class="ac-related-grid">
+      <a class="ac-rel-link" href="/construction/wall-stud-calculator">
+        <strong>Wall Stud Framing Calculator</strong>
+        <span>Calculate 16&quot; O.C. studs, top/bottom plates &amp; headers before hanging drywall.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/plywood-sheathing-calculator">
+        <strong>Plywood &amp; OSB Sheathing Calculator</strong>
+        <span>Estimate 4×8 wall sheathing and 3/4&quot; T&amp;G subfloor panels for new additions.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/floor-joist-calculator">
+        <strong>Floor Joist Span Calculator</strong>
+        <span>Verify joist spacing (16&quot; vs 24&quot; O.C.) for basement ceiling drywall thickness.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/linear-feet-calculator">
+        <strong>Linear Feet Trim Calculator</strong>
+        <span>Measure baseboard, casing &amp; crown molding linear footage after drywall.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/home-addition-cost-calculator">
+        <strong>Home Addition Cost Calculator</strong>
+        <span>Budget complete room addition framing, drywall, electrical &amp; finish trades.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/attic-ventilation-calculator">
+        <strong>Attic Ventilation (NFA) Calculator</strong>
+        <span>Balance attic moisture &amp; vapor retarders above newly drywalled ceilings.</span>
+      </a>
+    </div>
+    <p class="ac-disclaimer">
+      <strong>Estimating Disclaimer:</strong> Sheet counts, joint compound yields, and 2026 US prices are planning estimates based on USG Sheetrock and Gypsum Association GA-214 standards. Always verify local fire-separation codes (IRC R302.6) for garages and stairwells before purchasing board.
+    </p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var sizeEl = document.getElementById('dw-size');
+  var typeEl = document.getElementById('dw-type');
+  var spriceEl = document.getElementById('dw-sprice');
+
+  function syncSheetPrice() {
+    var basePrice = parseFloat(sizeEl.value.split('|')[2]) || 13.5;
+    var typeMult = parseFloat(typeEl.value.split('|')[0]) || 1.0;
+    spriceEl.value = (Math.round(basePrice * typeMult * 2) / 2).toFixed(2);
+    calculate();
+  }
+
+  sizeEl.addEventListener('change', syncSheetPrice);
+  typeEl.addEventListener('change', syncSheetPrice);
+
+  function calculate() {
+    var len = Math.max(3, parseFloat(document.getElementById('dw-len').value) || 0);
+    var wid = Math.max(3, parseFloat(document.getElementById('dw-wid').value) || 0);
+    var ht = Math.max(6, parseFloat(document.getElementById('dw-ht').value) || 8);
+    var incCeil = document.getElementById('dw-ceil').value === 'yes';
+    var openings = Math.max(0, parseInt(document.getElementById('dw-open').value, 10) || 0);
+    var wastePct = parseFloat(document.getElementById('dw-waste').value) || 10;
+    var sprice = Math.max(5, parseFloat(spriceEl.value) || 13.5);
+
+    var sParts = sizeEl.value.split('|');
+    var sheetSqFt = parseFloat(sParts[0]) || 32;
+    var sheetLabel = sParts[1] || '4x8';
+
+    var tParts = typeEl.value.split('|');
+    var boardLbSqFt = parseFloat(tParts[2]) || 1.60;
+    var boardName = tParts[1] || '1/2" Regular';
+
+    var lParts = document.getElementById('dw-level').value.split('|');
+    var mudMult = parseFloat(lParts[0]) || 1.0;
+    var levelLabel = lParts[1] || 'Level 4';
+
+    var wallSqFt = 2 * (len + wid) * ht;
+    var ceilSqFt = incCeil ? (len * wid) : 0;
+    var dedSqFt = openings * 18;
+    var netSqFt = Math.max(32, wallSqFt + ceilSqFt - dedSqFt);
+    var orderSqFt = netSqFt * (1 + wastePct / 100);
+    var sheets = Math.ceil(orderSqFt / sheetSqFt);
+
+    // Accessories
+    var mudPails = Math.max(1, Math.ceil((orderSqFt / 450) * mudMult));
+    var tapeLF = Math.ceil(orderSqFt * 0.37);
+    var tapeRolls = Math.max(1, Math.ceil(tapeLF / 250));
+    var screwsPerSheet = sheetSqFt === 48 ? 50 : (sheetSqFt === 40 ? 42 : 35);
+    var totalScrews = sheets * screwsPerSheet;
+    var screwLbs = Math.max(1, Math.ceil((totalScrews / 300) * 2) / 2); // ~300 1-1/4" screws/lb
+    var cornerBeads = Math.max(2, Math.ceil((openings * 1.5) + 2));
+    var sheetWeight = Math.round(sheetSqFt * boardLbSqFt);
+    var totalWeight = sheets * sheetWeight;
+    var primerGals = Math.max(1, Math.ceil(netSqFt / 350));
+
+    // 2026 Costing
+    var boardCost = sheets * sprice;
+    var accCost = (mudPails * 23) + (tapeRolls * 6.5) + (screwLbs * 7.5) + (cornerBeads * 4.5);
+    var diyTotal = boardCost + accCost;
+
+    var proLowRate = mudMult >= 1.4 ? 3.10 : (mudMult < 0.8 ? 1.55 : 2.10);
+    var proHighRate = mudMult >= 1.4 ? 4.60 : (mudMult < 0.8 ? 2.35 : 3.20);
+    var proLow = Math.round(orderSqFt * proLowRate);
+    var proHigh = Math.round(orderSqFt * proHighRate);
+
+    document.getElementById('out-sheets').textContent = sheets + ' Sheets (' + sheetLabel + ')';
+    document.getElementById('out-sub').textContent =
+      Math.round(netSqFt).toLocaleString('en-US') + ' net sq ft + ' + wastePct + '% waste = ' +
+      Math.round(orderSqFt).toLocaleString('en-US') + ' sq ft (' + Math.round(wallSqFt) + ' wall' +
+      (incCeil ? ' + ' + Math.round(ceilSqFt) + ' ceil' : '') + ' − ' + dedSqFt + ' openings)';
+
+    var codeEl = document.getElementById('out-code');
+    if (boardName.indexOf('5/8') !== -1) {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'IRC R302.6 FIRE-RATED PASS: 5/8" Type X meets 1-hour fire-separation code for attached garages and prevents ceiling sag on 24" O.C. trusses. Use 1-5/8" coarse screws.';
+    } else if (boardName.indexOf('Moisture') !== -1) {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'MOISTURE BOARD NOTE: Green/purple mold-resistant drywall works for bathroom walls and basements, but never install it directly inside a tiled shower wet zone (use cement board or waterproof foam backer).';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'IRC R302.6 & CEILING CHECK: 1/2" UltraLight is code-compliant for interior walls and 16" O.C. ceilings. Upgrade to 5/8" Type X on attached garage ceilings and 24" O.C. trusses.';
+    }
+
+    document.getElementById('out-diy').textContent = '$' + Math.round(diyTotal).toLocaleString('en-US');
+    document.getElementById('out-diy-note').textContent =
+      '$' + Math.round(boardCost) + ' drywall + $' + Math.round(accCost) + ' mud, tape, screws & bead';
+    document.getElementById('out-pro').textContent = '$' + proLow.toLocaleString('en-US') + ' – $' + proHigh.toLocaleString('en-US');
+    document.getElementById('out-pro-note').textContent = '~$' + proLowRate.toFixed(2) + '–$' + proHighRate.toFixed(2) + ' / sq ft (' + levelLabel.split(' ')[0] + ' ' + levelLabel.split(' ')[1] + ')';
+
+    document.getElementById('bd-mud').textContent = mudPails + ' pail' + (mudPails === 1 ? '' : 's') + ' (4.5-gal USG Plus 3)';
+    document.getElementById('bd-tape').textContent = tapeRolls + ' roll' + (tapeRolls === 1 ? '' : 's') + ' (~' + tapeLF.toLocaleString('en-US') + ' lin ft)';
+    document.getElementById('bd-screws').textContent = totalScrews.toLocaleString('en-US') + ' screws (~' + screwLbs.toFixed(1) + ' lbs)';
+    document.getElementById('bd-bead').textContent = cornerBeads + ' sticks (8-ft metal/vinyl)';
+    document.getElementById('bd-weight').textContent = totalWeight.toLocaleString('en-US') + ' lbs (~' + sheetWeight + ' lbs/sheet)';
+    document.getElementById('bd-primer').textContent = primerGals + ' gallon' + (primerGals === 1 ? '' : 's') + ' (PVA drywall sealer)';
+  }
+
+  ['dw-len', 'dw-wid', 'dw-ht', 'dw-ceil', 'dw-open', 'dw-level', 'dw-waste', 'dw-sprice'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+
+  document.getElementById('dw-calc-btn').addEventListener('click', calculate);
+  document.getElementById('dw-reset-btn').addEventListener('click', function () {
+    document.getElementById('dw-len').value = '16';
+    document.getElementById('dw-wid').value = '12';
+    document.getElementById('dw-ht').value = '8';
+    document.getElementById('dw-ceil').value = 'yes';
+    document.getElementById('dw-size').value = '32|4x8|13.50';
+    document.getElementById('dw-type').value = '1.0|1/2" Regular / UltraLight|1.60';
+    document.getElementById('dw-open').value = '3';
+    document.getElementById('dw-level').value = '1.0|Level 4 (Standard Paint-Ready)';
+    document.getElementById('dw-waste').value = '10';
+    document.getElementById('dw-sprice').value = '13.50';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

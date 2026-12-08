@@ -1,0 +1,499 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 880px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.02rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.12; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.22rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-ai-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 10px; padding: 1.15rem 1.35rem; margin-bottom: 1.65rem; }
+  .ac-ai-box h2 { font-size: 1.08rem; color: #1e3a8a; margin: 0 0 0.45rem; font-weight: 800; }
+  .ac-ai-box p { margin: 0; font-size: 0.95rem; color: #1e293b; line-height: 1.65; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>French Drain Gravel &amp; Pipe Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>French Drain Gravel Calculator — #57 Stone Tons, Pipe Displacement, Fabric &amp; 2026 Cost</h1>
+    <p class="ac-lead">
+      Calculate exact <strong>#57 washed drainage gravel</strong> in cubic yards, US short tons, and 50 lb bags—automatically subtracting 4&quot; or 6&quot; perforated pipe displacement. Includes non-woven geotextile burrito-wrap sizing, minimum 1% trench slope drop, gravel driveway load checks, and 2026 DIY vs. contractor budgets.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="French Drain Gravel and Pipe Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="fd-len">French Drain Trench Length (feet)</label>
+            <input type="number" id="fd-len" value="50" min="5" max="2000" step="5">
+            <div class="ac-hint">Total linear feet from collection area to daylight / pop-up emitter</div>
+          </div>
+          <div class="ac-field">
+            <label for="fd-wid">Trench Width (inches)</label>
+            <input type="number" id="fd-wid" value="12" min="6" max="36" step="2">
+            <div class="ac-hint">Standard yard drain: 12&quot; · Heavy driveway / foundation: 14&quot;–18&quot;</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="fd-depth">Gravel Fill Depth Inside Trench (inches)</label>
+            <input type="number" id="fd-depth" value="16" min="6" max="48" step="2">
+            <div class="ac-hint">Total trench depth minus topsoil/sod cap (e.g., 20&quot; trench − 4&quot; sod = 16&quot; gravel)</div>
+          </div>
+          <div class="ac-field">
+            <label for="fd-pipe">Perforated Pipe Diameter &amp; Type</label>
+            <select id="fd-pipe">
+              <option value="4|pvc|2.25" selected>4&quot; Rigid Perforated PVC (Sch 40 / ASTM 2729 — Best Long-Term)</option>
+              <option value="4|corrugated|0.95">4&quot; Single-Wall Corrugated HDPE (Flexible 100-ft Coil)</option>
+              <option value="6|pvc|4.25">6&quot; Rigid Perforated PVC (High-Volume / Driveway)</option>
+              <option value="4|dual|1.65">4&quot; Dual-Wall Smooth-Interior Corrugated (HDPE Heavy-Duty)</option>
+              <option value="0|none|0">No Pipe (Gravel-Only Aggregate Trench)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="fd-gravel">French Drain Gravel Size &amp; Density</label>
+            <select id="fd-gravel">
+              <option value="2700|55|best" selected>#57 Washed Angular Crushed Stone (3/4&quot;–1&quot; — Best Overall · 2,700 lb/yd³)</option>
+              <option value="2650|58|heavy">#3 / #4 Washed Heavy Stone (1.5&quot;–2&quot; — Max Void Space · 2,650 lb/yd³)</option>
+              <option value="2750|62|river">Washed Round River Rock (3/4&quot;–1.5&quot; — 2,750 lb/yd³)</option>
+              <option value="2850|52|pea">Pea Gravel (3/8&quot; Rounded — Warning: Not Ideal for Heavy Clay/Driveways)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="fd-use">Installation Location / Load Class</label>
+            <select id="fd-use">
+              <option value="yard" selected>Lawn / Yard Perimeter French Drain</option>
+              <option value="driveway">French Drain in Gravel Driveway (Vehicle Traffic Load)</option>
+              <option value="foundation">Exterior Basement / Foundation Footing Drain</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="fd-waste">Over-Dig / Settlement Allowance (%)</label>
+            <select id="fd-waste">
+              <option value="5">5% — Clean Mechanical Trencher Cut</option>
+              <option value="10" selected>10% — Standard Hand / Mini-Excavator Dig</option>
+              <option value="15">15% — Sandy / Collapsing Trench Walls</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="fd-tprice">Delivered Gravel Price ($ per Ton)</label>
+            <input type="number" id="fd-tprice" value="55" min="20" max="150" step="5">
+            <div class="ac-hint">2026 US avg: $35–$75/ton delivered ($25–$55 quarry pickup)</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="fd-calc-btn">Calculate Gravel &amp; Drain Materials</button>
+          <button type="button" class="ac-btn-reset" id="fd-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Washed French Drain Gravel Needed</div>
+          <div class="ac-kpi-value" id="out-tons">3.52 Tons (2.61 cu yd)</div>
+          <div class="ac-kpi-sub" id="out-sub">Net trench minus 4&quot; pipe displacement + 10% over-dig (~141 × 50 lb bags)</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-code">
+          BEST-PRACTICE PASS: #57 washed angular stone (3/4&quot;–1&quot;) locks together with ~40% void space, paired with 4&quot; rigid perforated PVC (holes pointed down at 4 &amp; 8 o'clock).
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. DIY Materials Total</div>
+            <div class="val" id="out-diy">$445</div>
+            <div class="note" id="out-diy-note">Gravel + pipe + non-woven fabric</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">2026 Pro Installed Range</div>
+            <div class="val" id="out-pro">$1,400 – $2,600</div>
+            <div class="note" id="out-pro-note">~$28–$52 / linear ft turnkey</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Complete French Drain Material &amp; Slope Takeoff</h3>
+          <div class="ac-brow"><span>Pipe Volume Subtracted (Displacement)</span><strong id="bd-disp">4.36 cu ft (0.16 cu yd saved)</strong></div>
+          <div class="ac-brow"><span>Perforated Pipe Order (incl. 10% fittings)</span><strong id="bd-pipe">5 × 10-ft PVC sticks (50 LF)</strong></div>
+          <div class="ac-brow"><span>Non-Woven Geotextile Fabric (4–6 oz)</span><strong id="bd-fabric">6 ft wide × 55 ft (330 sq ft)</strong></div>
+          <div class="ac-brow"><span>Minimum 1% Trench Slope Drop (1/8&quot;/ft)</span><strong id="bd-slope">6.3 inches over 50 ft</strong></div>
+          <div class="ac-brow"><span>Excavated Spoil Dirt (+20% Swell Haul-Off)</span><strong id="bd-spoil">3.16 cu yd (~4.2 tons)</strong></div>
+          <div class="ac-brow"><span>Topsoil Cap (If 4&quot; Sod/Grass Over Drain)</span><strong id="bd-top">0.62 cu yd (~17 cu ft)</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ac-ai-box" aria-label="Direct Answer Best Gravel for French Drain">
+    <h2>Quick Answer: What Is the Best Gravel for a French Drain?</h2>
+    <p>
+      The best gravel for a French drain is <strong>#57 washed angular crushed stone (3/4&quot; to 1&quot; clean aggregate)</strong>. Because #57 stone is crushed and washed free of stone dust ("fines"), its jagged edges interlock without shifting—even under a gravel driveway—while preserving <strong>38% to 42% open void space</strong> for rapid groundwater flow. Avoid <strong>pea gravel (3/8&quot;)</strong> in clay soils or driveways (rounded pebbles shift like marbles and hold less void space) and never use unwashed crusher run / road base, whose limestone fines turn into concrete-like mud that clogs the pipe.
+    </p>
+  </aside>
+
+  <%- adMidContent1() %>
+
+  <article class="ac-section">
+    <h2>How to Calculate Gravel for a French Drain (Exact Pipe-Displacement Formula)</h2>
+    <p>
+      Most generic gravel calculators multiply trench length × width × depth and forget that a 4-inch or 6-inch drainage pipe runs straight down the center of the trench—meaning you over-order stone and pay extra haul fees. Our calculator subtracts exact cylindrical pipe displacement before adding your over-dig allowance:
+    </p>
+    <div class="ac-formula">
+Gross Trench Vol (cu ft) = Length (ft) × (Width in ÷ 12) × (Gravel Depth in ÷ 12)
+Pipe Displacement (cu ft)= π × (Pipe Outer Radius in ÷ 12)² × Length (ft)
+Net Gravel Vol (cu ft)   = (Gross Trench Vol − Pipe Displacement) × (1 + Waste% ÷ 100)
+Cubic Yards              = Net Gravel Vol (cu ft) ÷ 27
+US Short Tons            = (Cubic Yards × 2,700 lbs/yd³ for #57 Stone) ÷ 2,000
+Burrito-Wrap Fabric (ft) = (2 × Trench Depth ft) + (2 × Trench Width ft) + 1.0 ft Overlap
+    </div>
+
+    <h3>Building a French Drain in a Gravel Driveway (Heavy Vehicle Rules)</h3>
+    <ul>
+      <li><strong>Never bury single-wall corrugated pipe under a driveway:</strong> Passenger trucks and delivery vans will crush thin corrugated tubing inside shallow trenches. Use <strong>4&quot; or 6&quot; rigid Schedule 40 perforated PVC</strong> or dual-wall smooth-interior HDPE rated for H-20 traffic loads.</li>
+      <li><strong>Use angular #57 or #4 clean stone right up to the sub-base:</strong> Angular crushed rock locks together mechanically under tire pressure so ruts do not form over the trench line, unlike rounded pea gravel or river rock.</li>
+      <li><strong>Keep at least 12 inches of compacted cover above the pipe crown:</strong> Place a 2-inch stone bedding layer underneath the pipe, surround it with #57 washed stone wrapped in <strong>6 oz non-woven needle-punched geotextile fabric</strong>, and top with 4&quot;–6&quot; of compacted driveway surface gravel.</li>
+      <li><strong>Point PVC drain holes DOWN (4 o'clock &amp; 8 o'clock):</strong> Water enters a French drain from the rising water table at the bottom of the trench—not from the top. Pointing the two rows of holes downward prevents sediment from dropping inside while allowing water to drain immediately as the trench fills.</li>
+    </ul>
+  </article>
+
+  <section class="ac-section">
+    <h2>French Drain Gravel Size Comparison &amp; Volume Chart (Per 50 &amp; 100 Linear Feet)</h2>
+    <p>
+      Comparing the most common US French drain aggregates—and exact #57 washed gravel quantities for standard trench sizes (including 4&quot; pipe displacement and 10% over-dig allowance):
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Gravel / Trench Spec</th>
+            <th>Stone Size</th>
+            <th>Void Space</th>
+            <th>50-ft Drain (cu yd)</th>
+            <th>50-ft Drain (Tons)</th>
+            <th>100-ft Drain (Tons)</th>
+            <th>Drainage Rating &amp; Best Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>#57 Washed Crushed Stone</strong> (12&quot;W × 16&quot;D)</td><td>3/4&quot; – 1&quot;</td><td>~40%</td><td>2.61 cu yd</td><td><strong>3.52 tons</strong></td><td><strong>7.05 tons</strong></td><td><strong>#1 Best Overall</strong> — yards, foundations, driveways</td></tr>
+          <tr><td>#57 Washed Stone (12&quot;W × 12&quot;D shallow)</td><td>3/4&quot; – 1&quot;</td><td>~40%</td><td>1.91 cu yd</td><td>2.58 tons</td><td>5.17 tons</td><td>Light residential swales &amp; lawn wet spots</td></tr>
+          <tr><td>#57 Washed Stone (12&quot;W × 24&quot;D deep)</td><td>3/4&quot; – 1&quot;</td><td>~40%</td><td>3.99 cu yd</td><td>5.39 tons</td><td>10.78 tons</td><td>High water table / basement perimeter drains</td></tr>
+          <tr><td>#57 Washed Stone (18&quot;W × 24&quot;D wide)</td><td>3/4&quot; – 1&quot;</td><td>~40%</td><td>6.07 cu yd</td><td>8.20 tons</td><td>16.39 tons</td><td>Commercial / gravel driveway interceptors</td></tr>
+          <tr><td>#3 / #4 Washed Heavy Stone (12&quot;W × 18&quot;D)</td><td>1.5&quot; – 2&quot;</td><td>~44%</td><td>2.95 cu yd</td><td>3.91 tons</td><td>7.82 tons</td><td>Maximum water volume, dry wells, culvert inlets</td></tr>
+          <tr><td>Washed River Rock (12&quot;W × 16&quot;D)</td><td>3/4&quot; – 1.5&quot;</td><td>~35%</td><td>2.61 cu yd</td><td>3.59 tons</td><td>7.18 tons</td><td>Exposed surface swales (good drainage, less lock)</td></tr>
+          <tr><td>Pea Gravel (12&quot;W × 16&quot;D)</td><td>3/8&quot; round</td><td>~30%</td><td>2.61 cu yd</td><td>3.72 tons</td><td>7.44 tons</td><td><strong>Caution:</strong> shifts underfoot; enters wide slits</td></tr>
+          <tr><td>Crusher Run / Limestone Screenings</td><td>3/4&quot; + dust</td><td>&lt;10%</td><td>—</td><td>Do Not Use</td><td>Do Not Use</td><td><strong>FAIL:</strong> stone fines compact solid &amp; block water</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Worked US French Drain Gravel Examples</h2>
+    <div class="ac-ex-grid">
+      <div class="ac-ex-card">
+        <h3>Example 1: 60-Foot Backyard Yard Drain (12&quot;W × 18&quot; Gravel Depth)</h3>
+        <p><strong>Volume Math:</strong> Gross gravel volume = 60 ft × 1.0 ft × 1.5 ft = 90.0 cu ft. Subtract 4&quot; perforated PVC displacement (0.087 sq ft × 60 ft = 5.24 cu ft) = 84.76 cu ft. Add 10% over-dig = <strong>93.24 cu ft = 3.45 cubic yards</strong>.</p>
+        <p><strong>Tonnage &amp; Order:</strong> At 2,700 lbs/yd³ for #57 washed angular stone, 3.45 × 2,700 ÷ 2,000 = <strong>4.66 US short tons</strong> (order 5 tons delivered from a local stone yard—far cheaper than hauling 190 fifty-pound retail bags).</p>
+        <p><strong>Fabric &amp; Slope:</strong> Order a 6-ft × 70-ft roll of 4 oz non-woven geotextile fabric to burrito-wrap the trench, and drop the trench bottom <strong>7.5 inches</strong> over 60 feet (1% slope) to a pop-up emitter.</p>
+      </div>
+      <div class="ac-ex-card">
+        <h3>Example 2: 30-Foot French Drain Across a Gravel Driveway</h3>
+        <p><strong>Heavy-Load Design:</strong> Dig a 14&quot; wide × 22&quot; deep trench across the low spot of the driveway, using <strong>4&quot; rigid Schedule 40 perforated PVC</strong> bedded on 2&quot; of #57 clean stone and covered with 14&quot; of #57 stone wrapped in 6 oz non-woven fabric, topped with 6&quot; of compacted #57/driveway stone.</p>
+        <p><strong>Material Takeoff:</strong> 30 ft × 1.17 ft × 1.33 ft = 46.7 cu ft − 2.6 cu ft pipe = 44.1 cu ft + 10% = <strong>1.80 cu yd (~2.43 tons)</strong> of #57 washed stone + three 10-ft Schedule 40 perforated PVC sticks. <strong>2026 DIY materials: ~$360</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>What is the best gravel size for a French drain?</h3>
+        <p>The best gravel size for a French drain is #57 washed angular crushed stone, measuring 3/4 inch to 1 inch in diameter. It is clean (no fine dust), locks together under weight, and leaves roughly 40% open void space so water flows rapidly to the perforated pipe.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>Can you use pea gravel for a French drain?</h3>
+        <p>You can use washed pea gravel (3/8&quot;) in small decorative swales, but drainage contractors generally advise against it for buried French drains. Rounded pea gravel shifts like marbles under foot or vehicle loads, packs tighter with less void space (~30%), and small pebbles can wedge into slotted corrugated pipe openings.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How do I calculate how much gravel I need for a French drain?</h3>
+        <p>Multiply trench length (ft) × trench width (ft) × gravel depth (ft) to get gross cubic feet, subtract the perforated pipe volume (0.087 cu ft per linear foot for 4&quot; pipe), add 10% for over-digging, and divide by 27 for cubic yards. Multiply cubic yards by 1.35 to convert #57 washed stone into US short tons.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How much gravel do I need for a 50-foot or 100-foot French drain?</h3>
+        <p>For a standard 12-inch wide trench with 16 inches of gravel depth around a 4-inch pipe (plus 10% allowance), a 50-foot French drain requires roughly 2.61 cubic yards (3.52 tons) of #57 washed stone, and a 100-foot French drain requires 5.22 cubic yards (7.05 tons).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How do you build a French drain in a gravel driveway so cars don't crush the pipe?</h3>
+        <p>Never use thin single-wall corrugated pipe under vehicle traffic. Use rigid 4&quot; or 6&quot; Schedule 40 perforated PVC (or heavy dual-wall HDPE), surround it with angular #57 washed crushed stone inside 6 oz non-woven geotextile fabric, and maintain at least 12 inches of cover above the top of the pipe.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>Should I use 4-inch corrugated pipe or rigid Schedule 40 perforated PVC?</h3>
+        <p>Rigid 4-inch perforated PVC (ASTM D2729 or Schedule 40) costs roughly $1.50 to $3.00/LF versus $0.60–$1.20/LF for corrugated tubing, but lasts 50+ years, maintains an exact 1% grade without sagging, never traps silt in interior ribs, and can be snaked or jet-cleaned if roots ever intrude.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>What slope does a French drain need to drain properly?</h3>
+        <p>A French drain needs a minimum continuous downhill slope of 1%—which equals 1/8 inch of drop per linear foot (1.25 inches per 10 feet, or 6.25 inches over 50 feet). A 1% to 2% slope moves groundwater steadily without flowing so fast that silt outruns the water.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How much does a French drain cost per linear foot in 2026 (DIY vs. installed)?</h3>
+        <p>In 2026, DIY French drain materials (#57 washed gravel at $35–$75/ton delivered, 4&quot; perforated PVC, and non-woven fabric) cost roughly $8 to $15 per linear foot (plus $200–$350/day if renting a walk-behind trencher). Hiring a licensed drainage contractor averages $25 to $55 per linear foot for exterior yard drains.</p>
+      </div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Drainage, Gravel &amp; Sitework Calculators</h2>
+    <div class="ac-related-grid">
+      <a class="ac-rel-link" href="/construction/gravel-calculator">
+        <strong>Gravel &amp; Crushed Stone Calculator</strong>
+        <span>Estimate #57 stone, pea gravel &amp; road base for full driveways and pads.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/gutter-calculator">
+        <strong>Gutter Size &amp; Downspout Calculator</strong>
+        <span>Size roof downspouts before routing solid discharge pipe next to a French drain.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/cubic-yard-calculator">
+        <strong>Cubic Yard Volume Calculator</strong>
+        <span>Calculate trench backfill, spoil dirt haul-off, and landscape bulk volumes.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/concrete-footing-calculator">
+        <strong>Concrete Footing Calculator</strong>
+        <span>Size perimeter foundation footings alongside exterior weeping tile drains.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/asphalt-calculator">
+        <strong>Asphalt Driveway Tonnage Calculator</strong>
+        <span>Estimate hot-mix asphalt paving after installing a driveway interceptor drain.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/attic-ventilation-calculator">
+        <strong>Attic Ventilation (NFA) Calculator</strong>
+        <span>Balance roof moisture control upstairs with foundation drainage downstairs.</span>
+      </a>
+    </div>
+    <p class="ac-disclaimer">
+      <strong>Drainage &amp; Utility Safety Disclaimer:</strong> Always call <strong>811 (Call Before You Dig)</strong> at least 2–3 business days before excavating any French drain trench. Never tie roof gutter downspouts directly into a perforated French drain pipe—run downspouts in a separate solid PVC pipe alongside the trench so roof surge water doesn't back-flood your foundation.
+    </p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var gravelEl = document.getElementById('fd-gravel');
+  var tpriceEl = document.getElementById('fd-tprice');
+
+  gravelEl.addEventListener('change', function () {
+    var parts = gravelEl.value.split('|');
+    tpriceEl.value = parts[1];
+    calculate();
+  });
+
+  function calculate() {
+    var len = Math.max(5, parseFloat(document.getElementById('fd-len').value) || 0);
+    var widIn = Math.max(6, parseFloat(document.getElementById('fd-wid').value) || 12);
+    var depthIn = Math.max(6, parseFloat(document.getElementById('fd-depth').value) || 16);
+    var wastePct = parseFloat(document.getElementById('fd-waste').value) || 10;
+    var tonPrice = Math.max(15, parseFloat(tpriceEl.value) || 55);
+    var useType = document.getElementById('fd-use').value;
+
+    var pipeParts = document.getElementById('fd-pipe').value.split('|');
+    var pipeDiaIn = parseFloat(pipeParts[0]) || 0;
+    var pipeKind = pipeParts[1];
+    var pipeCostLF = parseFloat(pipeParts[2]) || 0;
+
+    var gParts = gravelEl.value.split('|');
+    var densityLbYd = parseFloat(gParts[0]) || 2700;
+    var gTag = gParts[2];
+
+    var grossCuFt = len * (widIn / 12) * (depthIn / 12);
+    // Outer diameter slightly larger than nominal ID (~4.5" OD for 4" PVC, ~6.625" OD for 6")
+    var pipeOdIn = pipeDiaIn === 4 ? 4.5 : (pipeDiaIn === 6 ? 6.625 : 0);
+    var pipeRadiusFt = (pipeOdIn / 2) / 12;
+    var dispCuFt = pipeDiaIn > 0 ? (Math.PI * pipeRadiusFt * pipeRadiusFt * len) : 0;
+
+    var netCuFt = Math.max(1, (grossCuFt - dispCuFt) * (1 + wastePct / 100));
+    var cuYd = netCuFt / 27;
+    var tons = (cuYd * densityLbYd) / 2000;
+    var bags50 = Math.ceil((tons * 2000) / 50);
+
+    // Fabric burrito-wrap width: 2*depth + 2*width + 12" overlap
+    var wrapWidthFt = Math.ceil(((2 * depthIn) + (2 * widIn) + 12) / 12);
+    var fabricLenFt = Math.ceil(len * 1.10);
+    var fabricSqFt = wrapWidthFt * fabricLenFt;
+
+    // Minimum 1% slope = 0.125" per foot
+    var slopeIn = len * 0.125;
+
+    // Excavated spoil dirt (assuming +4" topsoil cap above gravel) with 20% swell
+    var totalTrenchDepthIn = depthIn + (useType === 'yard' ? 4 : 0);
+    var spoilCuYd = ((len * (widIn / 12) * (totalTrenchDepthIn / 12)) / 27) * 1.20;
+    var spoilTons = (spoilCuYd * 2700) / 2000;
+    var topCuYd = useType === 'yard' ? ((len * (widIn / 12) * (4 / 12)) / 27) : 0;
+
+    // Pipe sticks or coils
+    var pipeOrderText = 'No pipe (aggregate-only trench)';
+    var pipeMatCost = 0;
+    if (pipeDiaIn > 0) {
+      if (pipeKind === 'corrugated') {
+        var coils = Math.ceil(len / 100);
+        pipeOrderText = coils + ' × 100-ft coil(s) (' + len + ' LF needed)';
+        pipeMatCost = len * pipeCostLF;
+      } else {
+        var sticks = Math.ceil(len / 10);
+        pipeOrderText = sticks + ' × 10-ft rigid sticks (' + (sticks * 10) + ' LF)';
+        pipeMatCost = sticks * 10 * pipeCostLF;
+      }
+    }
+
+    // 2026 Costing
+    var gravelCost = tons * tonPrice;
+    var fabricCost = fabricSqFt * 0.28;
+    var fittingsCost = pipeDiaIn > 0 ? Math.max(35, len * 0.55) : 0;
+    var diyTotal = gravelCost + pipeMatCost + fabricCost + fittingsCost;
+
+    var proLowRate = useType === 'foundation' ? 45 : (useType === 'driveway' ? 35 : 26);
+    var proHighRate = useType === 'foundation' ? 85 : (useType === 'driveway' ? 65 : 50);
+    var proLow = Math.round(len * proLowRate);
+    var proHigh = Math.round(len * proHighRate);
+
+    document.getElementById('out-tons').textContent = tons.toFixed(2) + ' Tons (' + cuYd.toFixed(2) + ' cu yd)';
+    document.getElementById('out-sub').textContent =
+      'Net trench minus ' + (pipeDiaIn > 0 ? pipeDiaIn + '" pipe displacement' : '0" pipe') +
+      ' + ' + wastePct + '% over-dig (~' + bags50.toLocaleString('en-US') + ' × 50 lb bags)';
+
+    var codeEl = document.getElementById('out-code');
+    if (gTag === 'pea') {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'GRAVEL WARNING (PEA GRAVEL): Rounded 3/8" pea gravel shifts under load and has ~25% less void space than #57 stone. Switch to #57 washed angular crushed stone (3/4"–1") for long-term drainage.';
+    } else if (useType === 'driveway' && pipeKind === 'corrugated') {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'DRIVEWAY CRUSH WARNING: Single-wall corrugated pipe will collapse under vehicle tires. Switch to 4" or 6" Rigid Schedule 40 PVC or dual-wall HDPE with ≥12" cover above the pipe.';
+    } else if (useType === 'driveway') {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'DRIVEWAY LOAD PASS: Angular washed stone + rigid pipe + 6 oz non-woven geotextile prevents rutting under vehicle loads. Maintain ≥12" compacted cover above pipe crown.';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'BEST-PRACTICE PASS: Washed angular drainage stone + non-woven fabric burrito-wrap prevents clay intrusion. Set perforated PVC holes facing DOWN (4 & 8 o\'clock).';
+    }
+
+    document.getElementById('out-diy').textContent = '$' + Math.round(diyTotal).toLocaleString('en-US');
+    document.getElementById('out-diy-note').textContent =
+      '$' + Math.round(gravelCost) + ' gravel + $' + Math.round(pipeMatCost + fittingsCost) + ' pipe + $' + Math.round(fabricCost) + ' fabric';
+    document.getElementById('out-pro').textContent = '$' + proLow.toLocaleString('en-US') + ' – $' + proHigh.toLocaleString('en-US');
+    document.getElementById('out-pro-note').textContent = '~$' + proLowRate + '–$' + proHighRate + ' / linear ft turnkey';
+
+    document.getElementById('bd-disp').textContent = dispCuFt.toFixed(2) + ' cu ft (' + (dispCuFt / 27).toFixed(2) + ' cu yd saved)';
+    document.getElementById('bd-pipe').textContent = pipeOrderText;
+    document.getElementById('bd-fabric').textContent = wrapWidthFt + ' ft wide × ' + fabricLenFt + ' ft (' + fabricSqFt.toLocaleString('en-US') + ' sq ft)';
+    document.getElementById('bd-slope').textContent = slopeIn.toFixed(1) + ' inches over ' + len + ' ft';
+    document.getElementById('bd-spoil').textContent = spoilCuYd.toFixed(2) + ' cu yd (~' + spoilTons.toFixed(1) + ' tons)';
+    document.getElementById('bd-top').textContent = topCuYd > 0 ? (topCuYd.toFixed(2) + ' cu yd (~' + Math.ceil(topCuYd * 27) + ' cu ft)') : 'None (surface stone finish)';
+  }
+
+  ['fd-len', 'fd-wid', 'fd-depth', 'fd-pipe', 'fd-use', 'fd-waste', 'fd-tprice'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+
+  document.getElementById('fd-calc-btn').addEventListener('click', calculate);
+  document.getElementById('fd-reset-btn').addEventListener('click', function () {
+    document.getElementById('fd-len').value = '50';
+    document.getElementById('fd-wid').value = '12';
+    document.getElementById('fd-depth').value = '16';
+    document.getElementById('fd-pipe').value = '4|pvc|2.25';
+    document.getElementById('fd-gravel').value = '2700|55|best';
+    document.getElementById('fd-use').value = 'yard';
+    document.getElementById('fd-waste').value = '10';
+    document.getElementById('fd-tprice').value = '55';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

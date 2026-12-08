@@ -1,285 +1,506 @@
 <%- include('../../partials/header') %>
 <style>
-:root {
-      --primary: #dc2626;
-      --primary-hover: #b91c1c;
-      --primary-light: #fef2f2;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --slate-50: #f8fafc;
-      --white: #ffffff;
-      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background-color: var(--slate-50); color: var(--slate-800); line-height: 1.6; }
-    header { background: var(--white); border-bottom: 1px solid var(--slate-200); padding: 1rem 2rem; }
-    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.25rem; font-weight: 800; color: var(--slate-900); text-decoration: none; }
-    .logo span { color: var(--primary); }
-
-    .main-wrapper { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
-    .page-title-area { text-align: center; margin-bottom: 2.5rem; }
-    .page-title-area h1 { font-size: 2.25rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0.75rem; }
-    .page-title-area p { color: var(--slate-600); font-size: 1.1rem; max-width: 720px; margin: 0 auto; }
-
-    .calculator-container {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2rem;
-      background: var(--white);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-xl);
-      border: 1px solid var(--slate-200);
-      overflow: hidden;
-      margin-bottom: 3rem;
-    }
-    .form-panel { padding: 2.25rem; }
-    .results-panel {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      color: var(--white);
-      padding: 2.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .section-subtitle {
-      font-size: 0.875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      margin-bottom: 1.25rem;
-    }
-
-    .input-group { margin-bottom: 1.25rem; }
-    .input-group label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--slate-700); margin-bottom: 0.4rem; }
-    .input-wrapper { position: relative; display: flex; align-items: center; }
-    .input-prefix { position: absolute; left: 1rem; color: var(--slate-600); font-weight: 600; }
-    .input-wrapper input, .input-wrapper select {
-      width: 100%;
-      padding: 0.75rem 1rem 0.75rem 2.25rem;
-      border: 1.5px solid var(--slate-200);
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-    .input-wrapper input:focus, .input-wrapper select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1); }
-    .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-    .hero-paycheck {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 14px;
-      padding: 1.75rem;
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
-    .hero-paycheck .label { font-size: 0.85rem; color: #a7f3d0; font-weight: 700; text-transform: uppercase; }
-    .hero-paycheck .val-main { font-size: 2.75rem; font-weight: 800; color: #34d399; margin: 0.25rem 0; }
-    .hero-paycheck .val-sub { font-size: 0.95rem; color: #cbd5e1; }
-
-    .breakdown-row { display: flex; justify-content: space-between; font-size: 0.95rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-    .breakdown-row:last-child { border-bottom: none; }
-    .breakdown-row span:first-child { color: #cbd5e1; }
-    .breakdown-row span:last-child { font-weight: 700; color: #38bdf8; }
-
-    .content-article { background: var(--white); border-radius: var(--radius); padding: 2.5rem; border: 1px solid var(--slate-200); }
-    .quick-summary-box { background: var(--primary-light); border-left: 4px solid var(--primary); padding: 1.25rem 1.5rem; border-radius: 8px; margin-bottom: 2rem; }
-
-    @media (max-width: 860px) {
-      .calculator-container { grid-template-columns: 1fr; }
-      .grid-2-col { grid-template-columns: 1fr; }
-    }
-.calculator-content-body { margin-top: 2.5rem; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-.calculator-content-body h2 { font-size: 1.65rem; color: #0f172a; margin: 2rem 0 1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem; }
-.calculator-content-body h3 { font-size: 1.25rem; color: #1e293b; margin: 1.5rem 0 0.75rem; }
-.calculator-content-body p { color: #475569; font-size: 1.02rem; line-height: 1.75; margin-bottom: 1.25rem; }
-.calculator-content-body ul, .calculator-content-body ol { margin-left: 1.5rem; margin-bottom: 1.5rem; color: #475569; line-height: 1.75; }
-.calculator-content-body li { margin-bottom: 0.5rem; }
-.table-responsive { overflow-x: auto; margin: 1.5rem 0; }
-.data-table { width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
-.data-table th { background: #1e293b; color: #ffffff; padding: 12px 16px; text-align: left; font-size: 0.9rem; }
-.data-table td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; color: #334155; font-size: 0.92rem; }
-.data-table tr:nth-child(even) td { background: #f8fafc; }
-.quick-answer-card { background: #f0fdf4; border-left: 4px solid #10b981; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
-.quick-answer-card h2 { font-size: 1.35rem; color: #065f46; margin: 0 0 0.5rem; border: none; padding: 0; }
-.quick-answer-card p { color: #047857; margin: 0; }
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-notice { margin-top: 0.9rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 8px; padding: 0.85rem 1.05rem; font-size: 0.9rem; color: #14532d; line-height: 1.55; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-tabs { display: flex; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+  .ac-tab { flex: 1; padding: 0.9rem 0.75rem; border: none; border-bottom: 3px solid transparent; background: transparent; font-size: 0.92rem; font-weight: 700; color: #475569; cursor: pointer; }
+  .ac-tab.active { background: #fff; color: #1d4ed8; border-bottom-color: #1d4ed8; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-mode-panel { display: none; }
+  .ac-mode-panel.active { display: block; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .val.pos { color: #047857; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-brow .neg { color: #b91c1c; }
+  .ac-brow .zero { color: #047857; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
 </style>
 
-<main class="main-wrapper">
-<div class="page-title-area">
-      <h1>Texas Paycheck Calculator (2026)</h1>
-      <p>Calculate your net take-home pay in Texas with 0% state income tax. Model federal income tax withholding, Social Security, and Medicare deductions.</p>
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/ohio/">State Payroll Calculators</a> &rsaquo; <span>Texas Paycheck Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Texas Paycheck Calculator (2026 Take-Home Pay — 0% State Tax)</h1>
+    <p class="ac-lead">
+      Calculate your exact 2026 Texas salary or hourly take-home pay after 2026 Federal income tax brackets, Social Security (6.2% up to the $184,500 SSA cap), Medicare (1.45% + 0.9% Additional Medicare over $200k), pre-tax 401(k), HSA, and health insurance deductions—with $0 Texas state and $0 local city income tax.
+    </p>
+    <div class="ac-notice">
+      <strong>2026 Texas Tax Advantage:</strong> Texas Constitution Article VIII, Section 24-a constitutionally prohibits a personal state income tax, and no Texas city (Austin, Houston, Dallas, San Antonio, Fort Worth) levies a local wage tax. Only Federal income tax and FICA apply to Texas paychecks.
+    </div>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Texas Paycheck Calculator">
+    <div class="ac-tabs" role="tablist">
+      <button type="button" class="ac-tab active" data-mode="salary" role="tab" aria-selected="true">Annual Salary</button>
+      <button type="button" class="ac-tab" data-mode="hourly" role="tab" aria-selected="false">Hourly Wage + Overtime</button>
     </div>
 
-    <div class="calculator-container">
-      <div class="form-panel">
-        <div class="section-subtitle">1. Salary & Pay Schedule</div>
-        
-        <div class="grid-2-col">
-          <div class="input-group">
-            <label for="grossSalary">Gross Annual Pay</label>
-            <div class="input-wrapper">
-              <span class="input-prefix">$</span>
-              <input type="number" id="grossSalary" value="75000" step="1000">
-            </div>
-          </div>
-          <div class="input-group">
-            <label for="payFrequency">Pay Frequency</label>
-            <div class="input-wrapper" style="padding-left: 0;">
-              <select id="payFrequency" style="padding-left: 1rem;">
-                <option value="26" selected>Bi-Weekly (26 Pays/Yr)</option>
-                <option value="52">Weekly (52 Pays/Yr)</option>
-                <option value="24">Semi-Monthly (24 Pays/Yr)</option>
-                <option value="12">Monthly (12 Pays/Yr)</option>
-              </select>
-            </div>
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-mode-panel active" id="panel-salary">
+          <div class="ac-field">
+            <label for="tx-salary">Annual Gross Salary ($ USD)</label>
+            <input type="number" id="tx-salary" value="85000" min="10000" max="5000000" step="1000">
+            <div class="ac-hint">2026 Dallas/Austin/Houston mid-career benchmark: $75k–$115k</div>
           </div>
         </div>
 
-        <div class="section-subtitle" style="margin-top: 1.75rem;">2. Tax Filing Status</div>
+        <div class="ac-mode-panel" id="panel-hourly">
+          <div class="ac-form-row">
+            <div class="ac-field">
+              <label for="tx-rate">Hourly Rate ($/hr)</label>
+              <input type="number" id="tx-rate" value="32.00" min="7.25" max="500" step="0.50">
+            </div>
+            <div class="ac-field">
+              <label for="tx-reg">Regular Hours / Week</label>
+              <input type="number" id="tx-reg" value="40" min="1" max="40" step="0.5">
+            </div>
+          </div>
+          <div class="ac-field">
+            <label for="tx-ot">Overtime Hours / Week (1.5× FLSA)</label>
+            <input type="number" id="tx-ot" value="4" min="0" max="60" step="0.5">
+          </div>
+        </div>
 
-        <div class="input-group">
-          <label for="filingStatu">Federal Filing Status</label>
-          <div class="input-wrapper" style="padding-left: 0;">
-            <select id="filingStatu" style="padding-left: 1rem;">
-              <option value="single" selected>Single Filer</option>
-              <option value="married">Married Filing Jointly</option>
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="tx-freq">Pay Frequency</label>
+            <select id="tx-freq">
+              <option value="52">Weekly (52/yr)</option>
+              <option value="26" selected>Bi-Weekly (26/yr)</option>
+              <option value="24">Semi-Monthly (24/yr)</option>
+              <option value="12">Monthly (12/yr)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="tx-filing">Federal Filing Status</label>
+            <select id="tx-filing">
+              <option value="single" selected>Single ($16,100 Std. Ded.)</option>
+              <option value="mfj">Married Filing Jointly ($32,200)</option>
+              <option value="hoh">Head of Household ($24,150)</option>
             </select>
           </div>
         </div>
 
-        <div class="input-group" style="margin-top: 1rem;">
-          <div style="background: var(--primary-light); padding: 1rem; border-radius: 8px; border: 1px solid #fecaca; display: flex; align-items: center; gap: 0.75rem;">
-            <span style="font-size: 1.25rem;">⭐</span>
-            <div style="font-size: 0.85rem; color: #991b1b;">
-              <strong>Texas State Income Tax: 0.00%</strong><br>
-              The state of Texas does not withhold any state or municipal income taxes from your wages!
-            </div>
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="tx-401k">Pre-Tax 401(k) Contribution (%)</label>
+            <input type="number" id="tx-401k" value="6" min="0" max="50" step="1">
+            <div class="ac-hint">Reduces Federal income tax (2026 cap: $24,500)</div>
           </div>
+          <div class="ac-field">
+            <label for="tx-health">Pre-Tax Health / HSA ($ per check)</label>
+            <input type="number" id="tx-health" value="95" min="0" max="2500" step="5">
+            <div class="ac-hint">Section 125 deductions reduce both Federal &amp; FICA</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" id="tx-calc-btn" class="ac-btn-primary">Calculate Texas Paycheck</button>
+          <button type="button" id="tx-reset-btn" class="ac-btn-reset">Reset Defaults</button>
         </div>
       </div>
 
-      <div class="results-panel">
-        <div>
-          <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1.25rem;">Take-Home Paycheck</h3>
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label" id="out-period-lbl">Estimated Bi-Weekly Net Take-Home Pay</div>
+          <div class="ac-kpi-value" id="out-net-pay">$2,367.42</div>
+          <div class="ac-kpi-sub" id="out-net-sub">Gross: $3,269.23 | Effective Tax Rate: 18.7%</div>
+        </div>
 
-          <div class="hero-paycheck">
-            <div class="label">Net Pay Per Check</div>
-            <div class="val-main" id="netPaycheckDisplay">$2,267</div>
-            <div class="val-sub" id="netAnnualDisplay">$58,940 / year net take-home</div>
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Annual Net Take-Home</div>
+            <div class="val pos" id="out-ann-net">$61,553</div>
+            <div class="note" id="out-monthly-net">~$5,129 / month avg</div>
           </div>
-
-          <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1.25rem;">
-            <div class="breakdown-row">
-              <span>Gross Paycheck:</span>
-              <span id="grossCheckDisplay">$2,885</span>
-            </div>
-            <div class="breakdown-row">
-              <span>Federal Income Tax:</span>
-              <span id="fedTaxDisplay" style="color: #fca5a5;">&ndash;$397</span>
-            </div>
-            <div class="breakdown-row">
-              <span>Social Security (6.2%):</span>
-              <span id="ssTaxDisplay" style="color: #fca5a5;">&ndash;$179</span>
-            </div>
-            <div class="breakdown-row">
-              <span>Medicare (1.45%):</span>
-              <span id="medTaxDisplay" style="color: #fca5a5;">&ndash;$42</span>
-            </div>
-            <div class="breakdown-row">
-              <span>Texas State Income Tax:</span>
-              <span style="color: #34d399;">$0.00 (0%)</span>
-            </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Texas State &amp; Local Tax</div>
+            <div class="val pos">$0.00</div>
+            <div class="note" id="out-ca-save">Saves ~$4,100/yr vs. California</div>
           </div>
         </div>
 
-        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
-          <div style="font-size: 0.85rem; color: #94a3b8;">Total Deductions Rate:</div>
-          <div style="font-size: 1.35rem; font-weight: 800; color: #38bdf8;" id="effectiveTaxRate">21.4% Withheld</div>
+        <div class="ac-breakdown">
+          <h3 id="bd-title">Bi-Weekly Paycheck Breakdown (2026)</h3>
+          <div class="ac-brow"><span>Gross Pay</span><strong id="bd-gross">$3,269.23</strong></div>
+          <div class="ac-brow"><span>Pre-Tax 401(k) + Section 125 Health/HSA</span><strong class="neg" id="bd-pretax">-$291.15</strong></div>
+          <div class="ac-brow"><span>Federal Income Tax (2026 IRS Brackets)</span><strong class="neg" id="bd-fed">-$367.85</strong></div>
+          <div class="ac-brow"><span>Social Security (6.2% up to $184,500)</span><strong class="neg" id="bd-ss">-$196.80</strong></div>
+          <div class="ac-brow"><span>Medicare (1.45% + 0.9% &gt; $200k)</span><strong class="neg" id="bd-med">-$46.01</strong></div>
+          <div class="ac-brow"><span>Texas State &amp; Municipal Income Tax</span><strong class="zero">$0.00</strong></div>
+          <div class="ac-brow"><strong>Estimated Net Take-Home Pay</strong><strong id="bd-net">$2,367.42</strong></div>
         </div>
       </div>
     </div>
+  </section>
 
-    
+  <%- adMidContent1() %>
 
+  <section class="ac-section">
+    <h2>How 2026 Texas Paychecks Are Calculated (Formulas &amp; IRS Rules)</h2>
+    <p>
+      Because Texas imposes <strong>0% state income tax</strong> and <strong>0% local municipal wage tax</strong>, calculating a Texas paycheck depends strictly on your 2026 Federal income tax bracket, FICA payroll taxes, and pre-tax workplace benefits.
+    </p>
+    <div class="ac-formula">
+Annual Gross ($)        = Salary   OR   [(Reg Hours × Rate) + (OT Hours × Rate × 1.5)] × 52
+Paycheck Gross ($)      = Annual Gross ÷ Pay Periods (52, 26, 24, or 12)
 
-<article class="calculator-content-body">
-  <div class="quick-answer-card">
-    <h2>Texas Take-Home Pay Explained (0% State Personal Income Tax)</h2>
-    <p>Texas is one of only nine US states with no personal state income tax. When working in Texas, your paycheck deductions consist exclusively of federal income tax withholding, Social Security (6.2%), and Medicare (1.45%).</p>
-  </div>
-  <h2>Texas vs. High-Tax States: Take-Home Pay Comparison</h2>
-  <div class="table-responsive">
-    <table class="data-table">
-      <thead><tr><th>State</th><th>Gross Salary</th><th>State Tax Paid</th><th>Estimated Annual Net Pay</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Texas</strong></td><td>$75,000</td><td><strong>$0 (0%)</strong></td><td><strong>$60,450</strong></td></tr>
-        <tr><td>Ohio</td><td>$75,000</td><td>$1,780 (2.75%)</td><td>$58,670</td></tr>
-        <tr><td>California</td><td>$75,000</td><td>$3,920 (5.2%)</td><td>$56,530</td></tr>
-        <tr><td>New York</td><td>$75,000</td><td>$3,850 (5.1%)</td><td>$56,600</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h2>How to Maximize Your Texas Take-Home Pay</h2>
-  <p>Because Texas levies zero state income tax, the primary levers to optimize your net earnings involve federal tax deductions:</p>
-  <ul>
-    <li><strong>Traditional 401(k) / 403(b):</strong> Contributions reduce your taxable gross before federal income tax is calculated.</li>
-    <li><strong>Health Savings Account (HSA):</strong> Triple tax-advantaged contributions lower both federal income tax and FICA taxes.</li>
-    <li><strong>Accurate Form W-4:</strong> Ensure your allowances, dependents, and other withholding adjustments match your annual tax return filing status.</li>
-  </ul>
-</article>
+Federal Taxable ($)     = max(0, Annual Gross − Annual 401(k) − Annual Sec. 125 − 2026 Std. Deduction)
+  • 2026 Standard Deduction: $16,100 (Single) | $32,200 (MFJ) | $24,150 (HOH)
 
+FICA Wages ($)          = max(0, Annual Gross − Annual Section 125 Health/HSA)
+Social Security (2026)  = min(FICA Wages, $184,500) × 0.062   (Max $11,439.00/yr)
+Medicare                = (FICA Wages × 0.0145) + max(0, FICA Wages − $200,000) × 0.009
+Texas State / City Tax  = $0.00
+    </div>
+    <h3>Practical Texas Relocation &amp; Payroll Realities</h3>
+    <ul>
+      <li><strong>2026 Social Security Wage Cap ($184,500):</strong> High earners in Austin, Dallas, and Houston stop paying the 6.2% Social Security tax once year-to-date FICA wages hit <strong>$184,500</strong> in 2026, boosting late-year paychecks by up to 6.2%.</li>
+      <li><strong>Offsetting Texas Property &amp; Sales Taxes:</strong> While paychecks carry zero state income tax, Texas funds schools and counties primarily through higher property taxes (typically 1.6%–2.4% of assessed home value, softened by the Texas homestead exemption) and up to 8.25% combined state/local sales tax.</li>
+      <li><strong>401(k) vs. Health/HSA FICA Treatment:</strong> Traditional 401(k) deferrals reduce Federal income tax but remain subject to the 7.65% FICA payroll tax. Employer Section 125 health premiums and payroll HSA contributions reduce <em>both</em> Federal income tax and FICA.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>2026 Texas Take-Home Pay Reference Table (Single Filer, 0% Pre-Tax Deductions)</h2>
+    <p>
+      Exact 2026 annual and bi-weekly take-home pay for Single filers in Texas (using the verified 2026 IRS $16,100 standard deduction and $184,500 Social Security cap), alongside estimated annual state-tax savings versus California:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Annual Salary</th>
+            <th>2026 Federal Tax</th>
+            <th>2026 FICA Tax</th>
+            <th>Texas State Tax</th>
+            <th>Annual Net Pay</th>
+            <th>Bi-Weekly Net (26/yr)</th>
+            <th>Est. Effective Tax</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>$40,000</strong></td><td>$2,620</td><td>$3,060</td><td>$0</td><td><strong>$34,320</strong></td><td>$1,320.00</td><td>14.2%</td></tr>
+          <tr><td><strong>$55,000</strong></td><td>$4,420</td><td>$4,208</td><td>$0</td><td><strong>$46,373</strong></td><td>$1,783.56</td><td>15.7%</td></tr>
+          <tr><td><strong>$70,000</strong></td><td>$6,570</td><td>$5,355</td><td>$0</td><td><strong>$58,075</strong></td><td>$2,233.65</td><td>17.0%</td></tr>
+          <tr><td><strong>$85,000</strong></td><td>$9,870</td><td>$6,503</td><td>$0</td><td><strong>$68,628</strong></td><td>$2,639.52</td><td>19.3%</td></tr>
+          <tr><td><strong>$100,000</strong></td><td>$13,170</td><td>$7,650</td><td>$0</td><td><strong>$79,180</strong></td><td>$3,045.38</td><td>20.8%</td></tr>
+          <tr><td><strong>$125,000</strong></td><td>$18,734</td><td>$9,563</td><td>$0</td><td><strong>$96,704</strong></td><td>$3,719.37</td><td>22.6%</td></tr>
+          <tr><td><strong>$150,000</strong></td><td>$24,734</td><td>$11,475</td><td>$0</td><td><strong>$113,791</strong></td><td>$4,376.58</td><td>24.1%</td></tr>
+          <tr><td><strong>$185,000</strong></td><td>$33,134</td><td>$14,122</td><td>$0</td><td><strong>$137,745</strong></td><td>$5,297.87</td><td>25.5%</td></tr>
+          <tr><td><strong>$220,000</strong></td><td>$41,708</td><td>$14,809</td><td>$0</td><td><strong>$163,483</strong></td><td>$6,287.81</td><td>25.7%</td></tr>
+          <tr><td><strong>$250,000</strong></td><td>$51,308</td><td>$15,514</td><td>$0</td><td><strong>$183,178</strong></td><td>$7,045.31</td><td>26.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked 2026 Texas Paycheck Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: Austin Software Analyst ($85,000 Salary, Bi-Weekly)</h3>
+        <p>
+          A Single salaried employee in Austin earns <strong>$85,000/yr</strong>, contributes <strong>6% to a traditional 401(k)</strong> ($5,100/yr), and pays <strong>$95 per bi-weekly paycheck</strong> ($2,470/yr) for pre-tax health &amp; dental insurance.
+        </p>
+        <ul>
+          <li><strong>Bi-Weekly Gross:</strong> $85,000 ÷ 26 = <strong>$3,269.23</strong></li>
+          <li><strong>Federal Taxable Income:</strong> $85,000 − $5,100 − $2,470 − $16,100 = <strong>$61,330</strong> → ~$8,205/yr ($315.56/check)</li>
+          <li><strong>FICA (on $82,530 FICA wages):</strong> $6,313.55/yr (<strong>$242.83/check</strong>)</li>
+          <li><strong>Texas State &amp; Austin City Tax:</strong> <strong>$0.00</strong></li>
+          <li><strong>Bi-Weekly Net Take-Home:</strong> <strong>~$2,419.69</strong> (~$62,912/yr net)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: Houston Industrial Technician ($32/hr + 4 OT hrs/wk)</h3>
+        <p>
+          A Married Filing Jointly technician in Houston works 40 regular hours ($32/hr) plus 4 overtime hours ($48/hr) every week, paid weekly, with $110/week family health insurance and 4% 401(k).
+        </p>
+        <ul>
+          <li><strong>Weekly Gross:</strong> (40 × $32) + (4 × $48) = <strong>$1,472.00</strong> ($76,544/yr)</li>
+          <li><strong>Pre-Tax Deductions:</strong> $58.88 401(k) + $110.00 Health = <strong>$168.88/wk</strong></li>
+          <li><strong>Federal Tax (MFJ, $32,200 std. deduction):</strong> <strong>~$75.95/wk</strong></li>
+          <li><strong>FICA (7.65% on $1,362):</strong> <strong>$104.19/wk</strong> | <strong>Texas Tax: $0.00</strong></li>
+          <li><strong>Weekly Net Take-Home:</strong> <strong>~$1,122.98/wk</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Texas Paychecks in 2026</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. Does Texas have any state or city income tax in 2026?</h3>
+        <p>No. Texas is one of nine US states with zero personal state income tax, protected by Article VIII, Section 24-a of the Texas Constitution. No Texas city or county levies a local payroll or wage income tax either.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. What taxes ARE taken out of a Texas paycheck?</h3>
+        <p>Every Texas W-2 paycheck has three mandatory federal withholdings: Federal income tax (based on your IRS Form W-4 and 2026 brackets), Social Security tax (6.2% on wages up to $184,500 in 2026), and Medicare tax (1.45%, plus 0.9% Additional Medicare tax over $200,000 for Single filers).</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How much is $100,000 a year after taxes in Texas in 2026?</h3>
+        <p>For a Single filer with the 2026 standard deduction ($16,100) and no pre-tax retirement or insurance deductions, $100,000/year yields roughly <strong>$79,180 in annual net pay</strong>—about <strong>$3,045 bi-weekly</strong> or <strong>$6,598 per month</strong>.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. If I work remotely in Texas for a California or New York company, do I owe their state tax?</h3>
+        <p>Generally, if you live and physically perform 100% of your work in Texas, California does not tax your W-2 wages. However, New York applies a strict "convenience of the employer" rule that can tax remote workers assigned to a New York office unless they meet bona fide home-office criteria—confirm with a CPA before relocating.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. How does Texas overtime pay work for hourly workers?</h3>
+        <p>Texas follows federal FLSA rules strictly: non-exempt hourly workers earn 1.5× their regular rate for hours actually worked beyond 40 in a seven-day workweek, with no daily 8-hour overtime trigger.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Calculations use 2026 IRS federal income tax brackets, the $16,100/$32,200/$24,150 standard deductions, and the 2026 SSA $184,500 wage base for educational budgeting. Actual paystubs vary by W-4 Step 2–4 adjustments and employer benefit elections.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related State Paycheck &amp; Texas Real Estate Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/real-estate/closing-cost-calculator-texas">
+        <strong>Texas Closing Cost Calculator</strong>
+        <span>Estimate Texas title insurance tiers and $0 transfer tax closing fees.</span>
+      </a>
+      <a class="ac-rel-link" href="/florida/paycheck-calculator">
+        <strong>Florida Paycheck Calculator (0% Tax)</strong>
+        <span>Compare Texas take-home pay side by side with 0% state-tax Florida.</span>
+      </a>
+      <a class="ac-rel-link" href="/california/paycheck-calculator">
+        <strong>California Paycheck Calculator</strong>
+        <span>See how much net income you save moving from California to Texas.</span>
+      </a>
+      <a class="ac-rel-link" href="/new-york/paycheck-calculator">
+        <strong>New York Paycheck Calculator</strong>
+        <span>Compare Texas take-home pay against NY state and NYC local taxes.</span>
+      </a>
+      <a class="ac-rel-link" href="/ohio/hourly-paycheck-calculator">
+        <strong>Ohio Hourly Paycheck Calculator</strong>
+        <span>Calculate 2026 Ohio HB 96 flat 2.75% state + city paycheck taxes.</span>
+      </a>
+      <a class="ac-rel-link" href="/real-estate/property-tax-calculator">
+        <strong>US Property Tax Calculator</strong>
+        <span>Factor Texas county/school property taxes into your housing budget.</span>
+      </a>
+    </nav>
+  </section>
 </main>
 
 <script>
-function calculateTexasPaycheck() {
-      const gross = parseFloat(document.getElementById('grossSalary').value) || 0;
-      const freq = parseFloat(document.getElementById('payFrequency').value) || 26;
-      const filing = document.getElementById('filingStatus').value;
+(function () {
+  var mode = 'salary';
+  var FED_2026 = {
+    single: {
+      std: 16100,
+      brackets: [
+        [12400, 0.10], [50400, 0.12], [105700, 0.22],
+        [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
+      ]
+    },
+    mfj: {
+      std: 32200,
+      brackets: [
+        [24800, 0.10], [100800, 0.12], [211400, 0.22],
+        [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]
+      ]
+    },
+    hoh: {
+      std: 24150,
+      brackets: [
+        [17700, 0.10], [67450, 0.12], [105700, 0.22],
+        [201775, 0.24], [256200, 0.32], [640600, 0.35], [Infinity, 0.37]
+      ]
+    }
+  };
 
-      const grossPerCheck = gross / freq;
-      const ssPerCheck = grossPerCheck * 0.062;
-      const medPerCheck = grossPerCheck * 0.0145;
+  function calcFed(taxableBase, filing) {
+    var cfg = FED_2026[filing] || FED_2026.single;
+    var rem = Math.max(0, taxableBase - cfg.std);
+    var tax = 0, prev = 0;
+    for (var i = 0; i < cfg.brackets.length; i++) {
+      var cap = cfg.brackets[i][0], r = cfg.brackets[i][1];
+      if (rem <= prev) break;
+      tax += (Math.min(rem, cap) - prev) * r;
+      prev = cap;
+    }
+    return tax;
+  }
 
-      // 2026 simplified federal bracket approximation
-      const stdDeduction = (filing === 'single') ? 14600 : 29200;
-      const taxableFed = Math.max(0, gross - stdDeduction);
-      
-      let fedTaxAnnual = 0;
-      if (filing === 'single') {
-        if (taxableFed > 100525) fedTaxAnnual = 16290 + (taxableFed - 100525) * 0.24;
-        else if (taxableFed > 47150) fedTaxAnnual = 5426 + (taxableFed - 47150) * 0.22;
-        else if (taxableFed > 11600) fedTaxAnnual = 1160 + (taxableFed - 11600) * 0.12;
-        else fedTaxAnnual = taxableFed * 0.10;
-      } else {
-        if (taxableFed > 201050) fedTaxAnnual = 32580 + (taxableFed - 201050) * 0.24;
-        else if (taxableFed > 94300) fedTaxAnnual = 10852 + (taxableFed - 94300) * 0.22;
-        else if (taxableFed > 23200) fedTaxAnnual = 2320 + (taxableFed - 23200) * 0.12;
-        else fedTaxAnnual = taxableFed * 0.10;
-      }
+  function fmt(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
 
-      const fedPerCheck = fedTaxAnnual / freq;
-      const netCheck = grossPerCheck - fedPerCheck - ssPerCheck - medPerCheck;
-      const netAnnual = netCheck * freq;
-      const effRate = gross > 0 ? ((gross - netAnnual) / gross) * 100 : 0;
+  var tabs = document.querySelectorAll('.ac-tab');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      mode = t.getAttribute('data-mode');
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-selected', String(on));
+      });
+      document.getElementById('panel-salary').classList.toggle('active', mode === 'salary');
+      document.getElementById('panel-hourly').classList.toggle('active', mode === 'hourly');
+      calculate();
+    });
+  });
 
-      document.getElementById('netPaycheckDisplay').innerText = '$' + Math.round(netCheck).toLocaleString();
-      document.getElementById('netAnnualDisplay').innerText = '$' + Math.round(netAnnual).toLocaleString() + ' / year net take-home';
-      document.getElementById('grossCheckDisplay').innerText = '$' + Math.round(grossPerCheck).toLocaleString();
-      document.getElementById('fedTaxDisplay').innerText = '&ndash;$' + Math.round(fedPerCheck).toLocaleString();
-      document.getElementById('ssTaxDisplay').innerText = '&ndash;$' + Math.round(ssPerCheck).toLocaleString();
-      document.getElementById('medTaxDisplay').innerText = '&ndash;$' + Math.round(medPerCheck).toLocaleString();
-      document.getElementById('effectiveTaxRate').innerText = effRate.toFixed(1) + '% Withheld';
+  function calculate() {
+    var annualGross = 0;
+    if (mode === 'salary') {
+      annualGross = Math.max(0, parseFloat(document.getElementById('tx-salary').value) || 0);
+    } else {
+      var rate = Math.max(0, parseFloat(document.getElementById('tx-rate').value) || 0);
+      var reg = Math.max(0, parseFloat(document.getElementById('tx-reg').value) || 0);
+      var ot = Math.max(0, parseFloat(document.getElementById('tx-ot').value) || 0);
+      annualGross = ((reg * rate) + (ot * rate * 1.5)) * 52;
     }
 
-    document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calculateTexasPaycheck));
-    calculateTexasPaycheck();
+    var freq = parseInt(document.getElementById('tx-freq').value, 10) || 26;
+    var filing = document.getElementById('tx-filing').value;
+    var k401Pct = Math.max(0, Math.min(50, parseFloat(document.getElementById('tx-401k').value) || 0)) / 100;
+    var healthCheck = Math.max(0, parseFloat(document.getElementById('tx-health').value) || 0);
+
+    var checkGross = annualGross / freq;
+    var annual401k = Math.min(24500, annualGross * k401Pct);
+    var annualHealth = healthCheck * freq;
+
+    var annualFedWages = Math.max(0, annualGross - annual401k - annualHealth);
+    var annualFicaWages = Math.max(0, annualGross - annualHealth);
+
+    var annualFed = calcFed(annualFedWages, filing);
+    var annualSS = Math.min(annualFicaWages, 184500) * 0.062;
+    var addMedCap = filing === 'mfj' ? 250000 : 200000;
+    var annualMed = (annualFicaWages * 0.0145) + Math.max(0, annualFicaWages - addMedCap) * 0.009;
+
+    var checkPreTax = (annual401k / freq) + healthCheck;
+    var checkFed = annualFed / freq;
+    var checkSS = annualSS / freq;
+    var checkMed = annualMed / freq;
+    var checkNet = Math.max(0, checkGross - checkPreTax - checkFed - checkSS - checkMed);
+    var annualNet = checkNet * freq;
+    var effTax = annualGross > 0 ? ((annualFed + annualSS + annualMed) / annualGross) * 100 : 0;
+    var approxCaSave = Math.round(Math.max(0, annualFedWages - 5700) * (annualFedWages > 75000 ? 0.068 : 0.04));
+
+    var pLabel = freq === 52 ? 'Weekly' : freq === 26 ? 'Bi-Weekly' : freq === 24 ? 'Semi-Monthly' : 'Monthly';
+    document.getElementById('out-period-lbl').textContent = 'Estimated ' + pLabel + ' Net Take-Home Pay';
+    document.getElementById('out-net-pay').textContent = fmt(checkNet);
+    document.getElementById('out-net-sub').textContent = 'Gross: ' + fmt(checkGross) + ' | Effective Tax Rate: ' + effTax.toFixed(1) + '%';
+    document.getElementById('out-ann-net').textContent = '$' + Math.round(annualNet).toLocaleString('en-US');
+    document.getElementById('out-monthly-net').textContent = '~$' + Math.round(annualNet / 12).toLocaleString('en-US') + ' / month avg';
+    document.getElementById('out-ca-save').textContent = 'Saves ~$' + approxCaSave.toLocaleString('en-US') + '/yr vs. California';
+
+    document.getElementById('bd-title').textContent = pLabel + ' Paycheck Breakdown (2026)';
+    document.getElementById('bd-gross').textContent = fmt(checkGross);
+    document.getElementById('bd-pretax').textContent = '-' + fmt(checkPreTax);
+    document.getElementById('bd-fed').textContent = '-' + fmt(checkFed);
+    document.getElementById('bd-ss').textContent = '-' + fmt(checkSS);
+    document.getElementById('bd-med').textContent = '-' + fmt(checkMed);
+    document.getElementById('bd-net').textContent = fmt(checkNet);
+  }
+
+  ['tx-salary', 'tx-rate', 'tx-reg', 'tx-ot', 'tx-freq', 'tx-filing', 'tx-401k', 'tx-health'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('tx-calc-btn').addEventListener('click', calculate);
+  document.getElementById('tx-reset-btn').addEventListener('click', function () {
+    document.getElementById('tx-salary').value = '85000';
+    document.getElementById('tx-rate').value = '32.00';
+    document.getElementById('tx-reg').value = '40';
+    document.getElementById('tx-ot').value = '4';
+    document.getElementById('tx-freq').value = '26';
+    document.getElementById('tx-filing').value = 'single';
+    document.getElementById('tx-401k').value = '6';
+    document.getElementById('tx-health').value = '95';
+    mode = 'salary';
+    tabs.forEach(function (x) {
+      var on = x.getAttribute('data-mode') === 'salary';
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-selected', String(on));
+    });
+    document.getElementById('panel-salary').classList.add('active');
+    document.getElementById('panel-hourly').classList.remove('active');
+    calculate();
+  });
+
+  calculate();
+})();
 </script>
+
 <%- include('../../partials/footer') %>

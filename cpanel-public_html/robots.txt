@@ -1,0 +1,18 @@
+# AmericaCalculator.com robots.txt
+# Off-niche and legacy academic routes use X-Robots-Tag + meta robots "noindex, nofollow"
+# so search engines can crawl and cleanly deindex them without "Indexed, though blocked" warnings.
+
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /src/
+Disallow: /views/
+Disallow: /.agent/
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://americacalculator.com/sitemap.xml

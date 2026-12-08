@@ -1,0 +1,460 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.05rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-code-bar { padding: 0.72rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+  .ac-code-pass { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .ac-code-warn { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.24rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Hardie Plank Siding Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Hardie Plank Siding Calculator — 12-ft Planks, Exposure, Weight &amp; 2026 ColorPlus Cost</h1>
+    <p class="ac-lead">
+      Calculate exact 12-foot James Hardie HardiePlank&reg; fiber cement lap siding boards (8.25&quot;, 7.25&quot;, 6.25&quot;, and 5.25&quot; widths with mandatory 1-1/4&quot; headlap), delivery weight, HardieTrim&reg; sticks, 6d corrosion-resistant siding nails, ASTM C920 caulk, and 2026 Primed vs. ColorPlus&reg; budgets.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Hardie Plank Fiber Cement Siding Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="hp-perim">Total Exterior Wall Perimeter (feet)</label>
+            <input type="number" id="hp-perim" value="160" min="20" max="1500" step="2">
+            <div class="ac-hint">Total linear feet around building footprint</div>
+          </div>
+          <div class="ac-field">
+            <label for="hp-height">Average Wall Height (feet)</label>
+            <input type="number" id="hp-height" value="9" min="4" max="35" step="0.5">
+            <div class="ac-hint">1-story: 8–10 ft · 2-story: 18–20 ft</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="hp-gable">Total Gable End Area (sq ft)</label>
+            <input type="number" id="hp-gable" value="240" min="0" max="5000" step="10">
+            <div class="ac-hint">Triangle area = (Base × Peak Height) ÷ 2</div>
+          </div>
+          <div class="ac-field">
+            <label for="hp-openings">Windows &amp; Doors Deduction (sq ft)</label>
+            <input type="number" id="hp-openings" value="220" min="0" max="3000" step="10">
+            <div class="ac-hint">Only deduct openings larger than 10 sq ft</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="hp-width">HardiePlank&reg; Width &amp; Reveal (12-ft Board)</label>
+            <select id="hp-width">
+              <option value="7.0|8.25|12.00|16.50" selected>8.25&quot; Plank → 7.0&quot; Exposure (7.0 sq ft/plank — Most Popular)</option>
+              <option value="6.0|7.25|11.00|15.25">7.25&quot; Plank → 6.0&quot; Exposure (6.0 sq ft/plank — Traditional)</option>
+              <option value="5.0|6.25|10.00|14.00">6.25&quot; Plank → 5.0&quot; Exposure (5.0 sq ft/plank — Historic/Craftsman)</option>
+              <option value="4.0|5.25|9.00|12.75">5.25&quot; Plank → 4.0&quot; Exposure (4.0 sq ft/plank — Narrow Clapboard)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="hp-finish">Factory Finish Option (2026 Pricing)</label>
+            <select id="hp-finish">
+              <option value="primed">Primed (Ready-to-Paint On-Site — Lower Material Cost)</option>
+              <option value="colorplus" selected>ColorPlus&reg; Technology (Baked Finish + 15-Yr Warranty)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="hp-zone">HardieZone&reg; Climate Specification</label>
+            <select id="hp-zone">
+              <option value="HZ5" selected>HZ5&reg; — Freezing / Snow &amp; Freeze-Thaw (Northern &amp; Midwest US)</option>
+              <option value="HZ10">HZ10&reg; — High Heat, Humidity &amp; Coastal (Southern &amp; Gulf US)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="hp-waste">Cutting &amp; Breakage Waste Factor</label>
+            <select id="hp-waste">
+              <option value="10" selected>10% — Standard Rectangular Home</option>
+              <option value="12">12% — Multiple Gables &amp; Roof Intersections</option>
+              <option value="15">15% — Cut-Up Walls, Dormers &amp; First-Time DIY</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="hp-pprice">Plank Price Override ($ per 12-ft Board)</label>
+            <input type="number" id="hp-pprice" value="16.50" min="5" max="45" step="0.25">
+            <div class="ac-hint">2026 Home Depot/Lowe's avg: $10–$13 primed · $14–$18 ColorPlus</div>
+          </div>
+          <div class="ac-field">
+            <label for="hp-trimlf">Corner &amp; Window Trim Run (linear ft)</label>
+            <input type="number" id="hp-trimlf" value="240" min="0" max="2000" step="10">
+            <div class="ac-hint">5/4×4 or 4/4×4 HardieTrim&reg; boards (12-ft sticks)</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="hp-calc-btn">Calculate HardiePlank Takeoff</button>
+          <button type="button" class="ac-btn-reset" id="hp-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">12-ft HardiePlank&reg; Boards to Order</div>
+          <div class="ac-kpi-value" id="out-planks">230 Planks (16.1 Sq)</div>
+          <div class="ac-kpi-sub" id="out-sub">1,460 net sq ft + 10% waste = 1,606 sq ft · 7.0 sq ft/plank</div>
+        </div>
+
+        <div class="ac-code-bar ac-code-pass" id="out-code">
+          HZ5&reg; / IRC R703.10 CLEARANCES: Maintain 6&quot; minimum above finished grade, 1&quot;–2&quot; above roof/deck flashing, and 1-1/4&quot; headlap overlap.
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Est. DIY Materials Total</div>
+            <div class="val" id="out-mat">$5,120</div>
+            <div class="note" id="out-mat-note">Planks + trim, WRB, nails &amp; caulk</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">2026 Installed Range</div>
+            <div class="val" id="out-turnkey">$16,100 – $24,100</div>
+            <div class="note" id="out-tk-note">~$10.00–$15.00 / sq ft turnkey</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Fiber Cement System &amp; Delivery Takeoff</h3>
+          <div class="ac-brow"><span>Planks per 100 sq ft (1 Square)</span><strong id="bd-pps">14.3 planks/sq</strong></div>
+          <div class="ac-brow"><span>Estimated Total Plank Weight</span><strong id="bd-weight">3,694 lbs (~1.85 tons)</strong></div>
+          <div class="ac-brow"><span>HardieTrim&reg; 12-ft Boards (corners/windows)</span><strong id="bd-trim">22 boards</strong></div>
+          <div class="ac-brow"><span>6d Corrosion-Resistant Nails (blind-nailed)</span><strong id="bd-nails">2,300 nails (~1 coil box)</strong></div>
+          <div class="ac-brow"><span>ASTM C920 Polyurethane Caulk (10 oz tubes)</span><strong id="bd-caulk">16 tubes</strong></div>
+          <div class="ac-brow"><span>Weather-Resistive Barrier (9&prime;×100&prime; rolls)</span><strong id="bd-wrap">2 rolls + seam tape</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <article class="ac-section">
+    <h2>HardiePlank&reg; Exposure Math, Headlap &amp; Weight Calculations</h2>
+    <p>
+      Unlike vinyl siding, James Hardie HardiePlank&reg; is solid <strong>5/16-inch thick fiber cement</strong> sold by the individual <strong>12-foot (144-inch) plank</strong>. Every horizontal course must overlap the top of the plank below it by a mandatory <strong>1-1/4 inches (headlap)</strong> per James Hardie installation specs and <strong>IRC R703.10</strong>. Because 12 feet equals 144 inches—and 144 inches divided by 144 sq in per sq ft equals 1—the net square-foot coverage of any 12-foot HardiePlank equals its <strong>exposed reveal in inches</strong>.
+    </p>
+    <div class="ac-formula">
+Exposed Reveal (in)     = Actual Plank Width (in) − 1.25 in Headlap
+Net Coverage / Plank    = (Exposed Reveal ÷ 12) × 12 ft = Exposed Reveal (sq ft)
+Planks Needed           = ceil((Net Wall Sq Ft × (1 + Waste% ÷ 100)) ÷ Net Coverage / Plank)
+Planks per Square (100) = 100 ÷ Net Coverage / Plank
+Delivery Weight (lbs)   = Order Sq Ft × 2.30 lbs/sq ft  (5/16" fiber cement density)
+    </div>
+    <h3>Critical Fiber Cement Field Rules (Void-Warranty Mistakes to Avoid)</h3>
+    <ul>
+      <li><strong>Use the exact 6-inch grade clearance:</strong> Fiber cement wicks standing moisture if buried in mulch or soil. Keep bottom planks at least <strong>6 inches above soil/mulch</strong> and <strong>1 to 2 inches above roofs, concrete porches, or decks</strong>.</li>
+      <li><strong>Flash every butt joint:</strong> Never caulk vertical butt joints between HardiePlank ends—insert 6&quot;×8&quot; aluminum or coated joint flashing behind every seam so water sheds cleanly onto the course below, and seal cut ends with primer or ColorPlus touch-up paint.</li>
+      <li><strong>Blind-nailing vs. face-nailing:</strong> In standard wind zones, blind-nail 1 inch down from the top edge into every stud (16&quot; O.C. = 9 nails per 12-ft plank) using 6d (2&quot;) hot-dip galvanized or 304/316 stainless steel ring-shank siding nails—never electro-galvanized nails or staples.</li>
+      <li><strong>Silica safety (OSHA):</strong> Cut fiber cement outdoors using fiber-cement shears or a PCD diamond-tipped circular saw blade with dust extraction and an N95/P100 respirator.</li>
+    </ul>
+  </article>
+
+  <section class="ac-section">
+    <h2>HardiePlank&reg; Size Chart, Coverage per Square &amp; 2026 Retail Pricing</h2>
+    <p>
+      Quick-reference engineering table for all standard 12-foot (5/16&quot; thick) James Hardie lap siding widths across Primed and ColorPlus&reg; finishes in 2026:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Actual Width</th>
+            <th>Max Exposure</th>
+            <th>Sq Ft / 12&prime; Plank</th>
+            <th>Planks / Square</th>
+            <th>Weight / Plank</th>
+            <th>2026 Primed / Board</th>
+            <th>2026 ColorPlus&reg; / Board</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5.25 inches</td><td>4.0 inches</td><td>4.0 sq ft</td><td>25.0 planks</td><td>~12.1 lbs</td><td>$8.50 – $10.00</td><td>$12.00 – $14.00</td></tr>
+          <tr><td>6.25 inches</td><td>5.0 inches</td><td>5.0 sq ft</td><td>20.0 planks</td><td>~14.4 lbs</td><td>$9.50 – $11.25</td><td>$13.25 – $15.50</td></tr>
+          <tr><td>7.25 inches</td><td>6.0 inches</td><td>6.0 sq ft</td><td>16.7 planks</td><td>~16.7 lbs</td><td>$10.25 – $12.25</td><td>$14.50 – $16.75</td></tr>
+          <tr><td><strong>8.25 inches</strong> (Std)</td><td><strong>7.0 inches</strong></td><td><strong>7.0 sq ft</strong></td><td><strong>14.3 planks</strong></td><td><strong>~19.0 lbs</strong></td><td><strong>$11.00 – $13.50</strong></td><td><strong>$15.50 – $18.25</strong></td></tr>
+          <tr><td>9.25 inches (Select)</td><td>8.0 inches</td><td>8.0 sq ft</td><td>12.5 planks</td><td>~21.3 lbs</td><td>$12.75 – $15.00</td><td>$17.50 – $20.50</td></tr>
+          <tr><td>12.0 inches (Colonial)</td><td>10.75 inches</td><td>10.75 sq ft</td><td>9.3 planks</td><td>~27.6 lbs</td><td>$16.50 – $19.50</td><td>$22.00 – $26.00</td></tr>
+          <tr><td>HardiePanel&reg; 4×8 Sheet</td><td>Vertical 48&quot;×96&quot;</td><td>32.0 sq ft</td><td>3.13 sheets</td><td>~73.6 lbs</td><td>$48.00 – $58.00</td><td>$68.00 – $82.00</td></tr>
+          <tr><td>HardieTrim&reg; 5/4×4×12&prime;</td><td>3.5&quot; trim face</td><td>12 lin ft</td><td>—</td><td>~22.0 lbs</td><td>$22.00 – $28.00</td><td>$32.00 – $40.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Worked US HardiePlank&reg; Takeoff Examples</h2>
+    <div class="ac-ex-grid">
+      <div class="ac-ex-card">
+        <h3>Example 1: 1,600 sq ft Ranch — 8.25&quot; ColorPlus&reg; (7&quot; Exposure)</h3>
+        <p><strong>Wall Math:</strong> 160 ft perimeter × 9 ft wall height + 240 sq ft gables − 220 sq ft windows/doors = 1,460 net sq ft. Adding 10% waste gives 1,606 order sq ft.</p>
+        <p><strong>Board &amp; Weight Count:</strong> 1,606 ÷ 7.0 sq ft/plank = <strong>230 planks</strong> (12-ft boards). At ~19 lbs per plank, delivery weight is <strong>~4,370 lbs (2.18 tons)</strong>—requiring a flatbed pallet drop, not a pickup truck.</p>
+        <p><strong>2026 Budget:</strong> 230 ColorPlus planks × $16.50 = $3,795 + ~$1,350 trim, wrap, nails &amp; flashing = <strong>~$5,145 materials</strong>. Professional James Hardie Elite Preferred install: <strong>$16,500–$23,500</strong>.</p>
+      </div>
+      <div class="ac-ex-card">
+        <h3>Example 2: Historic Bungalow — 6.25&quot; Primed (5&quot; Exposure)</h3>
+        <p><strong>Wall Math:</strong> 1,800 net sq ft of wall area with 12% cutting waste around bay windows and dormers = 2,016 order sq ft.</p>
+        <p><strong>Board Count:</strong> Narrower 6.25&quot; plank covers only 5.0 sq ft per board, so 2,016 ÷ 5.0 = <strong>404 planks</strong> (vs. just 288 planks in 8.25&quot; width—40% more nailing labor).</p>
+        <p><strong>Primed vs. ColorPlus Check:</strong> Primed planks save ~$1,600 upfront, but hiring a painter for primer + 2 coats of 100% acrylic exterior paint on 2,000 sq ft typically costs <strong>$3,500–$5,500</strong>—making factory ColorPlus cheaper overall on most turnkey jobs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>How many square feet does one 12-foot HardiePlank board cover?</h3>
+        <p>Because James Hardie requires a 1-1/4 inch overlap (headlap) on every course, an 8.25&quot;×12&prime; plank (7&quot; exposure) covers exactly 7.0 sq ft, a 7.25&quot; plank (6&quot; exposure) covers 6.0 sq ft, a 6.25&quot; plank (5&quot; exposure) covers 5.0 sq ft, and a 5.25&quot; plank (4&quot; exposure) covers 4.0 sq ft.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>What is the most popular HardiePlank width and exposure?</h3>
+        <p>8.25-inch HardiePlank installed at a 7-inch exposure is by far the most popular residential choice in the US. It needs only 14.3 planks per square (100 sq ft), installs faster than narrower profiles, is widely stocked at Home Depot and Lowe's, and gives balanced proportions on both 1-story and 2-story homes.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>Is James Hardie ColorPlus worth the extra cost over primed siding in 2026?</h3>
+        <p>For most homeowners, yes. ColorPlus&reg; adds roughly $4.00 to $5.50 per plank ($0.55–$0.80/sq ft) upfront, but eliminates $2.00 to $3.50/sq ft in post-install field painting labor and includes a baked-on 15-year limited finish warranty against peeling, cracking, and chipping.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>What is the difference between HardiePlank HZ5 and HZ10?</h3>
+        <p>HZ5&reg; is engineered for northern US freeze-thaw climates (zones 1–5) with enhanced moisture resistance and a drip edge to prevent ice expansion damage. HZ10&reg; is formulated for hot, humid, hurricane, and high-UV southern and coastal US states (zones 6–10) to resist heat splitting and salt-air degradation.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>How much does HardiePlank siding cost installed per square foot in 2026?</h3>
+        <p>In 2026, professional HardiePlank installation averages $9.50 to $15.50 per square foot ($950–$1,550 per square) turnkey, including tear-off, weather barrier, flashing, HardieTrim&reg;, and ColorPlus&reg; planks. DIY material-only orders typically run $2.25 to $3.75 per square foot including trim and fasteners.</p>
+      </div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Exterior &amp; Framing Calculators</h2>
+    <div class="ac-related-grid">
+      <a class="ac-rel-link" href="/construction/vinyl-siding-calculator">
+        <strong>Vinyl Siding Calculator</strong>
+        <span>Compare lower-cost D4/D5 vinyl siding boxes, J-channel &amp; installed pricing.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/gutter-calculator">
+        <strong>Gutter Size &amp; Downspout Calculator</strong>
+        <span>Protect fiber cement clearances with properly sized 5&quot; or 6&quot; gutters.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/plywood-sheathing-calculator">
+        <strong>Plywood &amp; OSB Sheathing Calculator</strong>
+        <span>Estimate 7/16&quot; OSB or 1/2&quot; CDX wall sheathing behind HardiePlank.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/roof-shingle-calculator">
+        <strong>Roof Shingle Bundle Calculator</strong>
+        <span>Budget complete exterior roof + siding renovation packages together.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/wall-stud-calculator">
+        <strong>Wall Stud Calculator</strong>
+        <span>Verify 16&quot; O.C. stud framing required for blind-nailing fiber cement.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/board-foot-calculator">
+        <strong>Board Foot &amp; Trim Calculator</strong>
+        <span>Estimate cedar or pine fascia, soffit &amp; exterior wood trim lumber.</span>
+      </a>
+    </div>
+    <p class="ac-disclaimer">
+      <strong>Estimating Disclaimer:</strong> Plank counts assume standard 12-foot HardiePlank&reg; lengths with 1-1/4&quot; headlap per James Hardie Technical Bulletins and IRC R703.10. Always verify local HardieZone&reg; availability, wind-load face-nailing requirements, and pallet delivery fees with your building supply dealer.
+    </p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var widthEl = document.getElementById('hp-width');
+  var finishEl = document.getElementById('hp-finish');
+  var ppriceEl = document.getElementById('hp-pprice');
+
+  function syncPrice() {
+    var parts = widthEl.value.split('|');
+    var isColor = finishEl.value === 'colorplus';
+    ppriceEl.value = isColor ? parts[3] : parts[2];
+    calculate();
+  }
+
+  widthEl.addEventListener('change', syncPrice);
+  finishEl.addEventListener('change', syncPrice);
+
+  function calculate() {
+    var perim = Math.max(10, parseFloat(document.getElementById('hp-perim').value) || 0);
+    var height = Math.max(4, parseFloat(document.getElementById('hp-height').value) || 0);
+    var gable = Math.max(0, parseFloat(document.getElementById('hp-gable').value) || 0);
+    var openings = Math.max(0, parseFloat(document.getElementById('hp-openings').value) || 0);
+    var wastePct = parseFloat(document.getElementById('hp-waste').value) || 10;
+    var pprice = Math.max(4, parseFloat(ppriceEl.value) || 16.5);
+    var trimLF = Math.max(0, parseFloat(document.getElementById('hp-trimlf').value) || 0);
+    var zone = document.getElementById('hp-zone').value;
+    var isColor = finishEl.value === 'colorplus';
+
+    var wParts = widthEl.value.split('|');
+    var sqFtPerPlank = parseFloat(wParts[0]) || 7.0;
+    var actualWidth = parseFloat(wParts[1]) || 8.25;
+
+    var grossSqFt = (perim * height) + gable;
+    var netSqFt = Math.max(100, grossSqFt - openings);
+    var orderSqFt = netSqFt * (1 + wastePct / 100);
+    var squares = orderSqFt / 100;
+    var planks = Math.ceil(orderSqFt / sqFtPerPlank);
+    var planksPerSq = 100 / sqFtPerPlank;
+
+    // Physical weight: ~2.3 lbs per sq ft of plank face area (5/16" fiber cement)
+    var plankWeightEach = (actualWidth / 12) * 12 * 2.30;
+    var totalWeight = Math.round(planks * plankWeightEach);
+
+    // Accessories
+    var trimBoards = Math.ceil((trimLF * 1.10) / 12);
+    var totalNails = Math.ceil(planks * 9 * 1.10); // 9 studs per 12' board @ 16" O.C.
+    var nailBoxes = Math.max(1, Math.ceil(totalNails / 3600));
+    var caulkTubes = Math.max(4, Math.ceil(squares * 1.0));
+    var wrapRolls = Math.max(1, Math.ceil((grossSqFt * 1.10) / 900));
+
+    // 2026 US Costing
+    var plankCost = planks * pprice;
+    var trimRate = isColor ? 34 : 24;
+    var accCost = (trimBoards * trimRate) + (nailBoxes * 75) + (caulkTubes * 8.5) + (wrapRolls * 155) + (squares * 18); // flashing + blades
+    var totalMat = plankCost + accCost;
+
+    var tkRateLow = isColor ? 10.0 : 9.25;
+    var tkRateHigh = isColor ? 15.0 : 14.0;
+    var tkLow = Math.round(orderSqFt * tkRateLow);
+    var tkHigh = Math.round(orderSqFt * tkRateHigh);
+
+    document.getElementById('out-planks').textContent = planks.toLocaleString('en-US') + ' Planks (' + squares.toFixed(1) + ' Sq)';
+    document.getElementById('out-sub').textContent =
+      Math.round(netSqFt).toLocaleString('en-US') + ' net sq ft + ' + wastePct + '% waste = ' +
+      Math.round(orderSqFt).toLocaleString('en-US') + ' sq ft · ' + sqFtPerPlank.toFixed(1) + ' sq ft/plank';
+
+    var codeEl = document.getElementById('out-code');
+    if (zone === 'HZ5') {
+      codeEl.className = 'ac-code-bar ac-code-pass';
+      codeEl.textContent = 'HZ5® / IRC R703.10 CLEARANCES: Maintain 6" min above grade/mulch, 1"–2" above roof/deck flashing, 1-1/4" headlap, and flashed butt joints (do not caulk butt joints).';
+    } else {
+      codeEl.className = 'ac-code-bar ac-code-warn';
+      codeEl.textContent = 'HZ10® COASTAL / WIND NOTICE: Within 1 mile of saltwater use 316 stainless steel siding nails, maintain 6" grade clearance, and check if local wind speeds (>130 mph) require face-nailing.';
+    }
+
+    document.getElementById('out-mat').textContent = '$' + Math.round(totalMat).toLocaleString('en-US');
+    document.getElementById('out-mat-note').textContent =
+      '$' + Math.round(plankCost).toLocaleString('en-US') + ' planks + $' + Math.round(accCost).toLocaleString('en-US') + ' trim, WRB, nails & caulk';
+    document.getElementById('out-turnkey').textContent = '$' + tkLow.toLocaleString('en-US') + ' – $' + tkHigh.toLocaleString('en-US');
+    document.getElementById('out-tk-note').textContent = '~$' + tkRateLow.toFixed(2) + '–$' + tkRateHigh.toFixed(2) + ' / sq ft (' + (isColor ? 'ColorPlus®' : 'Primed + paint') + ')';
+
+    document.getElementById('bd-pps').textContent = planksPerSq.toFixed(1) + ' planks / 100 sq ft';
+    document.getElementById('bd-weight').textContent = totalWeight.toLocaleString('en-US') + ' lbs (' + (totalWeight / 2000).toFixed(2) + ' tons)';
+    document.getElementById('bd-trim').textContent = trimBoards + ' boards (12-ft HardieTrim®)';
+    document.getElementById('bd-nails').textContent = totalNails.toLocaleString('en-US') + ' nails (' + nailBoxes + ' coil box' + (nailBoxes === 1 ? '' : 'es') + ')';
+    document.getElementById('bd-caulk').textContent = caulkTubes + ' tubes (ASTM C920 around trim)';
+    document.getElementById('bd-wrap').textContent = wrapRolls + ' roll(s) (9\'×100\' HardieWrap/WRB)';
+  }
+
+  ['hp-perim', 'hp-height', 'hp-gable', 'hp-openings', 'hp-zone', 'hp-waste', 'hp-pprice', 'hp-trimlf'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+
+  document.getElementById('hp-calc-btn').addEventListener('click', calculate);
+  document.getElementById('hp-reset-btn').addEventListener('click', function () {
+    document.getElementById('hp-perim').value = '160';
+    document.getElementById('hp-height').value = '9';
+    document.getElementById('hp-gable').value = '240';
+    document.getElementById('hp-openings').value = '220';
+    document.getElementById('hp-width').value = '7.0|8.25|12.00|16.50';
+    document.getElementById('hp-finish').value = 'colorplus';
+    document.getElementById('hp-zone').value = 'HZ5';
+    document.getElementById('hp-waste').value = '10';
+    document.getElementById('hp-pprice').value = '16.50';
+    document.getElementById('hp-trimlf').value = '240';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

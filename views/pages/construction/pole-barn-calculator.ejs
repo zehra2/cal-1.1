@@ -1,0 +1,439 @@
+<%- include('../../partials/header') %>
+<style>
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.15rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; gap: 0.5rem; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; text-align: right; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Pole Barn Material &amp; Cost Calculator</span>
+  </nav>
+
+  <header class="ac-hero">
+    <h1>Pole Barn Material &amp; Cost Calculator — 2026 Kit vs. Turnkey Budget, 6×6 Posts &amp; Metal Panels</h1>
+    <p class="ac-lead">
+      Estimate 2026 US post-frame pole barn costs (DIY material kit, erected shell, and turnkey build with concrete slab) plus exact 6×6 post counts, roof trusses, 29-gauge or 26-gauge 36"-wide metal roof/wall panels, wall girts, and concrete yardage.
+    </p>
+  </header>
+
+  <%- adAboveHero() %>
+
+  <section class="ac-calc-card" aria-label="Pole Barn Material and Cost Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="pb-wid">Building Width / Truss Span (ft)</label>
+            <input type="number" id="pb-wid" value="30" min="16" max="80" step="2">
+            <div class="ac-hint">Common widths: 24', 30', 36', 40', 50', 60'</div>
+          </div>
+          <div class="ac-field">
+            <label for="pb-len">Building Length (ft)</label>
+            <input type="number" id="pb-len" value="40" min="16" max="160" step="2">
+            <div class="ac-hint">Multiple of post spacing (e.g., 32', 40', 48', 60')</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="pb-ht">Eave / Sidewall Height (ft)</label>
+            <select id="pb-ht">
+              <option value="10">10 ft Eave (Standard 2-Car Garage)</option>
+              <option value="12" selected>12 ft Eave (Shop / Lift / Tractor)</option>
+              <option value="14">14 ft Eave (Class A RV / Tall Door)</option>
+              <option value="16">16 ft Eave (Ag Equipment / Mezzanine)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="pb-pitch">Roof Pitch</label>
+            <select id="pb-pitch">
+              <option value="4" selected>4/12 Pitch (Standard Post-Frame — 1.054×)</option>
+              <option value="5">5/12 Pitch (1.083×)</option>
+              <option value="6">6/12 Pitch (Residential Match — 1.118×)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="pb-post">6×6 Post Spacing (ft O.C.)</label>
+            <select id="pb-post">
+              <option value="8" selected>8 ft O.C. (US Post-Frame Gold Standard)</option>
+              <option value="10">10 ft O.C. (Heavy Girts / Commercial)</option>
+              <option value="12">12 ft O.C. (Large Ag Barn)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="pb-gauge">Steel Roof &amp; Wall Panel Gauge</label>
+            <select id="pb-gauge">
+              <option value="29" selected>29-Gauge Ag Panel (Standard — 36" wide)</option>
+              <option value="26">26-Gauge Heavy Commercial (+12% metal cost)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="pb-build">Build Scope / Finish Level</label>
+            <select id="pb-build">
+              <option value="kit">DIY Material Kit Only ($10–$17 / sq ft)</option>
+              <option value="shell">Erected Shell Only — Gravel Floor ($18–$28 / sq ft)</option>
+              <option value="turnkey" selected>Turnkey Build + 4" Concrete Slab ($30–$45 / sq ft)</option>
+              <option value="finished">Insulated Finished Shop + Slab ($48–$68 / sq ft)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="pb-doors">Overhead Garage Doors (10×10 / 12×12)</label>
+            <input type="number" id="pb-doors" value="2" min="0" max="8" step="1">
+            <div class="ac-hint">Adds ~$2,400/door installed (or ~$1,500 DIY)</div>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="pb-calc-btn">Calculate Pole Barn</button>
+          <button type="button" class="ac-btn-reset" id="pb-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs" aria-live="polite">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Estimated 2026 Project Budget</div>
+          <div class="ac-kpi-value" id="out-total">$43,800</div>
+          <div class="ac-kpi-sub" id="out-sub">$36.50 / sq ft · 1,200 sq ft (30×40 × 12' eave)</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">DIY Material Kit Est.</div>
+            <div class="val" id="out-kit">$17,400</div>
+            <div class="note" id="out-kit-note">~$14.50 / sq ft (lumber, trusses, steel)</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">4" Concrete Slab Est.</div>
+            <div class="val" id="out-slab">$7,800</div>
+            <div class="note" id="out-yards">16.3 cu yds ready-mix (+10% waste)</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>Post-Frame Structural Material Takeoff</h3>
+          <div class="ac-brow"><span>6×6 Treated Posts (4' burial)</span><strong id="bd-posts">18 posts (6×6×16' UC4B)</strong></div>
+          <div class="ac-brow"><span>Engineered Roof Trusses (@ 4' O.C.)</span><strong id="bd-truss">11 trusses (30-ft span)</strong></div>
+          <div class="ac-brow"><span>36"-Wide Steel Roof Panels</span><strong id="bd-roof">28 panels (~1,390 sq ft sloped)</strong></div>
+          <div class="ac-brow"><span>36"-Wide Steel Wall Panels</span><strong id="bd-wall">48 panels (~1,830 sq ft w/ gables)</strong></div>
+          <div class="ac-brow"><span>2×4 Wall Girts &amp; Roof Purlins</span><strong id="bd-girts">~1,580 lin ft (2×4 SPF/SYP)</strong></div>
+          <div class="ac-brow"><span>Post Pier Concrete (80 lb bags)</span><strong id="bd-pier">54 bags (3 × 80 lb dry-pack/hole)</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <section class="ac-section">
+    <h2>How Pole Barn Materials &amp; Costs Are Calculated</h2>
+    <p>
+      Post-frame (pole barn) buildings transfer roof and wind loads directly into deep-set <strong>6×6 UC4B pressure-treated columns</strong> (or laminated 3-ply 2×6 columns / Perma-Columns) spaced every <strong>8 feet on center</strong>—eliminating the expense of a full perimeter poured concrete stem wall.
+    </p>
+    <div class="ac-formula">
+Footprint Area (sq ft) = Width × Length
+Sidewall Posts         = (ceil(Length ÷ PostSpacing) + 1) × 2
+Endwall Gable Posts    = max(0, ceil(Width ÷ PostSpacing) − 1) × 2
+Total 6×6 Posts        = Sidewall Posts + Endwall Posts   [Length = Eave Height + 4 ft burial]
+Roof Trusses (4' O.C.) = ceil(Length ÷ 4) + 1
+Sloped Roof Area       = (Width + 2) × (Length + 2) × PitchMultiplier
+36" Steel Roof Panels  = ceil((Length + 2) ÷ 3) × 2   [both roof slopes, cut to rafter length]
+4" Concrete Slab Yards = ((Width × Length × 0.3333) ÷ 27) × 1.10
+    </div>
+
+    <h3>2026 US Post-Frame Building Trade Notes</h3>
+    <ul>
+      <li><strong>29-Gauge vs. 26-Gauge Steel Panels:</strong> Standard 36"-coverage <strong>29-gauge</strong> painted agricultural steel keeps residential pole barn kits economical. Upgrade to <strong>26-gauge</strong> (+10%–15% on steel package) in severe hail corridors, heavy snow belts, or commercial shops.</li>
+      <li><strong>Prevent Wood Post Rot With Concrete Brackets:</strong> Direct-buried 6×6 UC4B posts remain common for budget barns, but if you are pouring a concrete shop floor, consider <strong>Perma-Columns</strong> (precast concrete lower legs) or wet-set steel brackets on poured piers so no wood ever touches soil.</li>
+      <li><strong>Condensation Control Is Essential:</strong> Uninsulated metal roofs drip ("barn rain") whenever cold steel meets humid morning air. Always budget for either <strong>double-bubble foil vapor barrier</strong>, <strong>drip-stop felt backing</strong> on roof panels, or 2" closed-cell spray foam.</li>
+      <li><strong>Height &amp; Door Clearance Rule:</strong> An overhead garage door needs at least <strong>16 to 24 inches of headroom</strong> above the door opening for torsion springs and tracks—so a 10-ft tall garage door requires a <strong>12-ft eave height</strong>, and a 12-ft RV door requires a <strong>14-ft eave height</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="ac-section">
+    <h2>2026 US Pole Barn Cost &amp; Material Reference Table (8' Post Spacing, 12' Eave)</h2>
+    <p>
+      Benchmark 2026 US pricing across popular residential garage, hobby workshop, and agricultural barn sizes—comparing DIY material kits against professionally erected shells and turnkey concrete-slab builds.
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Barn Size</th>
+            <th>Sq Ft</th>
+            <th>6×6 Posts</th>
+            <th>Trusses (4' OC)</th>
+            <th>DIY Kit (2026)</th>
+            <th>Erected Shell</th>
+            <th>4" Slab Cost</th>
+            <th>Turnkey w/ Slab</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>24 × 32 ft</strong></td><td>768</td><td>14</td><td>9</td><td>$10,500 – $14,500</td><td>$17,500 – $23,000</td><td>$4,200 – $6,100</td><td>$24,000 – $34,000</td></tr>
+          <tr><td><strong>30 × 40 ft</strong></td><td>1,200</td><td>18</td><td>11</td><td>$13,500 – $20,000</td><td>$24,000 – $33,000</td><td>$6,000 – $9,600</td><td>$33,000 – $52,000</td></tr>
+          <tr><td><strong>30 × 48 ft</strong></td><td>1,440</td><td>20</td><td>13</td><td>$16,000 – $23,500</td><td>$28,000 – $38,500</td><td>$7,200 – $11,500</td><td>$39,000 – $60,000</td></tr>
+          <tr><td><strong>36 × 48 ft</strong></td><td>1,728</td><td>22</td><td>13</td><td>$18,500 – $27,500</td><td>$33,000 – $45,000</td><td>$8,600 – $13,800</td><td>$46,000 – $72,000</td></tr>
+          <tr><td><strong>40 × 60 ft</strong></td><td>2,400</td><td>26</td><td>16</td><td>$24,000 – $37,500</td><td>$44,000 – $62,000</td><td>$12,000 – $19,000</td><td>$60,000 – $96,000</td></tr>
+          <tr><td><strong>40 × 80 ft</strong></td><td>3,200</td><td>32</td><td>21</td><td>$31,500 – $49,000</td><td>$58,000 – $82,000</td><td>$16,000 – $25,500</td><td>$78,000 – $125,000</td></tr>
+          <tr><td><strong>50 × 80 ft</strong></td><td>4,000</td><td>36</td><td>21</td><td>$40,000 – $62,000</td><td>$74,000 – $104,000</td><td>$20,000 – $32,000</td><td>$98,000 – $156,000</td></tr>
+          <tr><td><strong>60 × 100 ft</strong></td><td>6,000</td><td>44</td><td>26</td><td>$60,000 – $92,000</td><td>$110,000 – $155,000</td><td>$30,000 – $48,000</td><td>$145,000 – $230,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <%- adMidContent2() %>
+
+  <section class="ac-section">
+    <h2>Two Worked US Pole Barn Estimating Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 30×40×12 ft Hobby Shop / 2-Car Garage (Turnkey + Slab)</h3>
+        <p>
+          1,200 sq ft post-frame shop with 8-ft 6×6 post spacing, 4/12 pitch, 29-gauge metal roof &amp; siding, two 10×10 overhead doors, one walk door, and a 4-inch fiber/rebar concrete floor.
+        </p>
+        <ul>
+          <li><strong>Core Shell Materials (DIY Kit):</strong> 18 posts + 11 trusses + 29-ga steel ≈ <strong>$17,400</strong></li>
+          <li><strong>Erection Labor &amp; 2 Overhead Doors:</strong> ~$12,500 labor + $4,800 doors = <strong>$17,300</strong></li>
+          <li><strong>4" Concrete Slab (16.3 cu yds):</strong> ~$7,800 poured &amp; power-troweled (~$6.50/sq ft)</li>
+          <li><strong>2026 Turnkey Total:</strong> <strong>~$42,500–$45,000</strong> ($35–$38/sq ft, excl. electrical/site dirt work)</li>
+        </ul>
+      </article>
+
+      <article class="ac-ex-card">
+        <h3>Example 2: 40×60×14 ft Agricultural / RV Storage Barn (DIY Kit + Gravel)</h3>
+        <p>
+          2,400 sq ft clear-span equipment barn with 14-ft eaves (fits 12×12 RV door), 26-gauge hail-resistant steel, gravel pad instead of concrete slab, self-erected with tractor/telehandler.
+        </p>
+        <ul>
+          <li><strong>Structural Package:</strong> 26 treated 6×6×18' posts + 16 forty-foot trusses + 26-ga steel</li>
+          <li><strong>DIY Material Kit (w/ 26-ga upgrade):</strong> <strong>~$34,500–$39,000</strong> (~$15.50/sq ft)</li>
+          <li><strong>6" Crusher-Run Gravel Pad:</strong> ~60 tons delivered &amp; graded ≈ <strong>$2,800</strong></li>
+          <li><strong>Total DIY Savings vs. Turnkey:</strong> Saves <strong>$25,000+</strong> compared to a contractor-erected shell</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Pole Barn Materials &amp; Costs</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How much does a 30×40 pole barn cost in 2026?</h3>
+        <p>In 2026, a <strong>30×40 pole barn (1,200 sq ft)</strong> costs roughly <strong>$13,500 to $20,000</strong> for a DIY material kit, <strong>$24,000 to $33,000</strong> for a professionally erected shell on gravel, and <strong>$33,000 to $52,000 turnkey</strong> with a 4-inch reinforced concrete slab and garage doors.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>2. How far apart are 6×6 posts spaced in a pole barn?</h3>
+        <p><strong>8 feet on center</strong> is the US post-frame standard—it optimizes lumber lengths, aligns with 4×8 sheathing or interior liner panels, and supports 4-ft O.C. engineered roof trusses cleanly with double 2×10 or 2×12 top carriers.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>3. How deep should pole barn posts be set in the ground?</h3>
+        <p>Most US post-frame designs bury 6×6 posts <strong>4 feet (48 inches) deep</strong> on top of a concrete footing biscuit (cookie) or wet-poured footing pad—always staying below your county's maximum frost depth to prevent heave.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>4. Should I pour the concrete slab before or after building a pole barn?</h3>
+        <p>Most builders erect the pole barn shell <strong>first</strong> and pour the 4-inch slab <strong>inside the skirt boards afterward</strong> so the concrete crew works under shade/rain cover and the slab never needs crane loads driven over fresh concrete.</p>
+      </div>
+      <div class="ac-faq-item">
+        <h3>5. Is a pole barn cheaper than a stick-built garage?</h3>
+        <p>Yes—typically <strong>25% to 40% cheaper</strong> for structures 1,000 sq ft and larger because post-frame construction skips continuous poured concrete foundation walls, reduces framing lumber by ~30%, and goes up in 3 to 5 days instead of several weeks.</p>
+      </div>
+    </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Estimates reflect 2026 US national averages for standard post-frame buildings and exclude site excavation/grading, utility trenching, septic, county building permits, and snow/wind-zone engineered stamped drawings.
+    </p>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="ac-section">
+    <h2>Related Slab, Framing &amp; Sitework Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/concrete-slab-calculator">
+        <strong>Concrete Slab Calculator</strong>
+        <span>Calculate exact cubic yards &amp; cost for your pole barn floor slab.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rebar-calculator">
+        <strong>Rebar Grid &amp; Weight Calculator</strong>
+        <span>Size #4 rebar grids for heavy equipment &amp; vehicle shop slabs.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/gravel-calculator">
+        <strong>Gravel &amp; Crushed Stone Calculator</strong>
+        <span>Estimate crusher-run pad tonnage &amp; dump truck loads.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/rafter-calculator">
+        <strong>Roof Rafter Length Calculator</strong>
+        <span>Calculate rafter slope length &amp; pitch multipliers for lean-tos.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/plywood-sheathing-calculator">
+        <strong>Plywood &amp; OSB Sheathing Calculator</strong>
+        <span>Estimate interior wall liner panels, loft decking &amp; roof OSB.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/home-addition-cost-calculator">
+        <strong>Home Addition Cost Calculator</strong>
+        <span>Compare post-frame shop budgets vs. stick-built garages.</span>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<script>
+(function () {
+  var PITCH_MULT = { 4: 1.0541, 5: 1.0833, 6: 1.1180 };
+  var SCOPE_RATE = { kit: 14.5, shell: 23.0, turnkey: 36.5, finished: 56.0 };
+
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+
+  function calculate() {
+    var wid = Math.max(12, num('pb-wid'));
+    var len = Math.max(12, num('pb-len'));
+    var ht = parseInt(document.getElementById('pb-ht').value, 10) || 12;
+    var pitch = parseInt(document.getElementById('pb-pitch').value, 10) || 4;
+    var pSpace = parseInt(document.getElementById('pb-post').value, 10) || 8;
+    var gauge = parseInt(document.getElementById('pb-gauge').value, 10) || 29;
+    var scope = document.getElementById('pb-build').value;
+    var doors = Math.round(num('pb-doors'));
+
+    var area = wid * len;
+    var mult = PITCH_MULT[pitch] || 1.0541;
+    var htFactor = 1 + ((ht - 12) * 0.035);
+    var gaugeFactor = gauge === 26 ? 1.06 : 1.0;
+    var scaleFactor = area >= 2400 ? 0.92 : area <= 900 ? 1.12 : 1.0;
+
+    var kitBase = area * SCOPE_RATE.kit * htFactor * gaugeFactor * scaleFactor;
+    var slabYards = ((area * (4 / 12)) / 27) * 1.10;
+    var slabCost = area * 6.50;
+    var doorUnit = scope === 'kit' ? 1500 : 2400;
+    var baseTotal = area * (SCOPE_RATE[scope] || 36.5) * htFactor * gaugeFactor * scaleFactor;
+    var doorDelta = Math.max(0, doors - 1) * doorUnit;
+    var totalBudget = baseTotal + doorDelta;
+
+    var sidePosts = (Math.ceil(len / pSpace) + 1) * 2;
+    var endPosts = Math.max(0, Math.ceil(wid / pSpace) - 1) * 2;
+    var totalPosts = sidePosts + endPosts;
+    var postLen = ht + 4;
+    var trusses = Math.ceil(len / 4) + 1;
+
+    var roofSqFt = (wid + 2) * (len + 2) * mult;
+    var roofPanels = Math.ceil((len + 2) / 3) * 2;
+    var gableRise = (wid / 2) * (pitch / 12);
+    var wallSqFt = (2 * (wid + len) * ht) + (wid * gableRise);
+    var wallPanels = Math.ceil((2 * (wid + len)) / 3) + Math.ceil(wid / 3);
+
+    var girtRows = Math.ceil(ht / 2) + 1;
+    var purlinRows = Math.ceil(((wid / 2) * mult + 1) / 2) * 2;
+    var girtPurlinLf = Math.round((girtRows * 2 * (wid + len)) + (purlinRows * (len + 2)));
+    var pierBags = totalPosts * 3;
+
+    document.getElementById('out-total').textContent = '$' + Math.round(totalBudget).toLocaleString('en-US');
+    document.getElementById('out-sub').textContent =
+      '$' + (totalBudget / area).toFixed(2) + ' / sq ft · ' + area.toLocaleString('en-US') + ' sq ft (' + wid + '×' + len + ' × ' + ht + "' eave)";
+    document.getElementById('out-kit').textContent = '$' + Math.round(kitBase).toLocaleString('en-US');
+    document.getElementById('out-kit-note').textContent =
+      '~$' + (kitBase / area).toFixed(2) + ' / sq ft (' + gauge + '-ga steel, posts, trusses)';
+    document.getElementById('out-slab').textContent = '$' + Math.round(slabCost).toLocaleString('en-US');
+    document.getElementById('out-yards').textContent = slabYards.toFixed(1) + ' cu yds ready-mix (4" slab + 10%)';
+
+    document.getElementById('bd-posts').textContent = totalPosts + ' posts (6×6×' + postLen + "' UC4B)";
+    document.getElementById('bd-truss').textContent = trusses + ' trusses (' + wid + "-ft span @ 4' O.C.)";
+    document.getElementById('bd-roof').textContent = roofPanels + ' panels (~' + Math.round(roofSqFt).toLocaleString('en-US') + ' sq ft sloped)';
+    document.getElementById('bd-wall').textContent = wallPanels + ' panels (~' + Math.round(wallSqFt).toLocaleString('en-US') + ' sq ft w/ gables)';
+    document.getElementById('bd-girts').textContent = '~' + girtPurlinLf.toLocaleString('en-US') + ' lin ft (2×4 girts & purlins)';
+    document.getElementById('bd-pier').textContent = pierBags + ' bags (3 × 80 lb dry-pack/hole)';
+  }
+
+  ['pb-wid', 'pb-len', 'pb-ht', 'pb-pitch', 'pb-post', 'pb-gauge', 'pb-build', 'pb-doors'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
+  });
+  document.getElementById('pb-calc-btn').addEventListener('click', calculate);
+  document.getElementById('pb-reset-btn').addEventListener('click', function () {
+    document.getElementById('pb-wid').value = '30';
+    document.getElementById('pb-len').value = '40';
+    document.getElementById('pb-ht').value = '12';
+    document.getElementById('pb-pitch').value = '4';
+    document.getElementById('pb-post').value = '8';
+    document.getElementById('pb-gauge').value = '29';
+    document.getElementById('pb-build').value = 'turnkey';
+    document.getElementById('pb-doors').value = '2';
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+
+<%- include('../../partials/footer') %>

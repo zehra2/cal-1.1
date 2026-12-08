@@ -1,646 +1,446 @@
 <%- include('../../partials/header') %>
 <style>
-/* ============================================================
-   PAGE BASE
-============================================================ */
-body { background: #f5f7fa; }
-
-.rafter-page-wrap {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
-  display: grid;
-  grid-template-columns: 220px 1fr 260px;
-  gap: 2rem;
-  align-items: start;
-}
-
-/* ============================================================
-   SIDEBAR
-============================================================ */
-.toc-sidebar { position: sticky; top: 6rem; background: #fff; border-radius: 12px; border: 1px solid #e8edf5; box-shadow: 0 2px 12px rgba(0,0,0,0.04); overflow: hidden; }
-.toc-sidebar-header { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); color: #fff; padding: 1rem 1.25rem; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.8px; }
-.toc-list { list-style: none; padding: 0.75rem 0; margin: 0; }
-.toc-list li a { display: block; padding: 0.5rem 1.25rem; font-size: 0.85rem; color: #475569; text-decoration: none; border-left: 3px solid transparent; transition: all 0.2s; line-height: 1.4; }
-.toc-list li a:hover, .toc-list li a.toc-active { color: #b45309; background: #fffbeb; border-left-color: #b45309; }
-.toc-divider { height: 1px; background: #f1f5f9; margin: 0.5rem 0; }
-.toc-related-label { padding: 0.5rem 1.25rem; font-size: 0.78rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
-.toc-related-list { list-style: none; padding: 0; margin: 0 0 0.75rem; }
-.toc-related-list li a { display: block; padding: 0.4rem 1.25rem; font-size: 0.82rem; color: #64748b; text-decoration: none; transition: color 0.15s; }
-.toc-related-list li a:hover { color: #b45309; }
-
-/* ============================================================
-   MAIN
-============================================================ */
-.main-content { min-width: 0; }
-.page-hero { margin-bottom: 2rem; }
-.page-hero h1 { font-size: 2.1rem; color: #0f172a; margin: 0 0 0.6rem; line-height: 1.2; }
-.page-hero .hero-desc { font-size: 1.05rem; color: #64748b; line-height: 1.65; margin: 0 0 0.75rem; border-left: 4px solid #fde68a; padding-left: 1rem; }
-.page-hero .breadcrumb { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.75rem; }
-.page-hero .breadcrumb a { color: #64748b; text-decoration: none; }
-.page-hero .breadcrumb a:hover { color: #b45309; }
-
-/* Calc Card */
-.calc-card { background: #fff; border-radius: 14px; box-shadow: 0 4px 24px rgba(0,0,0,0.05); border: 1px solid #eef2f7; margin-bottom: 2.5rem; overflow: hidden; }
-.calc-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-.calc-form-panel { padding: 2rem; border-right: 1px solid #f0f4fa; }
-.calc-results-panel { padding: 2rem; background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 100%); }
-
-/* Form */
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.form-field { margin-bottom: 1.25rem; }
-.form-field label { display: block; font-weight: 600; font-size: 0.9rem; color: #1e293b; margin-bottom: 0.45rem; }
-.form-field input, .form-field select { width: 100%; padding: 13px 15px; border: 1.5px solid #d1dae8; border-radius: 8px; font-size: 1rem; color: #0f172a; outline: none; transition: border-color 0.2s; box-sizing: border-box; background: #fff; }
-.form-field input:focus, .form-field select:focus { border-color: #b45309; box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12); }
-.form-field .field-hint { font-size: 0.78rem; color: #94a3b8; margin-top: 0.35rem; line-height: 1.4; }
-
-.btn-calc { width: 100%; background: linear-gradient(135deg, #78350f 0%, #b45309 100%); color: #fff; padding: 15px; border: none; border-radius: 9px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 0.5rem; transition: opacity 0.2s, transform 0.15s; }
-.btn-calc:hover { opacity: 0.93; transform: translateY(-1px); }
-
-/* Results */
-.results-heading { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0 0 0.25rem; }
-.results-sub { font-size: 0.85rem; color: #64748b; margin: 0 0 1.25rem; }
-.result-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-bottom: 1rem; }
-.res-box { background: #fff; border: 1.5px solid #e8edf5; border-radius: 10px; padding: 1rem 0.75rem; text-align: center; transition: box-shadow 0.2s; }
-.res-box.primary { background: linear-gradient(135deg, #78350f, #b45309); border-color: transparent; box-shadow: 0 6px 18px rgba(180,83,9,0.25); grid-column: 1 / -1; }
-.res-val { display: block; font-size: 1.35rem; font-weight: 800; color: #b45309; margin-bottom: 0.2rem; line-height: 1; }
-.res-box.primary .res-val { color: #fff; font-size: 1.7rem; }
-.res-lbl { font-size: 0.78rem; color: #64748b; font-weight: 600; line-height: 1.3; }
-.res-box.primary .res-lbl { color: rgba(255,255,255,0.8); }
-.res-box.primary .res-sub { font-size: 0.72rem; color: rgba(255,255,255,0.65); margin-top: 0.1rem; }
-
-/* Roof SVG diagram */
-.roof-diagram-wrap { background: #fff; border: 1px solid #fde68a; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; text-align: center; }
-.roof-diagram-title { font-size: 0.82rem; font-weight: 700; color: #92400e; margin-bottom: 0.5rem; }
-
-/* Content */
-.content-section { background: #fff; border-radius: 14px; border: 1px solid #eef2f7; box-shadow: 0 2px 12px rgba(0,0,0,0.03); padding: 2.25rem; margin-bottom: 2rem; scroll-margin-top: 6rem; }
-.content-section h2 { font-size: 1.65rem; color: #0f172a; margin: 0 0 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid #f0f4fa; }
-.content-section h3 { font-size: 1.2rem; color: #1e293b; margin: 1.75rem 0 0.75rem; }
-.content-section p { color: #475569; line-height: 1.75; margin-bottom: 1.25rem; font-size: 1rem; }
-.content-section ul, .content-section ol { color: #475569; line-height: 1.75; padding-left: 1.5rem; margin-bottom: 1.25rem; }
-.content-section li { margin-bottom: 0.5rem; }
-.content-section strong { color: #1e293b; }
-
-.formula-box { background: #0f172a; color: #e2e8f0; padding: 1.25rem 2rem; border-radius: 10px; font-family: 'Courier New', monospace; font-size: 1.05rem; text-align: center; margin: 1.25rem 0; letter-spacing: 0.5px; }
-.formula-box span { color: #fbbf24; }
-
-.data-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid #e8edf5; margin-bottom: 1.5rem; }
-.data-table th { background: #78350f; color: #fff; padding: 13px 16px; text-align: left; font-size: 0.88rem; font-weight: 600; }
-.data-table td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; color: #334155; }
-.data-table tr:last-child td { border-bottom: none; }
-.data-table tr:nth-child(even) td { background: #f8fafc; }
-.data-table .val { color: #b45309; font-weight: 700; }
-
-.howto-list { list-style: none; padding: 0; margin: 1.25rem 0 0; counter-reset: howto-counter; }
-.howto-list li { position: relative; padding-left: 3.5rem; margin-bottom: 1.75rem; counter-increment: howto-counter; }
-.howto-list li::before { content: counter(howto-counter); position: absolute; left: 0; top: 0; width: 34px; height: 34px; background: linear-gradient(135deg, #78350f, #b45309); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; }
-.howto-list li strong { color: #0f172a; display: block; margin-bottom: 0.25rem; }
-.howto-list li span { color: #475569; line-height: 1.65; font-size: 0.97rem; }
-
-.info-box { background: #fffbeb; border-left: 4px solid #b45309; border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 1.25rem 0; font-size: 0.95rem; color: #78350f; line-height: 1.6; }
-
-.faq-item { border-bottom: 1px solid #f0f4fa; padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
-.faq-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.faq-q { font-size: 1.02rem; font-weight: 700; color: #0f172a; margin-bottom: 0.6rem; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.faq-q::after { content: '+'; font-size: 1.3rem; color: #b45309; flex-shrink: 0; }
-.faq-item.open .faq-q::after { content: '−'; }
-.faq-a { color: #475569; line-height: 1.7; font-size: 0.97rem; display: none; }
-.faq-item.open .faq-a { display: block; }
-
-/* Right sidebar */
-.right-sidebar { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1.25rem; }
-.sidebar-widget { background: #fff; border-radius: 12px; border: 1px solid #e8edf5; box-shadow: 0 4px 18px rgba(0,0,0,0.05); overflow: hidden; }
-.widget-header-amber { background: linear-gradient(135deg, #78350f, #b45309); color: #fff; padding: 1rem 1.25rem; }
-.widget-header-amber .widget-title { font-size: 1rem; font-weight: 700; }
-.widget-header-amber .widget-sub { font-size: 0.8rem; color: rgba(255,255,255,0.75); margin-top: 0.2rem; }
-.widget-body { padding: 0.75rem 0; }
-.widget-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 1.25rem; border-bottom: 1px solid #f8fafc; }
-.widget-row:last-child { border-bottom: none; }
-.widget-row:hover { background: #fffbeb; }
-.widget-label { font-size: 0.82rem; font-weight: 600; color: #334155; }
-.widget-sublabel { font-size: 0.72rem; color: #94a3b8; }
-.widget-value { font-size: 0.9rem; font-weight: 800; color: #b45309; text-align: right; }
-.quick-access-widget { background: #fff; border-radius: 12px; border: 1px solid #e8edf5; box-shadow: 0 2px 12px rgba(0,0,0,0.04); overflow: hidden; }
-.widget-head { padding: 0.9rem 1.25rem; background: #f8fafc; border-bottom: 1px solid #f0f4fa; font-size: 0.83rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
-.widget-links { list-style: none; padding: 0.5rem 0; margin: 0; }
-.widget-links li a { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; font-size: 0.85rem; color: #475569; text-decoration: none; border-left: 3px solid transparent; transition: all 0.15s; font-weight: 500; }
-.widget-links li a:hover { color: #b45309; background: #fffbeb; border-left-color: #b45309; }
-
-@media (max-width: 1200px) { .rafter-page-wrap { grid-template-columns: 200px 1fr 240px; } }
-@media (max-width: 1024px) { .rafter-page-wrap { grid-template-columns: 1fr; } .toc-sidebar, .right-sidebar { position: static; } .right-sidebar { display: grid; grid-template-columns: 1fr 1fr; } }
-@media (max-width: 768px) { .rafter-page-wrap { padding: 1rem 1rem 3rem; } .calc-inner { grid-template-columns: 1fr; } .calc-form-panel { border-right: none; border-bottom: 1px solid #f0f4fa; } .result-boxes { grid-template-columns: 1fr; } .right-sidebar { grid-template-columns: 1fr; } .page-hero h1 { font-size: 1.6rem; } .form-row { grid-template-columns: 1fr; } }
+  body { background: #f5f7fa; }
+  .ac-shell { max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .ac-breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 0.85rem; }
+  .ac-breadcrumb a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  .ac-breadcrumb a:hover { text-decoration: underline; }
+  .ac-hero { margin-bottom: 1.75rem; }
+  .ac-hero h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: #0f172a; margin: 0 0 0.65rem; line-height: 1.2; font-weight: 800; }
+  .ac-lead { font-size: 1.03rem; color: #334155; line-height: 1.65; max-width: 860px; margin: 0; }
+  .ac-calc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); overflow: hidden; margin-bottom: 2rem; }
+  .ac-calc-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; }
+  .ac-inputs { padding: 1.75rem; border-right: 1px solid #e2e8f0; }
+  .ac-outputs { padding: 1.75rem; background: #f8fafc; display: flex; flex-direction: column; gap: 1rem; }
+  .ac-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+  .ac-field { margin-bottom: 1rem; }
+  .ac-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem; }
+  .ac-field input, .ac-field select { width: 100%; padding: 0.68rem 0.82rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.96rem; color: #0f172a; background: #fff; }
+  .ac-field input:focus, .ac-field select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+  .ac-hint { font-size: 0.77rem; color: #64748b; margin-top: 0.25rem; }
+  .ac-btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+  .ac-btn-primary { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .ac-btn-primary:hover { background: #1e40af; }
+  .ac-btn-reset { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0.78rem 1.15rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .ac-primary-kpi { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 12px; padding: 1.25rem 1.35rem; }
+  .ac-kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #bfdbfe; font-weight: 700; }
+  .ac-kpi-value { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; line-height: 1.1; }
+  .ac-kpi-sub { font-size: 0.88rem; color: #dbeafe; }
+  .ac-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ac-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1rem; }
+  .ac-kpi-box .lbl { font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .ac-kpi-box .val { font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-top: 0.2rem; }
+  .ac-kpi-box .note { font-size: 0.76rem; color: #64748b; margin-top: 0.15rem; }
+  .ac-breakdown { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+  .ac-breakdown h3 { font-size: 0.9rem; color: #0f172a; margin: 0 0 0.65rem; font-weight: 700; }
+  .ac-brow { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; color: #334155; }
+  .ac-brow:last-child { border-bottom: none; }
+  .ac-brow strong { color: #0f172a; }
+  .ac-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.85rem; margin-bottom: 1.65rem; }
+  .ac-section h2 { font-size: 1.45rem; color: #0f172a; margin: 0 0 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid #f1f5f9; font-weight: 800; }
+  .ac-section h3 { font-size: 1.1rem; color: #0f172a; margin: 1.25rem 0 0.45rem; font-weight: 700; }
+  .ac-section p, .ac-section li { color: #334155; line-height: 1.7; font-size: 0.97rem; }
+  .ac-formula { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1rem 1.2rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; color: #0f172a; overflow-x: auto; margin: 1rem 0; line-height: 1.7; }
+  .ac-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ac-table th { background: #1e293b; color: #fff; text-align: left; padding: 0.72rem 0.85rem; font-weight: 700; white-space: nowrap; }
+  .ac-table td { padding: 0.68rem 0.85rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+  .ac-table tr:nth-child(even) td { background: #f8fafc; }
+  .ac-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.85rem; }
+  .ac-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem; }
+  .ac-ex-card h3 { margin-top: 0; color: #1e3a8a; font-size: 1.04rem; }
+  .ac-faq-list { display: grid; gap: 0.95rem; }
+  .ac-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.1rem 1.25rem; background: #f8fafc; }
+  .ac-faq-item h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: #0f172a; }
+  .ac-faq-item p { margin: 0; font-size: 0.94rem; color: #334155; }
+  .ac-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .ac-rel-link { display: block; padding: 0.95rem 1.05rem; border: 1px solid #cbd5e1; border-radius: 10px; text-decoration: none; background: #f8fafc; }
+  .ac-rel-link:hover { border-color: #2563eb; background: #eff6ff; }
+  .ac-rel-link strong { display: block; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.22rem; }
+  .ac-rel-link span { display: block; color: #475569; font-size: 0.82rem; line-height: 1.4; }
+  .ac-disclaimer { font-size: 0.82rem; color: #64748b; margin-top: 0.85rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .ac-calc-grid, .ac-ex-grid, .ac-related-grid { grid-template-columns: 1fr; }
+    .ac-inputs { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  }
+  @media (max-width: 560px) {
+    .ac-form-row, .ac-kpi-grid { grid-template-columns: 1fr; }
+  }
 </style>
 
-<main id="main-content">
-<div class="rafter-page-wrap">
+<main class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/construction/">Construction Calculators</a> &rsaquo; <span>Roof Rafter Length Calculator</span>
+  </nav>
 
-  <!-- LEFT TOC -->
-  <aside class="toc-sidebar">
-    <div class="toc-sidebar-header">🏗️ In This Article</div>
-    <ul class="toc-list">
-      <li><a href="#calculator" class="toc-active">Rafter Calculator</a></li>
-      <li><a href="#how-to-use">How to Use</a></li>
-      <li><a href="#rafter-formula">Rafter Length Formula</a></li>
-      <li><a href="#roof-pitch-chart">Roof Pitch Chart</a></li>
-      <li><a href="#rafter-count">How Many Rafters?</a></li>
-      <li><a href="#lumber-sizing">Lumber Sizing Guide</a></li>
-      <li><a href="#types-of-rafter">Types of Rafters</a></li>
-      <li><a href="#worked-example">Worked Example</a></li>
-      <li><a href="#faq">Frequently Asked Questions</a></li>
-    </ul>
-    <div class="toc-divider"></div>
-    <div class="toc-related-label">Related Calculators</div>
-    <ul class="toc-related-list">
-      <li><a href="<%= baseUrl %>/construction/linear-feet-calculator">Linear Feet Calculator</a></li>
-      <li><a href="<%= baseUrl %>/construction/home-addition-cost-calculator">Home Addition Cost</a></li>
-      <li><a href="<%= baseUrl %>/construction/concrete-calculator">Concrete Calculator</a></li>
-      <li><a href="<%= baseUrl %>/calculators/board-foot.php">Board Foot Calculator</a></li>
-      <li><a href="<%= baseUrl %>/real-estate/home-inspection-cost-calculator">Home Inspection Cost</a></li>
-    </ul>
-  </aside>
+  <header class="ac-hero">
+    <h1>Roof Rafter Length Calculator — Pitch Multipliers, Ridge Deduction &amp; Birdsmouths (IRC R802)</h1>
+    <p class="ac-lead">
+      Calculate exact common roof rafter cut lengths in feet and inches, standard stock lumber lengths to buy, ridge board half-thickness deductions, sloped eave overhang tails, plumb/seat cut angles, IRC R802.7 birdsmouth limits, and total rafter counts for US gable and shed roofs.
+    </p>
+  </header>
 
-  <!-- MAIN CONTENT -->
-  <div class="main-content">
+  <%- adAboveHero() %>
 
-    <div class="page-hero">
-      <div class="breadcrumb">
-        <a href="<%= baseUrl %>/index.php">Home</a> º
-        <a href="<%= baseUrl %>/construction/">Construction</a> º
-        Rafter Calculator
-      </div>
-      <h1>Rafter Calculator 2026 | Calculate Rafter Length, Pitch & Lumber Needed</h1>
-      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:.75rem;">
-        <span style="font-size:.82rem;color:#64748b;">Reviewed by the <strong style="color:#1e293b;">AmericaCalculator.com editorial team</strong></span>
-        <span style="background:#fef3c7;color:#92400e;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;border:1px solid #fde68a;">🕐 Last Updated: August 2026</span>
-      </div>
-      <p class="hero-desc">
-        Calculate the <strong>exact rafter length</strong>, ridge board length, number of rafters needed, board feet of lumber, and
-        estimated material cost for any gable roof. Enter your run, pitch, spacing, and overhang — and get instant results.
-        Based on the standard <strong>Pythagorean theorem formula</strong> used by professional framers across the US.
-      </p>
-    </div>
-
-    <!-- CALCULATOR -->
-    <div class="calc-card" id="calculator">
-      <div class="calc-inner">
-        <div class="calc-form-panel">
-          <div class="form-row">
-            <div class="form-field">
-              <label for="run_ft">Run — Feet</label>
-              <input type="number" id="run_ft" value="15" min="1" max="100" step="1" autocomplete="off">
-            </div>
-            <div class="form-field">
-              <label for="run_in">Run — Inches</label>
-              <input type="number" id="run_in" value="0" min="0" max="11" step="1" autocomplete="off">
-            </div>
-          </div>
-          <div class="form-field">
-            <div class="field-hint" style="margin-top:-0.5rem;margin-bottom:0.75rem;">Run = half the building width (span ÷ 2). For a 30-ft wide building, run = 15 ft.</div>
-          </div>
-
-          <div class="form-field">
-            <label for="pitch">Roof Pitch (rise per 12" run)</label>
-            <select id="pitch">
-              <option value="2">2/12 — Nearly flat (2°)</option>
-              <option value="3">3/12 — Low slope (14°)</option>
-              <option value="4" selected>4/12 — Common low (18°)</option>
-              <option value="5">5/12 — Moderate (23°)</option>
-              <option value="6">6/12 — Most popular (27°)</option>
-              <option value="7">7/12 — Steeper (30°)</option>
-              <option value="8">8/12 — Steep (34°)</option>
-              <option value="9">9/12 — Very steep (37°)</option>
-              <option value="10">10/12 — High pitch (40°)</option>
-              <option value="12">12/12 — 45° equal pitch</option>
+  <section class="ac-calc-card" aria-label="Roof Rafter Length Calculator">
+    <div class="ac-calc-grid">
+      <div class="ac-inputs">
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rf-style">Roof Style</label>
+            <select id="rf-style">
+              <option value="gable" selected>Gable Roof (Run = Span ÷ 2)</option>
+              <option value="shed">Shed / Lean-To (Run = Full Span)</option>
             </select>
           </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="overhang_in">Overhang (inches)</label>
-              <input type="number" id="overhang_in" value="12" min="0" max="48" step="1" autocomplete="off">
-              <div class="field-hint">Eave overhang past wall plate</div>
-            </div>
-            <div class="form-field">
-              <label for="spacing">Spacing (inches O.C.)</label>
-              <select id="spacing">
-                <option value="12">12"</option>
-                <option value="16" selected>16" (standard)</option>
-                <option value="24">24"</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="bldg_length_ft">Building Length (feet)</label>
-              <input type="number" id="bldg_length_ft" value="40" min="1" max="300" step="1" autocomplete="off">
-            </div>
-            <div class="form-field">
-              <label for="lumber_size">Lumber Size</label>
-              <select id="lumber_size">
-                <option value="2x6">2×6</option>
-                <option value="2x8" selected>2×8</option>
-                <option value="2x10">2×10</option>
-                <option value="2x12">2×12</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="lumber_price">Lumber Price ($/linear ft)</label>
-            <input type="number" id="lumber_price" value="1.85" min="0.5" max="20" step="0.01" autocomplete="off">
-            <div class="field-hint">2026 avg: 2×8 ~$1.85/lf | 2×10 ~$2.20/lf | 2×12 ~$2.75/lf</div>
-          </div>
-
-          <button type="button" class="btn-calc" id="rafter-calc-btn">🏗️ Calculate Rafters</button>
-        </div>
-
-        <div class="calc-results-panel">
-          <h3 class="results-heading">Your Rafter Calculations</h3>
-          <p class="results-sub" id="results-desc">15 ft run, 4/12 pitch, 16" spacing, 40 ft building</p>
-
-          <!-- Roof SVG diagram -->
-          <div class="roof-diagram-wrap">
-            <div class="roof-diagram-title">Roof Cross-Section</div>
-            <svg id="roof-svg" width="220" height="110" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Base / wall plates -->
-              <line x1="10" y1="95" x2="210" y2="95" stroke="#94a3b8" stroke-width="3"/>
-              <!-- Left rafter -->
-              <line id="svg-rafter-l" x1="10" y1="95" x2="110" y2="30" stroke="#b45309" stroke-width="2.5"/>
-              <!-- Right rafter -->
-              <line id="svg-rafter-r" x1="210" y1="95" x2="110" y2="30" stroke="#b45309" stroke-width="2.5"/>
-              <!-- Ridge -->
-              <circle cx="110" cy="30" r="4" fill="#b45309"/>
-              <!-- Labels -->
-              <text x="55" y="68" font-size="10" fill="#92400e" font-weight="600" id="svg-run-label">Run: 15ft</text>
-              <text x="95" y="23" font-size="10" fill="#78350f" font-weight="700" id="svg-pitch-label">4/12</text>
-              <text x="118" y="62" font-size="9" fill="#64748b" id="svg-rafter-label">Rafter</text>
-              <!-- Dimensions -->
-              <line x1="10" y1="103" x2="110" y2="103" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
-              <line x1="10" y1="100" x2="10" y2="106" stroke="#94a3b8" stroke-width="1"/>
-              <line x1="110" y1="100" x2="110" y2="106" stroke="#94a3b8" stroke-width="1"/>
-            </svg>
-          </div>
-
-          <div class="result-boxe">
-            <div class="res-box primary">
-              <span class="res-val" id="res_rafter_length">15.62 ft</span>
-              <span class="res-lbl">Rafter Length (ridge to plate)</span>
-              <span class="res-sub" id="res_rafter_with_oh">+ 12" overhang = 16.62 ft total cut</span>
-            </div>
-            <div class="res-box">
-              <span class="res-val" id="res_ridge_length">40 ft</span>
-              <span class="res-lbl">Ridge Board Length</span>
-            </div>
-            <div class="res-box">
-              <span class="res-val" id="res_rafter_count">62</span>
-              <span class="res-lbl">Total Rafters (both sides)</span>
-            </div>
-            <div class="res-box">
-              <span class="res-val" id="res_board_feet">820</span>
-              <span class="res-lbl">Board Feet of Lumber</span>
-            </div>
-            <div class="res-box">
-              <span class="res-val" id="res_cost">$1,516</span>
-              <span class="res-lbl">Est. Lumber Cost</span>
-            </div>
-            <div class="res-box">
-              <span class="res-val" id="res_angle">18.4°</span>
-              <span class="res-lbl">Rafter Angle (slope)</span>
-            </div>
+          <div class="ac-field">
+            <label for="rf-span">Building Total Span (feet)</label>
+            <input type="number" id="rf-span" value="24" min="4" max="100" step="0.5">
+            <div class="ac-hint">Outside wall plate to outside wall plate</div>
           </div>
         </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rf-pitch">Roof Pitch (Rise per 12" Run)</label>
+            <select id="rf-pitch">
+              <option value="3">3/12 Pitch (14.0° — Low Slope)</option>
+              <option value="4">4/12 Pitch (18.4° — Ranch / Porch)</option>
+              <option value="5">5/12 Pitch (22.6° — Standard Residential)</option>
+              <option value="6" selected>6/12 Pitch (26.6° — Classic Gable)</option>
+              <option value="7">7/12 Pitch (30.3° — Craftsman)</option>
+              <option value="8">8/12 Pitch (33.7° — Traditional Steep)</option>
+              <option value="9">9/12 Pitch (36.9° — Snow Country)</option>
+              <option value="10">10/12 Pitch (39.8° — Colonial / Cape)</option>
+              <option value="12">12/12 Pitch (45.0° — Steep A-Frame)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="rf-overhang">Horizontal Overhang / Eave (inches)</label>
+            <input type="number" id="rf-overhang" value="16" min="0" max="48" step="1">
+            <div class="ac-hint">Standard US eave projection: 12" to 24"</div>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rf-ridge">Ridge Board Actual Thickness (in)</label>
+            <select id="rf-ridge">
+              <option value="1.5" selected>1-1/2" (Standard 2× Ridge Board)</option>
+              <option value="1.75">1-3/4" (Single LVL Ridge Beam)</option>
+              <option value="3.5">3-1/2" (Double LVL Ridge Beam)</option>
+              <option value="0">0" (No Ridge / Shed Wall Bearing)</option>
+            </select>
+          </div>
+          <div class="ac-field">
+            <label for="rf-lumber">Rafter Lumber Depth</label>
+            <select id="rf-lumber">
+              <option value="5.5">2×6 Rafter (5-1/2" actual)</option>
+              <option value="7.25" selected>2×8 Rafter (7-1/4" actual)</option>
+              <option value="9.25">2×10 Rafter (9-1/4" actual)</option>
+              <option value="11.25">2×12 Rafter (11-1/4" actual)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-form-row">
+          <div class="ac-field">
+            <label for="rf-blen">Roof / Building Length (feet)</label>
+            <input type="number" id="rf-blen" value="30" min="4" max="300" step="1">
+            <div class="ac-hint">Used to count total rafters &amp; roof area</div>
+          </div>
+          <div class="ac-field">
+            <label for="rf-space">Rafter Spacing (O.C.)</label>
+            <select id="rf-space">
+              <option value="16" selected>16 inches O.C. (Standard Stick-Frame)</option>
+              <option value="24">24 inches O.C. (Light Load / Engineered)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ac-btn-row">
+          <button type="button" class="ac-btn-primary" id="rf-calc-btn">Calculate Rafters</button>
+          <button type="button" class="ac-btn-reset" id="rf-reset-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="ac-outputs">
+        <div class="ac-primary-kpi">
+          <div class="ac-kpi-label">Exact Cut Rafter Length (Incl. Tail &amp; Ridge Deduction)</div>
+          <div class="ac-kpi-value" id="out-len">—</div>
+          <div class="ac-kpi-sub" id="out-sub">Calculating pitch multiplier and cut geometry...</div>
+        </div>
+
+        <div class="ac-kpi-grid">
+          <div class="ac-kpi-box">
+            <div class="lbl">Buy Standard Stock Length</div>
+            <div class="val" id="out-stock">—</div>
+            <div class="note" id="out-count">Total common rafters needed</div>
+          </div>
+          <div class="ac-kpi-box">
+            <div class="lbl">Roof Pitch &amp; Plumb Cut</div>
+            <div class="val" id="out-angle">—</div>
+            <div class="note" id="out-mult">Pitch multiplier factor</div>
+          </div>
+        </div>
+
+        <div class="ac-breakdown">
+          <h3>IRC R802 Framing &amp; Cut Layout Breakdown</h3>
+          <div class="ac-brow"><span>Effective Horizontal Run (Less ½ Ridge)</span><strong id="bd-run">—</strong></div>
+          <div class="ac-brow"><span>Total Ridge Height Above Top Plate</span><strong id="bd-rise">—</strong></div>
+          <div class="ac-brow"><span>Body Length (Ridge Face to Birdsmouth)</span><strong id="bd-body">—</strong></div>
+          <div class="ac-brow"><span>Sloped Tail Length (Eave Overhang)</span><strong id="bd-tail">—</strong></div>
+          <div class="ac-brow"><span>Max Birdsmouth Notch (IRC 1/3 Rule)</span><strong id="bd-birds">—</strong></div>
+          <div class="ac-brow"><span>Total Sloped Roof Area</span><strong id="bd-area">—</strong></div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- HOW TO USE -->
-    <section class="content-section" id="how-to-use">
-      <h2>How to Use the Rafter Calculator</h2>
-      <ul class="howto-list">
-        <li>
-          <strong>Enter the Run (half the building width)</strong>
-          <span>The "run" is the horizontal distance from the wall plate to the center ridge. It equals exactly half your total building width (span). For a 28-foot wide house, the run is 14 feet.</span>
-        </li>
-        <li>
-          <strong>Select your roof pitch</strong>
-          <span>Pitch is expressed as rise per 12-inch run. A 6/12 pitch rises 6 inches for every foot of horizontal run. Common residential pitches are 4/12 to 8/12. Select from the dropdown or use our pitch chart below.</span>
-        </li>
-        <li>
-          <strong>Enter overhang, spacing, and building length</strong>
-          <span>Overhang is how far the rafter extends past the wall plate (typical: 12–24 inches). Spacing is 16" or 24" on center. Building length determines how many rafters you need per side.</span>
-        </li>
-        <li>
-          <strong>Select lumber size and enter price</strong>
-          <span>Common rafter sizes are 2×6, 2×8, 2×10, and 2×12. Your local lumber yard can give you the current price per linear foot. The 2026 national average for 2×8 dimensional lumber is approximately $1.85/linear foot.</span>
-        </li>
-        <li>
-          <strong>Click Calculate</strong>
-          <span>Instantly get rafter length, total cut length (with overhang), ridge board length, rafter count, board feet, estimated cost, and rafter angle — everything you need to order materials and start framing.</span>
-        </li>
-      </ul>
-    </section>
+  <%- adMidContent1() %>
 
-    <!-- RAFTER FORMULA -->
-    <section class="content-section" id="rafter-formula">
-      <h2>Rafter Length Formula — The Math Explained</h2>
-      <p>
-        Rafter length is calculated using the <strong>Pythagorean theorem</strong>. A rafter, the horizontal run, and the vertical rise
-        form a right triangle — and you're solving for the hypotenuse (the rafter):
-      </p>
-      <div class="formula-box">
-        Rise = Run × (Pitch ÷ 12)<br>
-        <span>Rafter Length = √(Run² + Rise²)</span><br>
-        Total Cut Length = Rafter Length + Overhang Length<br>
-        Overhang Length = Overhang(in) ÷ 12 × √(1 + (Pitch/12)²)
-      </div>
-      <p>
-        <strong>Example: 15-foot run, 6/12 pitch, 12-inch overhang</strong>
-      </p>
-      <ul>
-        <li>Rise = 15 × (6 ÷ 12) = <strong>7.5 feet</strong></li>
-        <li>Rafter length = √(15² + 7.5²) = √(225 + 56.25) = √281.25 = <strong>16.77 feet</strong></li>
-        <li>Overhang run = 12 in = 1 ft | Overhang rise = 1 × 0.5 = 0.5 ft</li>
-        <li>Overhang segment = √(1² + 0.5²) = <strong>1.12 feet</strong></li>
-        <li>Total cut length = 16.77 + 1.12 = <strong>17.89 feet</strong></li>
-      </ul>
-      <div class="info-box">
-        💡 <strong>Framing square shortcut:</strong> Professional framers use a framing square. For a 6/12 pitch, set the square's tongue at 6" and the blade at 12". The hypotenuse of each 12" step equals your rafter unit length (13.42" for 6/12).
-      </div>
-    </section>
+  <section class="ac-section">
+    <h2>How Common Roof Rafter Lengths Are Calculated</h2>
+    <p>
+      Carpenters calculate common roof rafters using the <strong>Pitch Multiplier Method</strong> (derived from the Pythagorean theorem), deducting half the ridge board's actual thickness from the horizontal run before multiplying by the slope factor, and adding the sloped overhang tail past the exterior wall plate:
+    </p>
+    <div class="ac-formula">
+Horizontal Run (Gable) = (Building Span ÷ 2) − (Ridge Board Thickness ÷ 2)
+Pitch Multiplier       = √(1 + (Pitch ÷ 12)²)
+Rafter Body Length     = Effective Run × Pitch Multiplier
+Sloped Tail Length     = Horizontal Overhang × Pitch Multiplier
+Total Cut Length       = Rafter Body Length + Sloped Tail Length
+Plumb Cut Angle        = arctan(Pitch ÷ 12)   |   Seat Cut = 90° − Plumb Cut
+    </div>
+    <h3>IRC Section R802 Stick-Framing Rules Carpenters Follow</h3>
+    <ul>
+      <li><strong>Ridge Board Deduction (IRC R802.3):</strong> A standard 2× ridge board is <strong>1-1/2 inches</strong> thick, so deduct <strong>3/4 inch</strong> horizontally (which equals <code>0.75" × Pitch Multiplier</code> along the slope—roughly 13/16" on a 6/12 roof) from the centerline line length so the rafters don't push the exterior walls outward.</li>
+      <li><strong>IRC R802.7 Birdsmouth Notch Limit:</strong> The vertical heel cut of the birdsmouth must <strong>never exceed one-third (1/3)</strong> of the rafter's actual depth (e.g., max 2-3/8" on a 2×8 rafter) so the rafter resists splitting under snow and live loads.</li>
+      <li><strong>Ridge Board Depth Rule:</strong> Per IRC R802.3, the ridge board must be at least 1 nominal size deeper than the common rafters (e.g., use a 2×10 ridge board with 2×8 rafters) so the entire angled plumb cut bears fully against the ridge face.</li>
+      <li><strong>Ceiling Joists / Collar Ties Prevent Wall Spread:</strong> A non-structural ridge board relies on continuous ceiling joists (or engineered rafter ties in the lower third of the roof height) to resist outward horizontal thrust at the wall top plates.</li>
+    </ul>
+  </section>
 
-    <!-- PITCH CHART -->
-    <section class="content-section" id="roof-pitch-chart">
-      <h2>Roof Pitch Chart & Common Uses</h2>
-      <table class="data-table">
+  <section class="ac-section">
+    <h2>US Roof Pitch Multiplier &amp; Ridge Deduction Chart (3/12 to 12/12)</h2>
+    <p>
+      Complete carpenter's pitch reference showing exact slope multipliers, roof angles, rafter length per foot of horizontal run, and ridge board slope deductions for a standard <strong>1-1/2" ridge board</strong>:
+    </p>
+    <div class="ac-table-wrap">
+      <table class="ac-table">
         <thead>
-          <tr><th>Pitch</th><th>Angle</th><th>Multiplier*</th><th>Best For</th><th>Common Regions</th></tr>
+          <tr>
+            <th>Roof Pitch</th>
+            <th>Pitch Multiplier</th>
+            <th>Roof Angle</th>
+            <th>Length / 1 ft Run</th>
+            <th>1-1/2" Ridge Deduction</th>
+            <th>12-ft Run Body Length</th>
+            <th>Common US Roof Use</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td class="val">2/12</td><td>9.5°</td><td>1.014</td><td>Porch overhangs, sheds</td><td>Hot, dry climates (AZ, NV)</td></tr>
-          <tr><td class="val">3/12</td><td>14.0°</td><td>1.031</td><td>Low-slope commercial</td><td>Southern US</td></tr>
-          <tr><td class="val">4/12</td><td>18.4°</td><td>1.054</td><td>Ranch-style homes</td><td>Southeast, Southwest</td></tr>
-          <tr><td class="val">6/12</td><td>26.6°</td><td>1.118</td><td>Most popular residential</td><td>Nationwide</td></tr>
-          <tr><td class="val">8/12</td><td>33.7°</td><td>1.202</td><td>Traditional colonial homes</td><td>Northeast, Midwest</td></tr>
-          <tr><td class="val">10/12</td><td>39.8°</td><td>1.302</td><td>Cape Cod, steep-slope areas</td><td>New England</td></tr>
-          <tr><td class="val">12/12</td><td>45.0°</td><td>1.414</td><td>A-frames, steep snow-load roofs</td><td>Mountain regions (CO, WA, MT)</td></tr>
+          <tr><td><strong>3/12</strong></td><td>1.0308</td><td>14.0°</td><td>12-3/8 in</td><td>0.77" (~3/4")</td><td>12' 3-11/16"</td><td>Low-slope porches, modern sheds</td></tr>
+          <tr><td><strong>4/12</strong></td><td>1.0541</td><td>18.4°</td><td>12-5/8 in</td><td>0.79" (~13/16")</td><td>12' 7"</td><td>Ranch homes, standard shingle min</td></tr>
+          <tr><td><strong>5/12</strong></td><td>1.0833</td><td>22.6°</td><td>13 in</td><td>0.81" (~13/16")</td><td>12' 11-3/16"</td><td>Suburban gables, easy walkability</td></tr>
+          <tr><td><strong>6/12</strong></td><td>1.1180</td><td>26.6°</td><td>13-7/16 in</td><td>0.84" (~13/16")</td><td>13' 4-5/16"</td><td>Most common US residential pitch</td></tr>
+          <tr><td><strong>7/12</strong></td><td>1.1577</td><td>30.3°</td><td>13-7/8 in</td><td>0.87" (~7/8")</td><td>13' 9-13/16"</td><td>Craftsman homes, good snow shed</td></tr>
+          <tr><td><strong>8/12</strong></td><td>1.2019</td><td>33.7°</td><td>14-7/16 in</td><td>0.90" (~7/8")</td><td>14' 4-1/8"</td><td>Traditional two-story gables</td></tr>
+          <tr><td><strong>9/12</strong></td><td>1.2500</td><td>36.9°</td><td>15 in</td><td>0.94" (~15/16")</td><td>14' 11-1/16"</td><td>Northern snow-load roofs</td></tr>
+          <tr><td><strong>10/12</strong></td><td>1.3017</td><td>39.8°</td><td>15-5/8 in</td><td>0.98" (~1")</td><td>15' 6-7/16"</td><td>Cape Cod / steep colonial</td></tr>
+          <tr><td><strong>11/12</strong></td><td>1.3566</td><td>42.5°</td><td>16-1/4 in</td><td>1.02" (~1")</td><td>16' 2-1/8"</td><td>Steep architectural gables</td></tr>
+          <tr><td><strong>12/12</strong></td><td>1.4142</td><td>45.0°</td><td>16-15/16 in</td><td>1.06" (~1-1/16")</td><td>16' 10-5/8"</td><td>A-frame, bonus attic rooms</td></tr>
         </tbody>
       </table>
-      <p style="font-size:0.85rem;color:#94a3b8;">*Multiplier: multiply the run by this factor to get the rafter length (before overhang). E.g., 6/12 pitch × 15 ft run × 1.118 = 16.77 ft rafter.</p>
-    </section>
+    </div>
+  </section>
 
-    <!-- RAFTER COUNT -->
-    <section class="content-section" id="rafter-count">
-      <h2>How Many Rafters Do I Need?</h2>
-      <p>
-        The number of rafters per side is determined by your building length and rafter spacing. Here's the formula:
-      </p>
-      <div class="formula-box">
-        Rafters per side = ⌈(Building Length ÷ Spacing) + 1⌉ × 2 sides<br>
-        <span>Add 10% for waste, cuts, and extras</span>
-      </div>
-      <table class="data-table">
-        <thead>
-          <tr><th>Building Length</th><th>16" Spacing (per side)</th><th>24" Spacing (per side)</th><th>Total @ 16" (both sides)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>20 ft</td><td>16</td><td>11</td><td class="val">32</td></tr>
-          <tr><td>30 ft</td><td>23</td><td>16</td><td class="val">46</td></tr>
-          <tr><td>40 ft</td><td>31</td><td>21</td><td class="val">62</td></tr>
-          <tr><td>50 ft</td><td>39</td><td>26</td><td class="val">78</td></tr>
-          <tr><td>60 ft</td><td>46</td><td>31</td><td class="val">92</td></tr>
-        </tbody>
-      </table>
-    </section>
+  <%- adMidContent2() %>
 
-    <!-- LUMBER SIZING -->
-    <section class="content-section" id="lumber-sizing">
-      <h2>Rafter Lumber Sizing Guide (2026)</h2>
-      <p>Rafter size depends on span, spacing, wood species, and roof load. Use this quick reference:</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>Lumber Size</th><th>Max Span @ 16" Spacing</th><th>Max Span @ 24" Spacing</th><th>2026 Avg Price/LF</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="val">2×6</td><td>up to 13–14 ft</td><td>up to 11–12 ft</td><td>~$1.10“$1.40</td></tr>
-          <tr><td class="val">2×8</td><td>up to 17–18 ft</td><td>up to 14–15 ft</td><td>~$1.70“$2.00</td></tr>
-          <tr><td class="val">2×10</td><td>up to 21–22 ft</td><td>up to 18–19 ft</td><td>~$2.10“$2.40</td></tr>
-          <tr><td class="val">2×12</td><td>up to 25–26 ft</td><td>up to 22–23 ft</td><td>~$2.60“$3.00</td></tr>
-        </tbody>
-      </table>
-      <div class="info-box">
-        ⚠️ <strong>Always check local building codes.</strong> Rafter span tables in IRC (International Residential Code) are the legal standard. Snow load zones, wind zones, and local amendments can require larger lumber than these general guidelines.
-      </div>
-    </section>
+  <section class="ac-section">
+    <h2>Two Worked US Roof Rafter Examples</h2>
+    <div class="ac-ex-grid">
+      <article class="ac-ex-card">
+        <h3>Example 1: 24×30 ft Detached Garage Gable Roof (6/12 Pitch)</h3>
+        <p>
+          Stick-framing a 24 ft wide × 30 ft long garage with 2×8 rafters at 16" O.C., a 1-1/2" (2×10) ridge board, and 16-inch horizontal overhangs.
+        </p>
+        <ul>
+          <li><strong>Effective Run:</strong> (24 ÷ 2) − (0.75 ÷ 12) = <strong>11.9375 ft</strong> (143-1/4")</li>
+          <li><strong>Body + Tail (@ 1.1180×):</strong> 13.346 ft body + 1.491 ft tail = <strong>14.84 ft (14' 10-1/16")</strong> → buy <strong>16-ft 2×8s</strong></li>
+          <li><strong>Total Rafters (Both Sides):</strong> (ceil(30×12 ÷ 16) + 1) × 2 = 24 × 2 = <strong>48 common rafters</strong> (order 52 w/ spares)</li>
+        </ul>
+      </article>
 
-    <!-- TYPES OF RAFTERS -->
-    <section class="content-section" id="types-of-rafter">
-      <h2>Types of Rafters</h2>
-      <ul>
-        <li><strong>Common Rafter:</strong> Runs perpendicular from wall plate to ridge board. Most standard rafter in gable roof construction. This calculator focuses on common rafters.</li>
-        <li><strong>Hip Rafter:</strong> Runs diagonally from a corner of the building to the ridge, forming the hip on a hip roof. Hip rafters are longer than common rafters at the same pitch and require compound-angle cuts.</li>
-        <li><strong>Valley Rafter:</strong> Forms the internal angle where two roof sections meet. Found in L-shaped houses or any intersecting roof planes.</li>
-        <li><strong>Jack Rafter:</strong> A shorter rafter that runs from the wall plate to a hip or valley rafter rather than to the ridge board. Used to fill in the triangular sections of hip or valley roofs.</li>
-        <li><strong>Collar Tie:</strong> Not technically a rafter — a horizontal member connecting opposing rafters to prevent spreading. Required by code at or near the ridge.</li>
-      </ul>
-    </section>
+      <article class="ac-ex-card">
+        <h3>Example 2: 12×20 ft Shed Lean-To Roof (4/12 Pitch)</h3>
+        <p>
+          Single-slope shed spanning 12 ft wall-to-wall with 12-inch front and rear overhangs (24" total projection), no ridge board, 2×6 rafters @ 24" O.C.
+        </p>
+        <ul>
+          <li><strong>Total Horizontal Run + Overhangs:</strong> 12 ft + 2 ft = <strong>14.0 ft</strong></li>
+          <li><strong>Cut Length (@ 1.0541×):</strong> 14.0 × 1.0541 = <strong>14.76 ft (14' 9-1/8")</strong> → buy <strong>16-ft 2×6s</strong></li>
+          <li><strong>Rafter Count:</strong> ceil(20×12 ÷ 24) + 1 = <strong>11 rafters</strong> (+2 barge rafters for gable overhangs)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
-    <!-- WORKED EXAMPLE -->
-    <section class="content-section" id="worked-example">
-      <h2>Worked Example — 40-Foot Ranch Home, 6/12 Pitch</h2>
-      <p>Let's work through a real project: a 40-foot wide, 60-foot long ranch home with a 6/12 pitch, 16-inch rafter spacing, and 18-inch overhang.</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>Calculation</th><th>Formula</th><th>Result</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Run</strong></td><td>40 ft ÷ 2</td><td class="val">20 ft</td></tr>
-          <tr><td><strong>Rise</strong></td><td>20 × (6/12)</td><td class="val">10 ft</td></tr>
-          <tr><td><strong>Rafter length</strong></td><td>√(20² + 10²) = √500</td><td class="val">22.36 ft</td></tr>
-          <tr><td><strong>Overhang length</strong></td><td>1.5 ft × 1.118</td><td class="val">1.68 ft</td></tr>
-          <tr><td><strong>Total cut length</strong></td><td>22.36 + 1.68</td><td class="val">24.04 ft</td></tr>
-          <tr><td><strong>Rafters per side</strong></td><td>(60 ft × 12 ÷ 16) + 1</td><td class="val">46</td></tr>
-          <tr><td><strong>Total rafters</strong></td><td>46 × 2 sides + 10% waste</td><td class="val">102</td></tr>
-          <tr><td><strong>Linear feet of lumber</strong></td><td>102 × 24.04 ft</td><td class="val">2,452 lf</td></tr>
-          <tr><td><strong>Estimated cost (2×10 @ $2.20/lf)</strong></td><td>2,452 × $2.20</td><td class="val">$5,394</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- FAQ -->
-    <section class="content-section" id="faq">
-      <h2>Frequently Asked Questions — Rafter Calculator</h2>
-      <div class="faq-item open">
-        <div class="faq-q">How do you calculate rafter length?</div>
-        <div class="faq-a">Use the Pythagorean theorem: <strong>Rafter Length = √(Run² + Rise²)</strong>, where Rise = Run × (Pitch ÷ 12). Add the overhang length to get total cut length. Example: 15-ft run, 6/12 pitch → Rise = 7.5 ft → Rafter = √(225 + 56.25) = 16.77 ft.</div>
+  <section class="ac-section">
+    <h2>Frequently Asked Questions About Roof Rafter Calculations</h2>
+    <div class="ac-faq-list">
+      <div class="ac-faq-item">
+        <h3>1. How do you calculate common roof rafter length?</h3>
+        <p>Take half the building span (for a gable roof), subtract half the ridge board thickness (3/4" for a standard 2× ridge), multiply by the <strong>pitch multiplier</strong> (<code>√(1 + (Pitch/12)²)</code>), and add the sloped overhang tail (<code>Overhang × Pitch Multiplier</code>).</p>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">What is roof pitch and how do I measure it?</div>
-        <div class="faq-a">Roof pitch is rise over run, expressed as X/12. Place a 12-inch level horizontally on the roof surface, hold it level, and measure the vertical distance from the level's end to the roof — that's your rise. A 6-inch rise = 6/12 pitch.</div>
+      <div class="ac-faq-item">
+        <h3>2. How much do you subtract from a rafter for a 2× ridge board?</h3>
+        <p>Subtract <strong>3/4 inch horizontally</strong> (half of the 1-1/2" actual lumber thickness) before computing the slope, or measure <strong>3/4" × Pitch Multiplier</strong> along the sloped top edge back from the theoretical ridge centerline (~13/16" on a 6/12 pitch).</p>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">What is the most common roof pitch in the US?</div>
-        <div class="faq-a"><strong>6/12 pitch</strong> is the most popular across the country. 4/12 is common in warmer climates. Steeper pitches (8/12–12/12) are used in heavy-snow regions.</div>
+      <div class="ac-faq-item">
+        <h3>3. How deep can you cut a birdsmouth notch in a roof rafter?</h3>
+        <p>Under IRC Section R802.7, never notch a rafter deeper than <strong>one-third (1/3)</strong> of its actual depth—at most 1-13/16" on a 2×6, <strong>2-3/8" on a 2×8</strong>, or 3-1/16" on a 2×10—while keeping full bearing across the wall top plate.</p>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">How many rafters do I need?</div>
-        <div class="faq-a">Per side: (Building length in inches ÷ spacing in inches) + 1, rounded up. Double it for both sides. Add 10% for waste. For a 40-ft building at 16" spacing: (480 ÷ 16) + 1 = 31 per side = 62 total × 1.1 = 68.</div>
+      <div class="ac-faq-item">
+        <h3>4. What stock lumber length should I buy for my calculated rafter length?</h3>
+        <p>US dimensional framing lumber is stocked in even 2-foot increments (<strong>8', 10', 12', 14', 16', 18', 20'</strong>). Always round your exact total cut length (body + overhang tail) UP to the next even foot—for example, a 14' 10" rafter requires <strong>16-foot stock</strong>.</p>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">What size lumber should I use for rafters?</div>
-        <div class="faq-a">Quick reference: <strong>2×6</strong> up to 14-ft spans, <strong>2×8</strong> up to 18-ft spans, <strong>2×10</strong> up to 22-ft spans, <strong>2×12</strong> up to 26-ft spans (at 16" spacing, standard lumber grade). Always verify with IRC span tables for your specific load zone.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What is a ridge board and how long should it be?</div>
-        <div class="faq-a">The ridge board runs at the peak of the roof. Its length equals the building length (for a simple gable). It should be one size larger than the rafter lumber (e.g., 2×10 ridge for 2×8 rafters).</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What is the difference between common, hip, valley, and jack rafters?</div>
-        <div class="faq-a">Common rafters go straight from wall to ridge. Hip rafters run diagonally to a corner on hip roofs. Valley rafters sit in the inside angle where two roof sections meet. Jack rafters are short rafters that connect to a hip or valley rafter instead of the ridge.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Do I need a building permit for roofing work?</div>
-        <div class="faq-a">Yes, for any structural roofing work (rafter replacement, new framing, additions) in most US jurisdictions. Shingle-only replacement may not require a permit everywhere. Check with your local building department before starting work.</div>
-      </div>
-    </section>
-
-  </div><!-- /main-content -->
-
-  <!-- RIGHT SIDEBAR -->
-  <aside class="right-sidebar">
-
-    <div class="sidebar-widget">
-      <div class="widget-header-amber">
-        <div class="widget-title">📐 Pitch Multipliers</div>
-        <div class="widget-sub">Rafter ÷ Run factor</div>
-      </div>
-      <div class="widget-body">
-        <div class="widget-row"><div><div class="widget-label">4/12 Pitch</div><div class="widget-sublabel">18° slope</div></div><div class="widget-value">× 1.054</div></div>
-        <div class="widget-row"><div><div class="widget-label">6/12 Pitch</div><div class="widget-sublabel">27° slope</div></div><div class="widget-value">× 1.118</div></div>
-        <div class="widget-row"><div><div class="widget-label">8/12 Pitch</div><div class="widget-sublabel">34° slope</div></div><div class="widget-value">× 1.202</div></div>
-        <div class="widget-row"><div><div class="widget-label">10/12 Pitch</div><div class="widget-sublabel">40° slope</div></div><div class="widget-value">× 1.302</div></div>
-        <div class="widget-row"><div><div class="widget-label">12/12 Pitch</div><div class="widget-sublabel">45° slope</div></div><div class="widget-value">× 1.414</div></div>
+      <div class="ac-faq-item">
+        <h3>5. What is the minimum roof pitch for standard asphalt shingles?</h3>
+        <p>Under IRC R905.2.2, standard architectural asphalt shingles require a minimum <strong>2/12 pitch</strong> with double underlayment, while <strong>4/12 pitch</strong> is the standard threshold for single-layer synthetic underlayment and reliable long-term drainage.</p>
       </div>
     </div>
+    <p class="ac-disclaimer">
+      Disclaimer: Geometry results compute exact common rafter lengths for straight-run gable and shed roofs. Always verify rafter species, grade (#2 SPF / Douglas Fir / SYP), live snow load, and maximum allowable clear span against IRC Table R802.4.1 and local building codes.
+    </p>
+  </section>
 
-    <div class="quick-access-widget">
-      <div class="widget-head">🔗 Construction Calculators</div>
-      <ul class="widget-link">
-        <li><a href="<%= baseUrl %>/construction/linear-feet-calculator">📏 Linear Feet Calculator</a></li>
-        <li><a href="<%= baseUrl %>/construction/concrete-calculator">🧱 Concrete Calculator</a></li>
-        <li><a href="<%= baseUrl %>/construction/home-addition-cost-calculator">🏠 Home Addition Cost</a></li>
-        <li><a href="<%= baseUrl %>/calculators/board-foot.php">🪵 Board Foot Calculator</a></li>
-        <li><a href="<%= baseUrl %>/real-estate/home-inspection-cost-calculator">🔍 Home Inspection Cost</a></li>
-      </ul>
-    </div>
+  <%- adAfterFAQ() %>
 
-  </aside>
-
-</div><!-- /rafter-page-wrap -->
+  <section class="ac-section">
+    <h2>Related Framing, Carpentry &amp; Lumber Calculators</h2>
+    <nav class="ac-related-grid" aria-label="Related Calculators">
+      <a class="ac-rel-link" href="/construction/wall-stud-calculator">
+        <strong>Wall Stud Calculator</strong>
+        <span>Estimate 2×4/2×6 wall studs, double top plates, and sheathing.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/board-foot-calculator">
+        <strong>Board Foot Calculator</strong>
+        <span>Calculate lumber board footage and 2026 timber pricing.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/stair-calculator">
+        <strong>Stair Stringer Calculator</strong>
+        <span>Calculate IRC-compliant stair rise, run, and 2×12 stringer cuts.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/linear-feet-calculator">
+        <strong>Linear Feet Calculator</strong>
+        <span>Total fascia, soffit, ridge board, and framing linear footage.</span>
+      </a>
+      <a class="ac-rel-link" href="/construction/home-addition-cost-calculator">
+        <strong>Home Addition Cost Calculator</strong>
+        <span>Estimate complete roof-to-foundation home addition costs.</span>
+      </a>
+      <a class="ac-rel-link" href="/blog/how-to-calculate-roof-square-footage">
+        <strong>Roof Square Footage Guide</strong>
+        <span>Learn how roof pitch affects total roofing squares &amp; bundles.</span>
+      </a>
+    </nav>
+  </section>
 </main>
 
 <script>
 (function () {
-  // Pitch multiplier lookup
-  var PITCH_MULT = {2:1.014,3:1.031,4:1.054,5:1.083,6:1.118,7:1.158,8:1.202,9:1.250,10:1.302,12:1.414};
-  // Board feet per linear foot per size
-  var BF_FACTOR = {'2x6':1.0,'2x8':1.333,'2x10':1.667,'2x12':2.0};
+  function num(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
 
-  function fmtFt(v) {
-    return v.toFixed(2) + ' ft';
-  }
-  function fmtInt(v) {
-    return Math.round(v).toLocaleString('en-US');
-  }
-  function fmtDollar(v) {
-    return '$' + Math.round(v).toLocaleString('en-US');
+  function toFtIn(feet) {
+    var totalIn = feet * 12;
+    var ft = Math.floor(totalIn / 12);
+    var remIn = totalIn - ft * 12;
+    var wholeIn = Math.floor(remIn);
+    var sixteenths = Math.round((remIn - wholeIn) * 16);
+    if (sixteenths === 16) { wholeIn += 1; sixteenths = 0; }
+    if (wholeIn === 12) { ft += 1; wholeIn = 0; }
+    var frac = '';
+    if (sixteenths > 0) {
+      var n = sixteenths, d = 16;
+      while (n % 2 === 0 && d % 2 === 0) { n /= 2; d /= 2; }
+      frac = '-' + n + '/' + d;
+    }
+    return ft + "' " + wholeIn + frac + '"';
   }
 
   function calculate() {
-    var runFt     = parseFloat(document.getElementById('run_ft').value)     || 0;
-    var runIn     = parseFloat(document.getElementById('run_in').value)      || 0;
-    var run       = runFt + runIn / 12;
-    var pitch     = parseFloat(document.getElementById('pitch').value)       || 6;
-    var overhangIn= parseFloat(document.getElementById('overhang_in').value) || 12;
-    var spacing   = parseFloat(document.getElementById('spacing').value)     || 16;
-    var bldgLen   = parseFloat(document.getElementById('bldg_length_ft').value) || 40;
-    var lumberSize= document.getElementById('lumber_size').value;
-    var pricePerLF= parseFloat(document.getElementById('lumber_price').value)|| 1.85;
+    var style = document.getElementById('rf-style').value;
+    var span = num('rf-span');
+    var pitch = num('rf-pitch');
+    var overhangIn = num('rf-overhang');
+    var ridgeIn = num('rf-ridge');
+    var lumberDepth = num('rf-lumber') || 7.25;
+    var bLen = num('rf-blen');
+    var space = parseInt(document.getElementById('rf-space').value, 10) || 16;
 
-    if (run <= 0) return;
+    var rawRunFt = style === 'gable' ? span / 2 : span;
+    var ridgeDedFt = style === 'gable' ? (ridgeIn / 2) / 12 : 0;
+    var effRunFt = Math.max(0.5, rawRunFt - ridgeDedFt);
 
-    var mult       = PITCH_MULT[pitch] || 1.118;
-    var rise       = run * (pitch / 12);
-    var rafterLen  = Math.sqrt(run * run + rise * rise); // Pythagorean
+    var mult = Math.sqrt(1 + Math.pow(pitch / 12, 2));
+    var angleDeg = Math.atan(pitch / 12) * (180 / Math.PI);
+    var seatDeg = 90 - angleDeg;
 
-    // Overhang segment along the rafter slope
-    var ovFt        = overhangIn / 12;
-    var ovRise      = ovFt * (pitch / 12);
-    var ovRafter    = Math.sqrt(ovFt * ovFt + ovRise * ovRise);
-    var totalCut    = rafterLen + ovRafter;
+    var bodyFt = effRunFt * mult;
+    var tailFt = (overhangIn / 12) * mult;
+    var totalCutFt = bodyFt + tailFt;
+    var riseFt = rawRunFt * (pitch / 12);
 
-    // Rafter count (per side = ceil(length_in / spacing) + 1)
-    var perSide    = Math.ceil((bldgLen * 12) / spacing) + 1;
-    var totalCount = perSide * 2;
-    var withWaste  = Math.ceil(totalCount * 1.10);
+    var stockFt = Math.max(8, Math.ceil(totalCutFt / 2) * 2);
+    var raftersPerSide = Math.ceil((bLen * 12) / space) + 1;
+    var totalRafters = style === 'gable' ? raftersPerSide * 2 : raftersPerSide;
+    var orderRafters = Math.ceil(totalRafters * 1.08);
+    var maxNotchIn = lumberDepth / 3;
 
-    // Ridge board = building length
-    var ridgeLen = bldgLen;
+    var roofSqFt = (style === 'gable' ? 2 : 1) * totalCutFt * (bLen + 2);
+    var roofSquares = roofSqFt / 100;
 
-    // Linear feet ordered (with waste, rounded up to next 2-ft increment)
-    var totalLF     = withWaste * Math.ceil(totalCut / 2) * 2;
-    var boardFeet   = totalLF * BF_FACTOR[lumberSize];
-    var cost        = totalLF * pricePerLF;
+    document.getElementById('out-len').textContent = toFtIn(totalCutFt);
+    document.getElementById('out-sub').textContent =
+      totalCutFt.toFixed(2) + ' ft (' + (totalCutFt * 12).toFixed(1) + ' in) exact cut length';
+    document.getElementById('out-stock').textContent = stockFt + '-ft Stock';
+    document.getElementById('out-count').textContent =
+      totalRafters + ' exact rafters (' + orderRafters + ' w/ 8% spares)';
+    document.getElementById('out-angle').textContent = angleDeg.toFixed(1) + '°';
+    document.getElementById('out-mult').textContent =
+      'Multiplier ' + mult.toFixed(4) + '× | Seat cut ' + seatDeg.toFixed(1) + '°';
 
-    // Angle
-    var angleRad = Math.atan(rise / run);
-    var angleDeg = (angleRad * 180 / Math.PI).toFixed(1);
-
-    document.getElementById('res_rafter_length').textContent = fmtFt(rafterLen);
-    document.getElementById('res_rafter_with_oh').textContent = '+ ' + overhangIn + '" overhang = ' + fmtFt(totalCut) + ' total cut';
-    document.getElementById('res_ridge_length').textContent  = fmtInt(ridgeLen) + ' ft';
-    document.getElementById('res_rafter_count').textContent  = fmtInt(withWaste);
-    document.getElementById('res_board_feet').textContent    = fmtInt(boardFeet) + ' bf';
-    document.getElementById('res_cost').textContent          = fmtDollar(cost);
-    document.getElementById('res_angle').textContent         = angleDeg + '°';
-    document.getElementById('results-desc').textContent      = run.toFixed(1) + ' ft run, ' + pitch + '/12 pitch, ' + spacing + '" spacing, ' + bldgLen + ' ft bldg';
-
-    // Update SVG diagram ridge height proportionally
-    var maxPitch = 12; var minH = 45; var maxH = 85;
-    var ridgeY = 95 - ((pitch / maxPitch) * (95 - 25));
-    ridgeY = Math.max(15, Math.min(80, ridgeY));
-    document.getElementById('svg-rafter-l').setAttribute('x2', '110');
-    document.getElementById('svg-rafter-l').setAttribute('y2', ridgeY);
-    document.getElementById('svg-rafter-r').setAttribute('x2', '110');
-    document.getElementById('svg-rafter-r').setAttribute('y2', ridgeY);
-    document.querySelector('#roof-svg circle').setAttribute('cy', ridgeY);
-    document.getElementById('svg-pitch-label').setAttribute('y', ridgeY - 7);
-    document.getElementById('svg-pitch-label').textContent = pitch + '/12';
-    document.getElementById('svg-run-label').textContent = 'Run: ' + run.toFixed(0) + 'ft';
+    document.getElementById('bd-run').textContent = toFtIn(effRunFt) + ' (' + effRunFt.toFixed(2) + ' ft)';
+    document.getElementById('bd-rise').textContent = toFtIn(riseFt) + ' (' + riseFt.toFixed(2) + ' ft)';
+    document.getElementById('bd-body').textContent = toFtIn(bodyFt) + ' (' + bodyFt.toFixed(2) + ' ft)';
+    document.getElementById('bd-tail').textContent = toFtIn(tailFt) + ' (' + (tailFt * 12).toFixed(1) + ' in)';
+    document.getElementById('bd-birds').textContent = 'Max ' + maxNotchIn.toFixed(2) + '" deep (1/3 of ' + lumberDepth + '")';
+    document.getElementById('bd-area').textContent = Math.round(roofSqFt).toLocaleString('en-US') + ' sq ft (~' + roofSquares.toFixed(1) + ' roofing squares)';
   }
 
-  // Event listeners
-  ['run_ft','run_in','overhang_in','bldg_length_ft','lumber_price'].forEach(function(id) {
+  ['rf-style', 'rf-span', 'rf-pitch', 'rf-overhang', 'rf-ridge', 'rf-lumber', 'rf-blen', 'rf-space'].forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) { el.addEventListener('input', calculate); }
+    if (el) {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    }
   });
-  ['pitch','spacing','lumber_size'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) { el.addEventListener('change', calculate); }
+  document.getElementById('rf-calc-btn').addEventListener('click', calculate);
+  document.getElementById('rf-reset-btn').addEventListener('click', function () {
+    document.getElementById('rf-style').value = 'gable';
+    document.getElementById('rf-span').value = '24';
+    document.getElementById('rf-pitch').value = '6';
+    document.getElementById('rf-overhang').value = '16';
+    document.getElementById('rf-ridge').value = '1.5';
+    document.getElementById('rf-lumber').value = '7.25';
+    document.getElementById('rf-blen').value = '30';
+    document.getElementById('rf-space').value = '16';
+    calculate();
   });
-  document.getElementById('rafter-calc-btn').addEventListener('click', calculate);
 
-  // FAQ accordion
-  document.querySelectorAll('.faq-q').forEach(function(q) {
-    q.addEventListener('click', function() {
-      var item = q.parentElement;
-      var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(function(o) { o.classList.remove('open'); });
-      if (!wasOpen) item.classList.add('open');
-    });
-  });
-
-  calculate(); // init
+  calculate();
 })();
 </script>
+
 <%- include('../../partials/footer') %>

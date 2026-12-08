@@ -115,9 +115,13 @@ function buildLocals(req: Request, slugKey: string, extra: Record<string, unknow
   const currentYearMonth = `${currentYear}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
   const rawPath = req.path || '/';
-  let normPath = rawPath.replace(/\/+$/, '').toLowerCase();
-  if (!normPath) normPath = '/';
-  const canonicalUrl = `https://americacalculator.com${normPath}`;
+  const canonicalPath =
+    slugKey === 'index'
+      ? '/'
+      : slugKey.endsWith('/index')
+      ? `/${slugKey.replace(/\/index$/, '/')}`
+      : `/${slugKey}`;
+  const canonicalUrl = `https://americacalculator.com${canonicalPath.toLowerCase()}`;
 
   const meta = pagesMeta[slugKey] || {};
   const currentPage = path.basename(slugKey);
@@ -168,6 +172,29 @@ const NOINDEX_SLUGS = new Set<string>([
   '404',
 ]);
 
+function defaultExtrasForSlug(slugKey: string): Record<string, unknown> {
+  switch (slugKey) {
+    case 'construction/stair-calculator':
+      return calculateStairDefaults({});
+    case 'construction/asphalt-calculator':
+    case 'loan-calculators/cd-interest-calculator':
+    case 'business/freight-class-calculator':
+      return { post: {}, result: null };
+    case 'loan-calculators/personal-loan-calculator':
+      return calculatePersonalLoan(null);
+    case 'contact':
+      return {
+        success: false,
+        errors: [],
+        mailerError: '',
+        form: { name: '', email: '', subject: '', message: '' },
+        csrfToken: createCsrfToken(),
+      };
+    default:
+      return {};
+  }
+}
+
 function renderPage(req: Request, res: Response, slugKey: string, extra: Record<string, unknown> = {}) {
   const viewFile = path.join(PAGES_DIR, `${slugKey}.ejs`);
   if (!fs.existsSync(viewFile)) {
@@ -177,7 +204,8 @@ function renderPage(req: Request, res: Response, slugKey: string, extra: Record<
   if (isNoindex) {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   }
-  return res.render(`pages/${slugKey}`, buildLocals(req, slugKey, { noindex: isNoindex, ...extra }));
+  const mergedExtra = { ...defaultExtrasForSlug(slugKey), ...extra };
+  return res.render(`pages/${slugKey}`, buildLocals(req, slugKey, { noindex: isNoindex, ...mergedExtra }));
 }
 
 function render404(req: Request, res: Response) {
@@ -231,19 +259,26 @@ const REDIRECTS: Record<string, string> = {
   '/calculators/home-addition-cost.php': '/construction/home-addition-cost-calculator',
   '/calculators/cubic-yard.php': '/construction/cubic-yard-calculator',
   '/calculators/board-foot.php': '/construction/board-foot-calculator',
-  '/construction/board-foot-calculator': '/blog/how-to-calculate-board-feet-lumber',
   '/calculators/stair.php': '/construction/stair-calculator',
   '/calculators/asphalt.php': '/construction/asphalt-calculator',
   '/disclaimer': '/terms-and-conditions',
   '/terms-and-condition': '/terms-and-conditions',
   '/business/real-estate-roi-calculator': '/real-estate/roi-calculator',
   '/business/rental-property-roi-calculator': '/real-estate/rental-property-calculator',
+  '/california': '/california/paycheck-calculator',
+  '/florida': '/florida/paycheck-calculator',
+  '/new-york': '/new-york/paycheck-calculator',
+  '/pennsylvania': '/pennsylvania/paycheck-calculator',
+  '/texas': '/texas/paycheck-calculator',
   '/loan-calculators/mortgage-calculator': '/real-estate/mortgage-calculator',
   '/real-estate/house-hacking-calculator': '/real-estate/rental-yield-calculator',
   '/real-estate/noi-calculator': '/real-estate/cap-rate-calculator',
   '/blog/how-to-calculate-closing-cost': '/blog/how-to-calculate-closing-costs',
   '/blog/nominal-vs-actual-lumber-dimension': '/blog/nominal-vs-actual-lumber-dimensions',
   '/blog/how-much-are-closing-costs-in-texa': '/blog/how-much-are-closing-costs-in-texas',
+  '/real-estate/closing-cost-calculator-texa': '/real-estate/closing-cost-calculator-texas',
+  '/calculators/cd-interest': '/loan-calculators/cd-interest-calculator',
+  '/methodology': '/about',
 };
 
 // Internal URL aliases (clean rewrite without redirect)
@@ -259,9 +294,37 @@ const ALIASES: Record<string, string> = {
 
 app.use((req, res, next) => {
   const clean = req.path.length > 1 ? req.path.replace(/\/+$/, '') : req.path;
+  const qsIndex = req.originalUrl.indexOf('?');
+  const qs = qsIndex !== -1 ? req.originalUrl.slice(qsIndex) : '';
   const target = REDIRECTS[clean.toLowerCase()];
   if (target) {
-    return res.redirect(301, target);
+    return res.redirect(301, `${target}${qs}`);
+  }
+  if (/\.php$/i.test(clean)) {
+    const stripped = clean.replace(/\/index\.php$/i, '/').replace(/\.php$/i, '') || '/';
+    if (req.method === 'GET' || req.method === 'HEAD') {
+      return res.redirect(301, `${stripped}${qs}`);
+    }
+    req.url = `${stripped}${qs}`;
+  }
+
+  // Enforce canonical trailing-slash policy on GET/HEAD requests:
+  // - Directory hubs (views/pages/<dir>/index.ejs) MUST have a trailing slash (/blog/, /business/, etc.)
+  // - Leaf pages (views/pages/<slug>.ejs) MUST NOT have a trailing slash (/about, /terms-and-conditions, etc.)
+  if ((req.method === 'GET' || req.method === 'HEAD') && req.path.length > 1) {
+    const trimmed = req.path.replace(/^\/+|\/+$/g, '');
+    const normalized = path.posix.normalize(trimmed);
+    if (normalized && !normalized.startsWith('..') && !normalized.includes('..')) {
+      const hasTrailingSlash = req.path.endsWith('/');
+      const exactFile = path.join(PAGES_DIR, `${normalized}.ejs`);
+      const indexFile = path.join(PAGES_DIR, normalized, 'index.ejs');
+      if (hasTrailingSlash && fs.existsSync(exactFile) && !fs.existsSync(indexFile)) {
+        return res.redirect(301, `/${normalized}${qs}`);
+      }
+      if (!hasTrailingSlash && fs.existsSync(indexFile) && !fs.existsSync(exactFile)) {
+        return res.redirect(301, `/${normalized}/${qs}`);
+      }
+    }
   }
   return next();
 });

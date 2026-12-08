@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ejs from 'ejs';
 import { PHASE1_META_UPDATES, buildSchemaGraph, getCalculatorSpec, type CalcSpec } from './calculator-specs.ts';
+import { syncAllFaqSchemas } from './sync-faq-schema.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -43,6 +44,11 @@ const NOINDEX_OR_EXCLUDED = new Set<string>([
   'business/automation-roi-calculator',
   'business/real-estate-roi-calculator',
   'business/rental-property-roi-calculator',
+  'california/index',
+  'florida/index',
+  'new-york/index',
+  'pennsylvania/index',
+  'texas/index',
   'calculators/rref',
   'calculators/determinant',
   'calculators/inverse-matrix',
@@ -439,15 +445,30 @@ ${body}
 `;
 }
 
+function cleanLlmsTitle(raw: string): string {
+  const cleaned = raw
+    .replace(/\{(\d{4})\}/g, '$1')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+[“"]\s+/g, ' — ')
+    .split('|')[0]
+    .split('—')[0]
+    .split('–')[0]
+    .trim();
+  if (cleaned.length <= 54) return cleaned;
+  return cleaned.slice(0, 54).replace(/\s+\S*$/, '').trim();
+}
+
 function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: string }>): string {
   const liveSet = new Set(allSlugs.filter((s) => !NOINDEX_OR_EXCLUDED.has(s) && !s.startsWith('math/')));
 
   const sections: Array<{ heading: string; prefix: string; limit: number }> = [
-    { heading: 'Construction & Materials Calculators (US Imperial)', prefix: 'construction/', limit: 16 },
-    { heading: 'Loan & SBA Financing Calculators (USD)', prefix: 'loan-calculators/', limit: 14 },
-    { heading: 'Real Estate & Closing Cost Calculators (US States)', prefix: 'real-estate/', limit: 16 },
-    { heading: 'Business, Solar & Freight ROI Calculators', prefix: 'business/', limit: 10 },
-    { heading: 'Ohio & US State Paycheck Tax Calculators', prefix: 'ohio/', limit: 6 },
+    { heading: 'Construction & Materials Calculators (US Imperial)', prefix: 'construction/', limit: 48 },
+    { heading: 'Loan & SBA Financing Calculators (USD)', prefix: 'loan-calculators/', limit: 25 },
+    { heading: 'Real Estate & Closing Cost Calculators (US States)', prefix: 'real-estate/', limit: 25 },
+    { heading: 'Business, Solar & Freight ROI Calculators', prefix: 'business/', limit: 18 },
+    { heading: 'Ohio & US State Paycheck Tax Calculators', prefix: 'ohio/', limit: 10 },
   ];
 
   const lines: string[] = [
@@ -461,7 +482,7 @@ function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: 
     '',
   ];
 
-  const MAX_BYTES = 9200;
+  const MAX_BYTES = 18000;
 
   for (const sec of sections) {
     lines.push(`## ${sec.heading}`);
@@ -471,11 +492,7 @@ function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: 
       .slice(0, sec.limit);
 
     for (const slug of matches) {
-      const title = (meta[slug]?.pageTitle || slug.split('/').pop()!.replace(/-/g, ' '))
-        .split('|')[0]
-        .split('—')[0]
-        .trim()
-        .slice(0, 58);
+      const title = cleanLlmsTitle(meta[slug]?.pageTitle || slug.split('/').pop()!.replace(/-/g, ' '));
       const entry = `- [${title}](https://americacalculator.com/${slug})`;
       if (Buffer.byteLength([...lines, entry].join('\n'), 'utf8') < MAX_BYTES) {
         lines.push(entry);
@@ -495,9 +512,9 @@ function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: 
   lines.push('## Additional State Payroll & Electrical Tools');
   for (const slug of extraStates) {
     if (liveSet.has(slug)) {
-      const title = (meta[slug]?.pageTitle || slug).split('|')[0].split('—')[0].trim().slice(0, 58);
+      const title = cleanLlmsTitle(meta[slug]?.pageTitle || slug);
       const entry = `- [${title}](https://americacalculator.com/${slug})`;
-      if (Buffer.byteLength([...lines, entry].join('\n'), 'utf8') < 9800) {
+      if (Buffer.byteLength([...lines, entry].join('\n'), 'utf8') < 19500) {
         lines.push(entry);
       }
     }
@@ -613,9 +630,17 @@ function main() {
     fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + '\n', 'utf8');
   }
 
+  const finalSlugs = walkEjsPages(VIEWS_PAGES_DIR);
+  const faqSyncStats = syncAllFaqSchemas({
+    viewsPagesDir: VIEWS_PAGES_DIR,
+    slugs: finalSlugs,
+    meta,
+    curatedSlugs: new Set(Object.keys(PHASE1_META_UPDATES)),
+    excludedSlugs: NOINDEX_OR_EXCLUDED,
+  });
+
   fs.writeFileSync(META_PATH, JSON.stringify(meta, null, 2) + '\n', 'utf8');
 
-  const finalSlugs = walkEjsPages(VIEWS_PAGES_DIR);
   const sitemapXml = generateSitemapXml(finalSlugs, meta);
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
 
@@ -631,7 +656,7 @@ function main() {
   }
 
   console.log(
-    `Sync complete: ${compiled} EJS templates verified, sitemap.xml (${sitemapXml.split('<url>').length - 1} canonical URLs), llms.txt (${Buffer.byteLength(llmsTxt, 'utf8')} bytes).`
+    `Sync complete: ${compiled} EJS templates verified, ${faqSyncStats.totalWithFaqSchema} pages with FAQPage JSON-LD (${faqSyncStats.totalQuestions} Q&As; ${faqSyncStats.updated} synced, ${faqSyncStats.preserved} curated), sitemap.xml (${sitemapXml.split('<url>').length - 1} canonical URLs), llms.txt (${Buffer.byteLength(llmsTxt, 'utf8')} bytes).`
   );
 }
 
