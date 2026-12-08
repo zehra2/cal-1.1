@@ -12,19 +12,18 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    name: Build Static Bundle & Deploy to cPanel
+    name: Build Static Bundle & Deploy to cPanel (HTTPS API)
     runs-on: ubuntu-latest
     steps:
-      - name: Check cPanel FTP secrets
+      - name: Check cPanel API secrets
         id: check_secrets
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
         run: |
-          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+          if [ -z "$CPANEL_USER" ] || [ -z "$CPANEL_API_TOKEN" ]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping cPanel upload: add FTP_SERVER, FTP_USERNAME, and FTP_PASSWORD in GitHub Settings -> Secrets and variables -> Actions."
+            echo "Skipping cPanel deploy: add CPANEL_USER and CPANEL_API_TOKEN in GitHub Settings -> Secrets and variables -> Actions."
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
@@ -47,90 +46,119 @@ jobs:
         if: steps.check_secrets.outputs.configured == 'true'
         run: npm run build:cpanel
 
-      - name: Install lftp
+      - name: Package cpanel-public_html into zip (including .htaccess)
         if: steps.check_secrets.outputs.configured == 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+        run: |
+          rm -f deploy-site.zip
+          (cd cpanel-public_html && zip -rq ../deploy-site.zip .)
+          ls -lh deploy-site.zip
 
-      - name: Deploy cpanel-public_html to cPanel via FTP/FTPS (lftp)
+      - name: Upload & Extract to cPanel over HTTPS (Port 2083)
         if: steps.check_secrets.outputs.configured == 'true'
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+          CPANEL_DEPLOY_DIR: ${{ secrets.CPANEL_DEPLOY_DIR }}
         run: |
-          set -euo pipefail
-          FTP_HOST="$(printf '%s' "$FTP_SERVER" | tr -d '\r\n' | xargs)"
-          FTP_USER="$(printf '%s' "$FTP_USERNAME" | tr -d '\r\n' | xargs)"
-          REMOTE_DIR="$(printf '%s' "${FTP_SERVER_DIR:-.}" | tr -d '\r\n' | xargs)"
-          if [ -z "$REMOTE_DIR" ]; then REMOTE_DIR="."; fi
+          node --input-type=module - <<'NODE_EOF'
+          import fs from 'node:fs';
 
-          echo "Testing connection to cPanel FTP host (remote dir: ${REMOTE_DIR})..."
+          const host = (process.env.CPANEL_HOST || 'srv3.cloudpowersdns.com').trim().replace(/^https?:\/\//, '').replace(/:\d+.*$/, '').replace(/\/+$/, '');
+          const user = (process.env.CPANEL_USER || '').trim();
+          const token = (process.env.CPANEL_API_TOKEN || '').trim();
+          const baseUrl = `https://${host}:2083`;
+          const authHeader = `cpanel ${user}:${token}`;
 
-          test_and_deploy() {
-            local label="$1"
-            local extra_opts="$2"
-            echo "=== Trying mode: ${label} ==="
-
-            set +e
-            lftp -u "$FTP_USER" --env-password "ftp://${FTP_HOST}:21" 2>&1 <<LFTP_PROBE | sed -u 's/PASS .*/PASS ****/g'
-          debug 3
-          set ssl:priority "NORMAL:-VERS-TLS1.3"
-          set cmd:fail-exit true
-          set dns:order "inet"
-          set net:timeout 12
-          set net:max-retries 1
-          set ftp:passive-mode true
-          set ftp:prefer-epsv false
-          set ssl:verify-certificate no
-          ${extra_opts}
-          cls -1 "${REMOTE_DIR}"
-          bye
-          LFTP_PROBE
-            local rc=${PIPESTATUS[0]}
-            set -e
-
-            if [ "$rc" -ne 0 ]; then
-              echo "Mode '${label}' failed (exit ${rc})."
-              return 1
-            fi
-
-            echo "=== Connected via ${label}! Uploading ./cpanel-public_html -> ${REMOTE_DIR} ==="
-            lftp -u "$FTP_USER" --env-password "ftp://${FTP_HOST}:21" <<LFTP_SYNC
-          set ssl:priority "NORMAL:-VERS-TLS1.3"
-          set cmd:fail-exit true
-          set dns:order "inet"
-          set net:timeout 25
-          set net:max-retries 3
-          set net:reconnect-interval-base 3
-          set ftp:passive-mode true
-          set ftp:prefer-epsv false
-          set ssl:verify-certificate no
-          ${extra_opts}
-          mirror -R --overwrite --parallel=4 --verbose \
-            --exclude-glob ".git*" \
-            --exclude-glob ".well-known" \
-            --exclude-glob ".well-known/*" \
-            --exclude-glob "cgi-bin" \
-            --exclude-glob "cgi-bin/*" \
-            --exclude-glob "error_log" \
-            ./cpanel-public_html "${REMOTE_DIR}"
-          bye
-          LFTP_SYNC
-            return 0
+          async function cpanelGet(path) {
+            const res = await fetch(`${baseUrl}${path}`, {
+              headers: { Authorization: authHeader }
+            });
+            const text = await res.text();
+            if (!res.ok) {
+              throw new Error(`cPanel HTTP ${res.status} on ${path}: ${text.slice(0, 300)}`);
+            }
+            try {
+              return JSON.parse(text);
+            } catch {
+              throw new Error(`Unexpected non-JSON cPanel response on ${path}: ${text.slice(0, 300)}`);
+            }
           }
 
-          if test_and_deploy "FTPS (TLS 1.2 + encrypted data)" $'set ftp:ssl-allow true\nset ftp:ssl-force true\nset ftp:ssl-protect-data true'; then
-            exit 0
-          fi
+          // 1. Auto-detect exact document root for americacalculator.com
+          let deployDir = (process.env.CPANEL_DEPLOY_DIR || '').trim();
+          if (!deployDir) {
+            console.log('Detecting document root for americacalculator.com...');
+            const dom = await cpanelGet('/execute/DomainInfo/single_domain_data?domain=americacalculator.com');
+            if (dom.status === 1 && dom.data && dom.data.documentroot) {
+              deployDir = dom.data.documentroot;
+              console.log(`Detected document root: ${deployDir}`);
+            } else {
+              throw new Error(`Could not auto-detect document root for americacalculator.com: ${JSON.stringify(dom.errors || dom)}`);
+            }
+          } else {
+            console.log(`Using configured CPANEL_DEPLOY_DIR: ${deployDir}`);
+          }
 
-          if test_and_deploy "FTPS (TLS 1.2 + plain data)" $'set ftp:ssl-allow true\nset ftp:ssl-force false\nset ftp:ssl-protect-data false'; then
-            exit 0
-          fi
+          // 2. Upload deploy-site.zip via UAPI Fileman::upload_files
+          console.log(`Uploading deploy-site.zip to ${deployDir}...`);
+          const form = new FormData();
+          form.append('dir', deployDir);
+          form.append('overwrite', '1');
+          const zipBlob = await fs.openAsBlob('deploy-site.zip', { type: 'application/zip' });
+          form.append('file-1', zipBlob, 'deploy-site.zip');
 
-          if test_and_deploy "Plain FTP (passive)" $'set ftp:ssl-allow false\nset ftp:ssl-force false\nset ftp:ssl-protect-data false'; then
-            exit 0
-          fi
+          const upRes = await fetch(`${baseUrl}/execute/Fileman/upload_files`, {
+            method: 'POST',
+            headers: { Authorization: authHeader },
+            body: form
+          });
+          const upText = await upRes.text();
+          if (!upRes.ok) {
+            throw new Error(`Upload HTTP ${upRes.status}: ${upText.slice(0, 300)}`);
+          }
+          const upJson = JSON.parse(upText);
+          if (upJson.status !== 1 || (upJson.data && upJson.data.failed > 0)) {
+            throw new Error(`Upload failed: ${JSON.stringify(upJson.errors || upJson.data || upJson)}`);
+          }
+          console.log('Upload succeeded!');
 
-          echo "::error::All 3 FTP/FTPS modes failed. Check the debug output above for the exact cPanel FTP response."
-          exit 1
+          // 3. Extract deploy-site.zip into deployDir via cPanel API 2 Fileman::fileop
+          const zipRemotePath = `${deployDir.replace(/\/+$/, '')}/deploy-site.zip`;
+          console.log(`Extracting ${zipRemotePath} into ${deployDir}...`);
+          const extractParams = new URLSearchParams({
+            cpanel_jsonapi_user: user,
+            cpanel_jsonapi_apiversion: '2',
+            cpanel_jsonapi_module: 'Fileman',
+            cpanel_jsonapi_func: 'fileop',
+            op: 'extract',
+            sourcefiles: zipRemotePath,
+            destfiles: deployDir,
+            doubledecode: '1'
+          });
+          const exJson = await cpanelGet(`/json-api/cpanel?${extractParams.toString()}`);
+          if (exJson.cpanelresult && exJson.cpanelresult.error) {
+            throw new Error(`Extract failed: ${exJson.cpanelresult.error}`);
+          }
+          console.log('Extract succeeded!');
+
+          // 4. Clean up temporary deploy-site.zip on server
+          console.log('Cleaning up temporary deploy-site.zip...');
+          const delParams = new URLSearchParams({
+            cpanel_jsonapi_user: user,
+            cpanel_jsonapi_apiversion: '2',
+            cpanel_jsonapi_module: 'Fileman',
+            cpanel_jsonapi_func: 'fileop',
+            op: 'unlink',
+            sourcefiles: zipRemotePath,
+            doubledecode: '1'
+          });
+          await cpanelGet(`/json-api/cpanel?${delParams.toString()}`);
+          console.log('Cleanup complete!');
+
+          // 5. Verify live site
+          const smRes = await fetch('https://americacalculator.com/sitemap.xml');
+          const smTxt = await smRes.text();
+          const urlCount = (smTxt.match(/<loc>/g) || []).length;
+          console.log(`Live check: https://americacalculator.com/sitemap.xml -> HTTP ${smRes.status} (${urlCount} URLs)`);
+          NODE_EOF
