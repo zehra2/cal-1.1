@@ -51,7 +51,7 @@ jobs:
         if: steps.check_secrets.outputs.configured == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Deploy cpanel-public_html to cPanel via FTPS (lftp)
+      - name: Deploy cpanel-public_html to cPanel via FTP/FTPS (lftp)
         if: steps.check_secrets.outputs.configured == 'true'
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -65,9 +65,39 @@ jobs:
           REMOTE_DIR="$(printf '%s' "${FTP_SERVER_DIR:-.}" | tr -d '\r\n' | xargs)"
           if [ -z "$REMOTE_DIR" ]; then REMOTE_DIR="."; fi
 
-          echo "Deploying ./cpanel-public_html to cPanel FTP host (remote dir: ${REMOTE_DIR})..."
+          echo "Testing connection to cPanel FTP host (remote dir: ${REMOTE_DIR})..."
 
-          lftp -u "$FTP_USER" --env-password "ftp://${FTP_HOST}:21" <<LFTP_EOF
+          test_and_deploy() {
+            local label="$1"
+            local extra_opts="$2"
+            echo "=== Trying mode: ${label} ==="
+
+            set +e
+            lftp -u "$FTP_USER" --env-password "ftp://${FTP_HOST}:21" 2>&1 <<LFTP_PROBE | sed -u 's/PASS .*/PASS ****/g'
+          debug 3
+          set ssl:priority "NORMAL:-VERS-TLS1.3"
+          set cmd:fail-exit true
+          set dns:order "inet"
+          set net:timeout 12
+          set net:max-retries 1
+          set ftp:passive-mode true
+          set ftp:prefer-epsv false
+          set ssl:verify-certificate no
+          ${extra_opts}
+          cls -1 "${REMOTE_DIR}"
+          bye
+          LFTP_PROBE
+            local rc=${PIPESTATUS[0]}
+            set -e
+
+            if [ "$rc" -ne 0 ]; then
+              echo "Mode '${label}' failed (exit ${rc})."
+              return 1
+            fi
+
+            echo "=== Connected via ${label}! Uploading ./cpanel-public_html -> ${REMOTE_DIR} ==="
+            lftp -u "$FTP_USER" --env-password "ftp://${FTP_HOST}:21" <<LFTP_SYNC
+          set ssl:priority "NORMAL:-VERS-TLS1.3"
           set cmd:fail-exit true
           set dns:order "inet"
           set net:timeout 25
@@ -75,10 +105,8 @@ jobs:
           set net:reconnect-interval-base 3
           set ftp:passive-mode true
           set ftp:prefer-epsv false
-          set ftp:ssl-allow true
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
           set ssl:verify-certificate no
+          ${extra_opts}
           mirror -R --overwrite --parallel=4 --verbose \
             --exclude-glob ".git*" \
             --exclude-glob ".well-known" \
@@ -86,6 +114,23 @@ jobs:
             --exclude-glob "cgi-bin" \
             --exclude-glob "cgi-bin/*" \
             --exclude-glob "error_log" \
-            ./cpanel-public_html "$REMOTE_DIR"
+            ./cpanel-public_html "${REMOTE_DIR}"
           bye
-          LFTP_EOF
+          LFTP_SYNC
+            return 0
+          }
+
+          if test_and_deploy "FTPS (TLS 1.2 + encrypted data)" $'set ftp:ssl-allow true\nset ftp:ssl-force true\nset ftp:ssl-protect-data true'; then
+            exit 0
+          fi
+
+          if test_and_deploy "FTPS (TLS 1.2 + plain data)" $'set ftp:ssl-allow true\nset ftp:ssl-force false\nset ftp:ssl-protect-data false'; then
+            exit 0
+          fi
+
+          if test_and_deploy "Plain FTP (passive)" $'set ftp:ssl-allow false\nset ftp:ssl-force false\nset ftp:ssl-protect-data false'; then
+            exit 0
+          fi
+
+          echo "::error::All 3 FTP/FTPS modes failed. Check the debug output above for the exact cPanel FTP response."
+          exit 1
