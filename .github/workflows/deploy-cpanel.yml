@@ -1,0 +1,67 @@
+name: Auto-Deploy to cPanel (Live Site)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel-live
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build Static Bundle & Deploy to cPanel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check cPanel FTP secrets
+        id: check_secrets
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping cPanel upload: add FTP_SERVER, FTP_USERNAME, and FTP_PASSWORD in GitHub Settings -> Secrets and variables -> Actions."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        if: steps.check_secrets.outputs.configured == 'true'
+        run: npm install --no-audit --no-fund
+
+      - name: Build fresh cPanel static bundle
+        if: steps.check_secrets.outputs.configured == 'true'
+        run: npm run build:cpanel
+
+      - name: Deploy cpanel-public_html to cPanel via FTP/FTPS
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ secrets.FTP_PROTOCOL || 'ftps' }}
+          security: loose
+          local-dir: ./cpanel-public_html/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .well-known/**
+            cgi-bin/**
+            error_log
