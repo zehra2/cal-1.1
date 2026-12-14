@@ -904,12 +904,12 @@ span.mega-col-heading { cursor: default; }
   </nav>
 
   <header class="ac-hero">
-    <h1>Ohio Overtime Pay Calculator (2026 Gross &amp; Net Take-Home)</h1>
+    <h1>Ohio Overtime Calculator 2026: Your Take-Home Pay</h1>
     <p class="ac-lead">
-      Calculate your Ohio regular pay, time-and-a-half (1.5×) overtime, and optional double-time (2.0×) holiday pay—plus exact 2026 Federal, FICA, Ohio flat 2.75% state tax, and Ohio city tax withholding. See exactly how much extra net cash each overtime hour puts in your pocket.
+      Calculate your Ohio regular pay, time-and-a-half (1.5×) overtime, and optional double-time (2.0×) holiday pay—plus exact 2026 Federal, FICA ($184,500 SS cap), Ohio 2026 state tax ($332 + 2.75% over $26,050), and Ohio city tax withholding. See exactly how much extra net cash each overtime hour puts in your pocket.
     </p>
     <div class="ac-notice">
-      <strong>Ohio Overtime &amp; 2026 Tax Rules:</strong> Under Ohio Revised Code §4111.03 and the FLSA, non-exempt workers earn <strong>1.5× regular rate for hours worked over 40 in a workweek</strong> (no daily 8-hour trigger in Ohio). For 2026 under Ohio HB 96, Ohio state income tax is <strong>0% up to $26,050</strong> and a flat <strong>2.75% above $26,050</strong>.
+      <strong>Ohio Overtime &amp; 2026 Tax Rules:</strong> Under Ohio Revised Code §4111.03 and the FLSA, non-exempt workers earn <strong>1.5× regular rate for hours worked over 40 in a workweek</strong> (no daily 8-hour trigger in Ohio). For 2026 under ORC 5747.02 (HB 96), Ohio state income tax is <strong>0% up to $26,050</strong> and <strong>$332 plus a flat 2.75% above $26,050</strong>.
     </div>
   </header>
 
@@ -1248,7 +1248,7 @@ Net Take-Home per OT Hour = Incremental Net OT ($) ÷ Total Overtime Hours Worke
 
     var ex = annualGross <= 40000 ? 2400 : (annualGross <= 80000 ? 2150 : 1900);
     var ohTaxable = Math.max(0, annualGross - ex);
-    var oh = ohTaxable <= 26050 ? 0 : (ohTaxable - 26050) * 0.0275;
+    var oh = ohTaxable <= 26050 ? 0 : 332 + (ohTaxable - 26050) * 0.0275;
     var local = annualGross * (cityRate + sditRate);
     return { fed: fed, fica: fica, oh: oh, local: local, net: Math.max(0, annualGross - fed - fica - oh - local) };
   }

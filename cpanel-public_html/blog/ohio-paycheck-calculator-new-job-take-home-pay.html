@@ -167,7 +167,7 @@
           "name": "What is the Ohio state income tax rate in 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ohio uses a simplified progressive system in 2026: 0% on income up to $26,050, 2.75% on $26,050–$100,000, and 3.5% on income above $100,000. This is one of the lower state income tax structures in the US, particularly for mid-range salaries. Ohio does not tax Social Security income."
+            "text": "Ohio uses a simplified progressive system in 2026: 0% on income up to $26,050, and $332 plus a flat 2.75% on all Ohio taxable income above $26,050 under ORC 5747.02 (the former 3.5% bracket above $100,000 was eliminated for 2026). This is one of the lower state income tax structures in the US, particularly for mid-range salaries. Ohio does not tax Social Security income."
           }
         },
         {
@@ -175,7 +175,7 @@
           "name": "Which Ohio city has the highest local income tax?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Columbus and Akron both levy a 2.5% municipal income tax — among the highest in Ohio. Toledo and Dayton charge 2.25%, Cleveland 2.0%, and Cincinnati 1.8%. On a $70,000 salary, the difference between Columbus (2.5%) and Cincinnati (1.8%) is $490/year. Many smaller cities and townships charge 1.0%–1.5% or nothing at all."
+            "text": "Youngstown levies 2.75%, while Columbus, Cleveland, Akron, Toledo, and Dayton all levy a 2.5% municipal income tax. Cincinnati charges 1.8%. On a $70,000 salary, the difference between a 2.5% city like Columbus or Cleveland and Cincinnati (1.8%) is $490/year. Many smaller cities and townships charge 1.0%–2.0% or nothing at all."
           }
         },
         {
@@ -183,7 +183,7 @@
           "name": "How much is $50,000 after taxes in Ohio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A $50,000 salary in Columbus (2.5% city tax), single filer, yields approximately $39,200–$39,800 annually after federal tax (~$4,170), Ohio state tax (~$661), Columbus city tax ($1,250), and FICA ($3,825). That works out to roughly $3,267–$3,317/month. In a city with no municipal tax, take-home rises to about $40,450."
+            "text": "A $50,000 salary in Columbus or Cleveland (2.5% city tax), single filer in 2026, yields approximately $40,114–$40,173 annually (~$3,343–$3,348/month) after federal tax ($3,820), Ohio state tax ($932–$991 under ORC 5747.02), city tax ($1,250), and FICA ($3,825). In a township with no municipal tax, take-home rises to about $41,364–$41,423."
           }
         },
         {
@@ -191,7 +191,7 @@
           "name": "How much is $100,000 after taxes in Ohio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A $100,000 salary in Columbus, single filer, results in approximately $71,616 take-home annually (~$5,968/month). Federal income tax on $100,000 is approximately $16,200; Ohio state tax is ~$2,034; Columbus city tax $2,500; FICA $7,650."
+            "text": "A $100,000 salary in Columbus or Cleveland (2.5% city tax), single filer in 2026, results in approximately $74,314 take-home annually (~$6,193/month). Federal income tax is $13,170 (after the $16,100 standard deduction); Ohio state tax is ~$2,366 ($332 + 2.75% over $26,050); city tax is $2,500; and FICA is $7,650."
           }
         },
         {
@@ -986,31 +986,30 @@ body{background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Ro
       <p>Most new employees expect two deductions: federal and state tax. Ohio adds two more. Here is what actually comes out of your check:</p>
 
       <h3>Layer 1 — Federal Income Tax</h3>
-      <p>Federal tax uses <strong>progressive brackets</strong> — you pay different rates on different slices of income. For a single filer in 2026, the first $11,925 is taxed at 10%, the next $36,550 at 12%, and so on. Your employer withholds based on your <strong>W-4 elections</strong>, spreading the projected annual liability evenly across each paycheck.</p>
-      <p>On a $70,000 salary (single, standard deduction), federal income tax is approximately <strong>$8,760/year</strong> — or $337 per biweekly paycheck.</p>
+      <p>Federal tax uses <strong>progressive brackets</strong> — you pay different rates on different slices of taxable income after your standard deduction ($16,100 single / $32,200 MFJ for 2026). For a single filer in 2026, the first $12,400 of taxable income is taxed at 10%, the next $38,000 ($12,400–$50,400) at 12%, and $50,400–$105,700 at 22%. Your employer withholds based on your <strong>W-4 elections</strong>, spreading the projected annual liability evenly across each paycheck.</p>
+      <p>On a $70,000 salary (single, $16,100 standard deduction → $53,900 taxable), federal income tax is <strong>$6,570/year</strong> — or about $253 per biweekly paycheck.</p>
 
       <h3>Layer 2 — Ohio State Income Tax</h3>
-      <p>Ohio simplified its tax brackets significantly in recent years. In 2026, the structure is:</p>
+      <p>Under Ohio Revised Code § 5747.02 (HB 96) for 2026, Ohio eliminated the former 3.5% bracket above $100,000. The statutory structure is:</p>
       <table class="bl-table">
-        <thead><tr><th>Taxable Income</th><th>Ohio Rate</th><th>Tax on This Slice</th></tr></thead>
+        <thead><tr><th>Ohio Taxable Income</th><th>2026 Ohio Formula</th><th>Tax on This Slice</th></tr></thead>
         <tbody>
-          <tr><td>$0 “ $26,050</td><td>0%</td><td>$0</td></tr>
-          <tr><td>$26,050 “ $100,000</td><td>2.75%</td><td>Up to $2,034</td></tr>
-          <tr><td>Over $100,000</td><td>3.5%</td><td>On the excess</td></tr>
+          <tr><td>$0 – $26,050</td><td>0%</td><td>$0</td></tr>
+          <tr><td>Over $26,050</td><td>$332 + 2.75% of excess</td><td>$332 base + 2.75% above $26,050</td></tr>
         </tbody>
       </table>
-      <p>On a $70,000 salary: taxable amount = $70,000 − $26,050 = $43,950 × 2.75% = <strong>$1,209/year</strong> (~$46.50 per biweekly paycheck). Ohio does not tax Social Security benefits.</p>
+      <p>On $70,000 of Ohio taxable income: $332 + ($70,000 − $26,050) × 2.75% = $332 + $1,208.63 = <strong>$1,541/year</strong> (~$59 per biweekly paycheck). Note that employer paycheck withholding uses separate Ohio Department of Taxation withholding tables (updated August 1, 2026), and Ohio does not tax Social Security benefits.</p>
 
       <h3>Layer 3 — Ohio Municipal Income Tax</h3>
-      <p>This is the layer that surprises most people. More than <strong>600 Ohio cities and villages</strong> levy their own local income tax on wages earned within their borders. Rates range from 0% in unincorporated areas to 2.5% in Columbus and Akron. You pay this tax on your workplace location — not where you live (unless you live in a different taxing municipality, in which case you may owe to both with a partial credit).</p>
+      <p>This is the layer that surprises most people. More than <strong>600 Ohio cities and villages</strong> levy their own local income tax on wages earned within their borders. Rates range from 0% in unincorporated areas to 2.5% in Columbus, Cleveland, Akron, Dayton, and Toledo (and 2.75% in Youngstown). You pay this tax on your workplace location — not where you live (unless you live in a different taxing municipality, in which case you may owe to both with a partial credit).</p>
       <table class="bl-table">
         <thead><tr><th>City</th><th>Municipal Rate</th><th>Annual Tax on $70K</th><th>Annual Tax on $50K</th></tr></thead>
         <tbody>
           <tr><td><strong>Columbus</strong></td><td>2.5%</td><td>$1,750</td><td>$1,250</td></tr>
           <tr><td><strong>Akron</strong></td><td>2.5%</td><td>$1,750</td><td>$1,250</td></tr>
-          <tr><td><strong>Toledo</strong></td><td>2.25%</td><td>$1,575</td><td>$1,125</td></tr>
-          <tr><td><strong>Dayton</strong></td><td>2.25%</td><td>$1,575</td><td>$1,125</td></tr>
-          <tr><td><strong>Cleveland</strong></td><td>2.0%</td><td>$1,400</td><td>$1,000</td></tr>
+          <tr><td><strong>Toledo</strong></td><td>2.5%</td><td>$1,750</td><td>$1,250</td></tr>
+          <tr><td><strong>Dayton</strong></td><td>2.5%</td><td>$1,750</td><td>$1,250</td></tr>
+          <tr><td><strong>Cleveland</strong></td><td>2.5%</td><td>$1,750</td><td>$1,250</td></tr>
           <tr><td><strong>Cincinnati</strong></td><td>1.8%</td><td>$1,260</td><td>$900</td></tr>
           <tr><td><strong>Dublin</strong></td><td>2.0%</td><td>$1,400</td><td>$1,000</td></tr>
           <tr><td><strong>Westerville</strong></td><td>2.0%</td><td>$1,400</td><td>$1,000</td></tr>
@@ -1100,11 +1099,11 @@ body{background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Ro
       <table class="bl-table">
         <thead><tr><th>City</th><th>City Tax Rate</th><th>Annual Take-Home</th><th>Monthly Take-Home</th><th>vs. Columbus</th></tr></thead>
         <tbody>
-          <tr><td>No city tax</td><td>0%</td><td>$54,676</td><td>$4,556</td><td>+$1,750/yr</td></tr>
-          <tr><td>Cincinnati</td><td>1.8%</td><td>$53,416</td><td>$4,451</td><td>+$490/yr</td></tr>
-          <tr><td>Cleveland</td><td>2.0%</td><td>$53,226</td><td>$4,436</td><td>+$300/yr</td></tr>
-          <tr><td><strong>Columbus</strong></td><td>2.5%</td><td><strong>$52,926</strong></td><td><strong>$4,411</strong></td><td>”</td></tr>
-          <tr><td>Akron</td><td>2.5%</td><td>$52,926</td><td>$4,411</td><td>”</td></tr>
+          <tr><td>No city tax</td><td>0%</td><td>$56,534</td><td>$4,711</td><td>+$1,750/yr</td></tr>
+          <tr><td>Cincinnati</td><td>1.8%</td><td>$55,274</td><td>$4,606</td><td>+$490/yr</td></tr>
+          <tr><td><strong>Columbus</strong></td><td>2.5%</td><td><strong>$54,784</strong></td><td><strong>$4,565</strong></td><td>—</td></tr>
+          <tr><td>Cleveland</td><td>2.5%</td><td>$54,784</td><td>$4,565</td><td>$0/yr</td></tr>
+          <tr><td>Akron / Toledo / Dayton</td><td>2.5%</td><td>$54,784</td><td>$4,565</td><td>$0/yr</td></tr>
         </tbody>
       </table>
     </section>
@@ -1206,19 +1205,19 @@ body{background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Ro
       </div>
       <div class="bl-faq-item">
         <div class="bl-faq-q">What is the Ohio state income tax rate in 2026?</div>
-        <div class="bl-faq-a">Ohio uses a simplified progressive system in 2026: 0% on income up to $26,050, 2.75% on $26,050–$100,000, and 3.5% on income above $100,000. This is one of the lower state income tax structures in the US, particularly for mid-range salaries. Ohio does not tax Social Security income.</div>
+        <div class="bl-faq-a">Ohio uses a simplified progressive system in 2026: 0% on income up to $26,050, and $332 plus a flat 2.75% on all Ohio taxable income above $26,050 under ORC 5747.02 (the former 3.5% bracket above $100,000 was eliminated for 2026). This is one of the lower state income tax structures in the US, particularly for mid-range salaries. Ohio does not tax Social Security income.</div>
       </div>
       <div class="bl-faq-item">
         <div class="bl-faq-q">Which Ohio city has the highest local income tax?</div>
-        <div class="bl-faq-a">Columbus and Akron both levy a 2.5% municipal income tax — among the highest in Ohio. Toledo and Dayton charge 2.25%, Cleveland 2.0%, and Cincinnati 1.8%. On a $70,000 salary, the difference between Columbus (2.5%) and Cincinnati (1.8%) is $490/year. Many smaller cities and townships charge 1.0%–1.5% or nothing at all.</div>
+        <div class="bl-faq-a">Youngstown levies 2.75%, while Columbus, Cleveland, Akron, Toledo, and Dayton all levy a 2.5% municipal income tax. Cincinnati charges 1.8%. On a $70,000 salary, the difference between a 2.5% city like Columbus or Cleveland and Cincinnati (1.8%) is $490/year. Many smaller cities and townships charge 1.0%–2.0% or nothing at all.</div>
       </div>
       <div class="bl-faq-item">
         <div class="bl-faq-q">How much is $50,000 after taxes in Ohio?</div>
-        <div class="bl-faq-a">A $50,000 salary in Columbus (2.5% city tax), single filer, yields approximately <strong>$39,200–$39,800 annually</strong> after federal tax (~$4,170), Ohio state tax (~$661), Columbus city tax ($1,250), and FICA ($3,825). That works out to roughly $3,267–$3,317/month. In a city with no municipal tax, take-home rises to about $40,450.</div>
+        <div class="bl-faq-a">A $50,000 salary in Columbus or Cleveland (2.5% city tax), single filer in 2026, yields approximately <strong>$40,114–$40,173 annually</strong> (~$3,343–$3,348/month) after federal tax ($3,820), Ohio state tax ($932–$991 under ORC 5747.02), city tax ($1,250), and FICA ($3,825). In a township with no municipal tax, take-home rises to about $41,364–$41,423.</div>
       </div>
       <div class="bl-faq-item">
         <div class="bl-faq-q">How much is $100,000 after taxes in Ohio?</div>
-        <div class="bl-faq-a">A $100,000 salary in Columbus, single filer, results in approximately <strong>$71,616 take-home annually</strong> (~$5,968/month). Federal income tax on $100,000 is approximately $16,200; Ohio state tax is ~$2,034; Columbus city tax $2,500; FICA $7,650.</div>
+        <div class="bl-faq-a">A $100,000 salary in Columbus or Cleveland (2.5% city tax), single filer in 2026, results in approximately <strong>$74,314 take-home annually</strong> (~$6,193/month). Federal income tax is $13,170 (after the $16,100 standard deduction); Ohio state tax is ~$2,366 ($332 + 2.75% over $26,050); city tax is $2,500; and FICA is $7,650.</div>
       </div>
       <div class="bl-faq-item">
         <div class="bl-faq-q">Do I pay Ohio city tax if I work from home?</div>

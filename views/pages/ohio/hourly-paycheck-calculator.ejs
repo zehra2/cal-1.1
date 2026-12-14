@@ -82,7 +82,7 @@
       Calculate your exact 2026 Ohio hourly take-home pay after Federal income tax, Social Security and Medicare (FICA), Ohio's 2026 flat 2.75% state income tax over $26,050, Ohio municipal/city income tax (Columbus, Cleveland, Cincinnati, Akron, Toledo, Dayton), and optional school district tax.
     </p>
     <div class="ac-notice">
-      <strong>2026 Ohio Tax Law (HB 96):</strong> Starting with tax year 2026, Ohio eliminated its 3.5% upper bracket and moved to a two-tier flat state income tax: <strong>0% on Ohio taxable income up to $26,050</strong> and a flat <strong>2.75% on income above $26,050</strong>.
+      <strong>2026 Ohio Tax Law (HB 96):</strong> Starting with tax year 2026, Ohio eliminated its 3.5% upper bracket and moved to a two-tier flat state income tax: <strong>0% on Ohio taxable income up to $26,050</strong> and <strong>$332 plus a flat 2.75% on income above $26,050</strong> (ORC 5747.02).
     </div>
   </header>
 
@@ -415,7 +415,7 @@ FICA Tax ($)            = (FICA Wages × 0.062 up to $184,500 cap) + (FICA Wages
     var exemption = ohTaxableBase <= 40000 ? 2400 : (ohTaxableBase <= 80000 ? 2150 : 1900);
     var ohTaxable = Math.max(0, ohTaxableBase - exemption);
     if (ohTaxable <= 26050) return 0;
-    return (ohTaxable - 26050) * 0.0275;
+    return 332 + (ohTaxable - 26050) * 0.0275;
   }
 
   function getCityRate() {

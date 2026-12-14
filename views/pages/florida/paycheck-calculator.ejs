@@ -240,7 +240,7 @@ body { background-color: var(--slate-50); color: var(--slate-800); line-height: 
     {min:0,max:23200,rate:0.10},{min:23200,max:94300,rate:0.12},{min:94300,max:201050,rate:0.22},
     {min:201050,max:383900,rate:0.24},{min:383900,max:487450,rate:0.32},{min:487450,max:731200,rate:0.35},{min:731200,max:Infinity,rate:0.37}
   ];
-  var FED_STD_S=15000, FED_STD_M=30000, SS_BASE=174900, SS_R=0.062, MED_R=0.0145, MED_ADD=0.009;
+  var FED_STD_S=16100, FED_STD_M=32200, SS_BASE=184500, SS_R=0.062, MED_R=0.0145, MED_ADD=0.009;
 
   function calcBracket(t,b){var tax=0;for(var i=0;i<b.length;i++){if(t<=b[i].min)break;tax+=(Math.min(t,b[i].max)-b[i].min)*b[i].rate;}return tax;}
 

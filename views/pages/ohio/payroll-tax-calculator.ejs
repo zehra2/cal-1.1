@@ -134,7 +134,7 @@ body{background:#f0f4ff;}
     <table class="opt-table">
       <thead><tr><th>Tax / Contribution</th><th>Rate</th><th>Wage Base</th><th>Who Pays</th></tr></thead>
       <tbody>
-        <tr><td><strong>Social Security (FICA)</strong></td><td>6.2%</td><td>First $176,100 (2026)</td><td>Employer matches employee 6.2%</td></tr>
+        <tr><td><strong>Social Security (FICA)</strong></td><td>6.2%</td><td>First $184,500 (2026)</td><td>Employer matches employee 6.2%</td></tr>
         <tr><td><strong>Medicare (FICA)</strong></td><td>1.45%</td><td>No cap</td><td>Employer matches employee 1.45%</td></tr>
         <tr><td><strong>FUTA</strong></td><td>0.6% (net)</td><td>First $7,000</td><td>Employer only</td></tr>
         <tr><td><strong>Ohio SUI</strong></td><td>0.3% – 9.2%</td><td>First $9,000</td><td>Employer only</td></tr>
@@ -152,7 +152,7 @@ body{background:#f0f4ff;}
         <tr><td>$150,000</td><td>$11,475*</td><td>$42</td><td>$243</td><td>$2,250</td><td><strong>~$164,010</strong></td></tr>
       </tbody>
     </table>
-    <p style="font-size:.82rem;color:#64748b;">*SS capped at $176,100 wage base. Estimates exclude health insurance, retirement match, and other voluntary benefits.</p>
+    <p style="font-size:.82rem;color:#64748b;">*SS capped at $184,500 wage base (2026 SSA limit). Estimates exclude health insurance, retirement match, and other voluntary benefits.</p>
   </section>
   <section class="opt-section">
     <h2>Ohio Employer Payroll Taxes: Complete Statutory Guide</h2>
@@ -219,7 +219,7 @@ body{background:#f0f4ff;}
     const retirementAnn=parseFloat($('p-retirement').value)||0;
     const p=ppy(freq);
 
-    const ssWageBase=176100;
+    const ssWageBase=184500;
     const ssTaxable=Math.min(salary,ssWageBase);
     const ssMatch=ssTaxable*0.062;
     const medMatch=salary*0.0145;

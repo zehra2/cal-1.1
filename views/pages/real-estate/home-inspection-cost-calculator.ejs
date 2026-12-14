@@ -458,8 +458,8 @@ body { background: #f5f7fa; }
 
     <div class="page-hero">
       <div class="breadcrumb">
-        <a href="<%= baseUrl %>/">Home</a> º
-        <a href="<%= baseUrl %>/real-estate/">Real Estate</a> º
+        <a href="<%= baseUrl %>/">Home</a> ›
+        <a href="<%= baseUrl %>/real-estate/">Real Estate</a> ›
         Home Inspection Cost Calculator
       </div>
       <h1>Home Inspection Cost Calculator 2026 | Average Prices by Square Feet & State</h1>
@@ -472,6 +472,9 @@ body { background: #f5f7fa; }
         Includes base square footage tiers, property age surcharges, regional cost adjustments, and optional specialized tests
         like <strong>radon gas, sewer scope cameras, mold testing, termite/WDO, and chimney flues</strong>.
       </p>
+      <div class="info-box" style="margin:1rem 0 0;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-left:4px solid #0284c7;">
+        <strong>Quick Answer (2026 Average Home Inspection Cost):</strong> A standard US home inspection costs <strong>$350 – $550</strong> for a typical 1,500–2,500 sq ft single-family home (roughly <strong>$0.15 – $0.25 per sq ft</strong>). Small condos average <strong>$250 – $350</strong>, larger homes over 3,500 sq ft run <strong>$600 – $900+</strong>, and bundling popular add-ons like <strong>radon testing (+$125–$175)</strong> and a <strong>sewer scope (+$175–$250)</strong> brings most full packages to <strong>$600 – $950</strong>.
+      </div>
     </div>
 
     <!-- CALCULATOR -->
@@ -550,19 +553,19 @@ body { background: #f5f7fa; }
           <h3 class="results-heading">Your Inspection Cost Estimate</h3>
           <p class="results-sub" id="results-desc">2,200 sq ft Single-Family, Suburban Area</p>
 
-          <div class="result-boxe">
+          <div class="result-boxes">
             <div class="res-box primary">
-              <span class="res-val" id="res_total">$775 “ $925</span>
+              <span class="res-val" id="res_total">$700 – $925</span>
               <span class="res-lbl">Estimated Total Inspection Package</span>
             </div>
           </div>
 
           <div style="background:#fff;border-radius:10px;padding:1.2rem;border:1.5px solid #e8edf5;">
             <div style="font-weight:700;font-size:0.88rem;color:#0f172a;margin-bottom:0.75rem;">📋 Cost Itemization</div>
-            <div class="res-breakdown"><span>Baseline Inspection:</span><strong id="res_base">$400 “ $475</strong></div>
+            <div class="res-breakdown"><span>Baseline Inspection:</span><strong id="res_base">$400 – $500</strong></div>
             <div class="res-breakdown"><span>Age / Complexity Fee:</span><strong id="res_age_fee">$0</strong></div>
-            <div class="res-breakdown"><span>Selected Add-On Tests:</span><strong id="res_addons_fee">$375 “ $450</strong></div>
-            <div class="res-breakdown"><span>Estimated Time On-Site:</span><strong id="res_time">3.0 “ 3.5 hours</strong></div>
+            <div class="res-breakdown"><span>Selected Add-On Tests:</span><strong id="res_addons_fee">$300 – $425</strong></div>
+            <div class="res-breakdown"><span>Estimated Time On-Site:</span><strong id="res_time">3.6 – 4.3 hours</strong></div>
           </div>
 
           <div class="info-box" style="margin-top:1rem;margin-bottom:0;">
@@ -592,38 +595,38 @@ body { background: #f5f7fa; }
           <tr>
             <td><strong>Under 1,000 sq ft</strong></td>
             <td>Studio / 1-2 Bedroom Condo</td>
-            <td class="val">$250 “ $350</td>
-            <td>1.5 “ 2.0 hours</td>
+            <td class="val">$250 – $350</td>
+            <td>1.5 – 2.0 hours</td>
           </tr>
           <tr>
-            <td><strong>1,000 “ 1,999 sq ft</strong></td>
+            <td><strong>1,000 – 1,999 sq ft</strong></td>
             <td>Starter Single-Family / Townhouse</td>
-            <td class="val">$350 “ $450</td>
-            <td>2.0 “ 3.0 hours</td>
+            <td class="val">$350 – $450</td>
+            <td>2.0 – 3.0 hours</td>
           </tr>
           <tr>
-            <td><strong>2,000 “ 2,999 sq ft</strong></td>
+            <td><strong>2,000 – 2,999 sq ft</strong></td>
             <td>Average US Single-Family Home</td>
-            <td class="val">$425 “ $550</td>
-            <td>2.5 “ 3.5 hours</td>
+            <td class="val">$425 – $550</td>
+            <td>2.5 – 3.5 hours</td>
           </tr>
           <tr>
-            <td><strong>3,000 “ 3,999 sq ft</strong></td>
+            <td><strong>3,000 – 3,999 sq ft</strong></td>
             <td>Large Executive Home</td>
-            <td class="val">$525 “ $700</td>
-            <td>3.5 “ 4.5 hours</td>
+            <td class="val">$525 – $700</td>
+            <td>3.5 – 4.5 hours</td>
           </tr>
           <tr>
-            <td><strong>4,000 “ 4,999 sq ft</strong></td>
+            <td><strong>4,000 – 4,999 sq ft</strong></td>
             <td>Luxury Home (multiple HVAC units)</td>
-            <td class="val">$650 “ $875</td>
-            <td>4.0 “ 5.5 hours</td>
+            <td class="val">$650 – $875</td>
+            <td>4.0 – 5.5 hours</td>
           </tr>
           <tr>
             <td><strong>5,000+ sq ft</strong></td>
             <td>Custom Estate / Historic Mansion</td>
-            <td class="val-high">$900 “ $1,500+</td>
-            <td>5.0 “ 7.0+ hours</td>
+            <td class="val-high">$900 – $1,500+</td>
+            <td>5.0 – 7.0+ hours</td>
           </tr>
         </tbody>
       </table>
@@ -648,38 +651,38 @@ body { background: #f5f7fa; }
         <tbody>
           <tr>
             <td><strong>Sewer Scope Inspection</strong></td>
-            <td>$250 “ $375</td>
-            <td class="val">$175 “ $250</td>
+            <td>$250 – $375</td>
+            <td class="val">$175 – $250</td>
             <td>Homes older than 20 years, clay/cast iron pipes, or homes with large yard trees.</td>
           </tr>
           <tr>
             <td><strong>Radon Gas Testing</strong></td>
-            <td>$200 “ $325</td>
-            <td class="val">$125 “ $175</td>
+            <td>$200 – $325</td>
+            <td class="val">$125 – $175</td>
             <td>Recommended in all EPA Zone 1 and Zone 2 high-radon regions nationwide.</td>
           </tr>
           <tr>
             <td><strong>Termite / WDO Inspection</strong></td>
-            <td>$125 “ $200</td>
-            <td class="val">$75 “ $125</td>
+            <td>$125 – $200</td>
+            <td class="val">$75 – $125</td>
             <td>Required by VA and FHA loans in designated termite-risk states.</td>
           </tr>
           <tr>
             <td><strong>Mold Air Sampling (2-3 samples)</strong></td>
-            <td>$350 “ $550</td>
-            <td class="val">$200 “ $300</td>
+            <td>$350 – $550</td>
+            <td class="val">$200 – $300</td>
             <td>If musty odors, past basement leaks, or visible staining exist.</td>
           </tr>
           <tr>
             <td><strong>Swimming Pool & Spa</strong></td>
-            <td>$225 “ $350</td>
-            <td class="val">$150 “ $225</td>
+            <td>$225 – $350</td>
+            <td class="val">$150 – $225</td>
             <td>Any in-ground or above-ground pool, pump, heater, and safety barrier.</td>
           </tr>
           <tr>
             <td><strong>Chimney Inspection (Level 2)</strong></td>
-            <td>$250 “ $450</td>
-            <td class="val">$150 “ $250</td>
+            <td>$250 – $450</td>
+            <td class="val">$150 – $250</td>
             <td>Wood-burning fireplaces and chimneys in homes over 15 years old.</td>
           </tr>
         </tbody>
@@ -703,15 +706,15 @@ body { background: #f5f7fa; }
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>California (LA / Bay Area)</strong></td><td>$475 “ $650</td><td>$900 “ $1,250</td><td class="val-high">High</td></tr>
-          <tr><td><strong>New York (NYC / Long Island)</strong></td><td>$500 “ $700</td><td>$950 “ $1,300</td><td class="val-high">High</td></tr>
-          <tr><td><strong>Washington (Seattle Metro)</strong></td><td>$450 “ $600</td><td>$850 “ $1,150</td><td class="val-high">High</td></tr>
-          <tr><td><strong>Florida (Miami / Orlando / Tampa)</strong></td><td>$375 “ $500</td><td>$650 “ $900</td><td>Average</td></tr>
-          <tr><td><strong>Texas (Dallas / Houston / Austin)</strong></td><td>$380 “ $520</td><td>$675 “ $925</td><td>Average</td></tr>
-          <tr><td><strong>Illinois (Chicago Metro)</strong></td><td>$400 “ $550</td><td>$750 “ $1,050</td><td>Average</td></tr>
-          <tr><td><strong>Ohio (Columbus / Cleveland)</strong></td><td>$340 “ $450</td><td>$600 “ $800</td><td class="val">Affordable</td></tr>
-          <tr><td><strong>North Carolina (Charlotte / Raleigh)</strong></td><td>$360 “ $480</td><td>$625 “ $850</td><td class="val">Affordable</td></tr>
-          <tr><td><strong>Georgia (Atlanta Metro)</strong></td><td>$350 “ $475</td><td>$620 “ $840</td><td class="val">Affordable</td></tr>
+          <tr><td><strong>California (LA / Bay Area)</strong></td><td>$475 – $650</td><td>$900 – $1,250</td><td class="val-high">High</td></tr>
+          <tr><td><strong>New York (NYC / Long Island)</strong></td><td>$500 – $700</td><td>$950 – $1,300</td><td class="val-high">High</td></tr>
+          <tr><td><strong>Washington (Seattle Metro)</strong></td><td>$450 – $600</td><td>$850 – $1,150</td><td class="val-high">High</td></tr>
+          <tr><td><strong>Florida (Miami / Orlando / Tampa)</strong></td><td>$375 – $500</td><td>$650 – $900</td><td>Average</td></tr>
+          <tr><td><strong>Texas (Dallas / Houston / Austin)</strong></td><td>$380 – $520</td><td>$675 – $925</td><td>Average</td></tr>
+          <tr><td><strong>Illinois (Chicago Metro)</strong></td><td>$400 – $550</td><td>$750 – $1,050</td><td>Average</td></tr>
+          <tr><td><strong>Ohio (Columbus / Cleveland)</strong></td><td>$340 – $450</td><td>$600 – $800</td><td class="val">Affordable</td></tr>
+          <tr><td><strong>North Carolina (Charlotte / Raleigh)</strong></td><td>$360 – $480</td><td>$625 – $850</td><td class="val">Affordable</td></tr>
+          <tr><td><strong>Georgia (Atlanta Metro)</strong></td><td>$350 – $475</td><td>$620 – $840</td><td class="val">Affordable</td></tr>
         </tbody>
       </table>
     </section>
@@ -759,32 +762,32 @@ body { background: #f5f7fa; }
           <tr>
             <td><strong>Failing or Aging Roof</strong></td>
             <td>Active interior water damage & mold</td>
-            <td class="val-high">$8,000 “ $22,000</td>
+            <td class="val-high">$8,000 – $22,000</td>
           </tr>
           <tr>
             <td><strong>Collapsed Sewer Line / Roots</strong></td>
             <td>Raw sewage backup into home</td>
-            <td class="val-high">$4,500 “ $20,000</td>
+            <td class="val-high">$4,500 – $20,000</td>
           </tr>
           <tr>
             <td><strong>Foundation Settling & Major Cracks</strong></td>
             <td>Structural collapse / wall movement</td>
-            <td class="val-high">$5,000 “ $25,000+</td>
+            <td class="val-high">$5,000 – $25,000+</td>
           </tr>
           <tr>
             <td><strong>Outdated Electrical (Knob & Tube / Federal Pacific)</strong></td>
             <td>Severe fire hazard / uninsurable</td>
-            <td class="val-high">$3,500 “ $12,000</td>
+            <td class="val-high">$3,500 – $12,000</td>
           </tr>
           <tr>
             <td><strong>Defective HVAC System</strong></td>
             <td>No heating/cooling / carbon monoxide risk</td>
-            <td>$4,500 “ $11,000</td>
+            <td>$4,500 – $11,000</td>
           </tr>
           <tr>
             <td><strong>Elevated Radon (>4.0 pCi/L)</strong></td>
             <td>Radioactive gas / lung cancer risk</td>
-            <td>$1,100 “ $2,200 (Mitigation System)</td>
+            <td>$1,100 – $2,200 (Mitigation System)</td>
           </tr>
         </tbody>
       </table>
@@ -875,7 +878,7 @@ body { background: #f5f7fa; }
 
     <div class="quick-access-widget">
       <div class="widget-head">🔗 Real Estate Tools</div>
-      <ul class="widget-link">
+      <ul class="widget-links">
         <li><a href="<%= baseUrl %>/real-estate/closing-cost-calculator">🏡 Closing Cost Calculator</a></li>
         <li><a href="<%= baseUrl %>/real-estate/mortgage-calculator">📊 Mortgage Calculator</a></li>
         <li><a href="<%= baseUrl %>/real-estate/down-payment-calculator">💵 Down Payment Calculator</a></li>
@@ -964,11 +967,11 @@ body { background: #f5f7fa; }
     if (propType === 'condo') timeHours *= 0.75;
     if (age === 'historic') timeHours += 1.0;
 
-    document.getElementById('res_total').textContent = fmtDollar(totalLow) + ' “ ' + fmtDollar(totalHigh);
-    document.getElementById('res_base').textContent = fmtDollar(baseLow) + ' “ ' + fmtDollar(baseHigh);
+    document.getElementById('res_total').textContent = fmtDollar(totalLow) + ' – ' + fmtDollar(totalHigh);
+    document.getElementById('res_base').textContent = fmtDollar(baseLow) + ' – ' + fmtDollar(baseHigh);
     document.getElementById('res_age_fee').textContent = ageFee > 0 ? fmtDollar(ageFee) : '$0';
-    document.getElementById('res_addons_fee').textContent = (addonLow + addonHigh) > 0 ? fmtDollar(addonLow) + ' “ ' + fmtDollar(addonHigh) : '$0';
-    document.getElementById('res_time').textContent = timeHours.toFixed(1) + ' “ ' + (timeHours + 0.75).toFixed(1) + ' hours';
+    document.getElementById('res_addons_fee').textContent = (addonLow + addonHigh) > 0 ? fmtDollar(addonLow) + ' – ' + fmtDollar(addonHigh) : '$0';
+    document.getElementById('res_time').textContent = timeHours.toFixed(1) + ' – ' + (timeHours + 0.75).toFixed(1) + ' hours';
 
     var typeNames = { single_family: 'Single-Family Home', condo: 'Condo', townhouse: 'Townhouse', multi_family: 'Multi-Family Unit' };
     document.getElementById('results-desc').textContent = sqft.toLocaleString() + ' sq ft ' + typeNames[propType] + ', ' + loc + ' area';

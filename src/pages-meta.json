@@ -123,7 +123,7 @@
   },
   "index": {
     "pageTitle": "AmericaCalculator - Institutional-Grade Financial, Loan & Real Estate Calculators (2026)",
-    "metaDescription": "AmericaCalculator.com provides 50+ free, mathematically rigorous calculators for mortgages, SBA loans, Ohio paycheck taxes, rental property ROI, construction, and applied math. 100% free, private client-side execution.",
+    "metaDescription": "AmericaCalculator.com provides 100+ free, mathematically rigorous calculators for mortgages, SBA loans, Ohio paycheck taxes, rental property ROI, construction, and applied math. 100% free, private client-side execution.",
     "metaKeywords": "free online calculator, loan calculator, mortgage calculator, paycheck calculator, real estate calculator, construction calculator, math calculator, finance calculator, ohio paycheck calculator, cap rate calculator, rental yield calculator, sba loan calculator",
     "schemaData": {
       "@context": "https://schema.org",
@@ -132,7 +132,7 @@
           "@type": "WebPage",
           "@id": "https://americacalculator.com/#webpage",
           "name": "AmericaCalculator - Institutional-Grade Financial, Loan & Real Estate Calculators (2026)",
-          "description": "AmericaCalculator.com provides 50+ free, mathematically rigorous calculators for mortgages, SBA loans, Ohio paycheck taxes, rental property ROI, construction, and applied math. 100% free, private client-side execution.",
+          "description": "AmericaCalculator.com provides 100+ free, mathematically rigorous calculators for mortgages, SBA loans, Ohio paycheck taxes, rental property ROI, construction, and applied math. 100% free, private client-side execution.",
           "url": "https://americacalculator.com/",
           "inLanguage": "en-US",
           "isPartOf": {
@@ -1678,8 +1678,8 @@
     }
   },
   "loan-calculators/interest-only-loan-calculator": {
-    "pageTitle": "Interest Only Loan Calculator (2026) | HELOC",
-    "metaDescription": "Free 2026 interest-only loan calculator. Calculate monthly payments, phase comparison, and full amortization for interest-only mortgages, HELOCs, and construction loans. See exactly how much you save and owe.",
+    "pageTitle": "Interest-Only Mortgage Calculator (2026): Payment & Schedule",
+    "metaDescription": "Free 2026 interest-only mortgage calculator. Calculate monthly interest-only payments, post-IO amortized payments, and full schedules for IO mortgages, HELOCs, and construction loans.",
     "metaKeywords": "interest only loan calculator, interest only mortgage calculator, heloc loan calculator interest only, interest only construction loan calculator, interest only payment calculator, interest only mortgage calculator with balloon payment, interest only loan calculator with extra payments",
     "schemaData": {
       "@context": "https://schema.org",
@@ -1687,7 +1687,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/interest-only-loan-calculator#app",
-          "name": "Interest Only Loan Calculator (2026)",
+          "name": "Interest-Only Mortgage Calculator (2026): Payment & Schedule",
           "url": "https://americacalculator.com/loan-calculators/interest-only-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -1698,7 +1698,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free 2026 interest-only loan calculator. Calculate monthly payments, phase comparison, and full amortization for interest-only mortgages, HELOCs, and construction loans. See exactly how much you save and owe.",
+          "description": "Free 2026 interest-only mortgage calculator. Calculate monthly interest-only payments, post-IO amortized payments, and full schedules for IO mortgages, HELOCs, and construction loans.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -1727,7 +1727,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Interest Only Loan Calculator (2026)",
+              "name": "Interest-Only Mortgage Calculator (2026): Payment & Schedule",
               "item": "https://americacalculator.com/loan-calculators/interest-only-loan-calculator"
             }
           ]
@@ -2198,8 +2198,8 @@
     }
   },
   "loan-calculators/personal-loan-calculator": {
-    "pageTitle": "Personal Loan Calculator (2026) “ Payment, Interest & Debt Consolidation",
-    "metaDescription": "Calculate personal loan payments instantly. Free 2026 personal loan calculator with debt consolidation mode — see monthly savings vs. your current bills.",
+    "pageTitle": "Personal Loan Calculator (2026) — Payment, EMI & Total Cost",
+    "metaDescription": "Free 2026 personal loan calculator. Calculate monthly payment (EMI), total interest, total cost, and full month-by-month amortization schedule for $10,000, $20,000, and $30,000 loans.",
     "metaKeywords": "personal loan calculator, personal loan payment calculator 2026, debt consolidation calculator, personal loan interest calculator, origination fee calculator",
     "schemaData": {
       "@context": "https://schema.org",
@@ -2207,7 +2207,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/personal-loan-calculator#app",
-          "name": "Personal Loan Calculator (2026) “ Payment, Interest & Debt Consolidation",
+          "name": "Personal Loan Calculator (2026) — Payment, EMI & Total Cost",
           "url": "https://americacalculator.com/loan-calculators/personal-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -2218,7 +2218,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Calculate personal loan payments instantly. Free 2026 personal loan calculator with debt consolidation mode — see monthly savings vs. your current bills.",
+          "description": "Free 2026 personal loan calculator. Calculate monthly payment (EMI), total interest, total cost, and full month-by-month amortization schedule for $10,000, $20,000, and $30,000 loans.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -2247,7 +2247,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Personal Loan Calculator (2026) “ Payment, Interest & Debt Consolidation",
+              "name": "Personal Loan Calculator (2026) — Payment, EMI & Total Cost",
               "item": "https://americacalculator.com/loan-calculators/personal-loan-calculator"
             }
           ]
@@ -2766,7 +2766,7 @@
     }
   },
   "loan-calculators/sba-loan-payment-calculator": {
-    "pageTitle": "SBA Loan Payment Calculator (2026) “ Monthly Payment, Down Payment & Amortization",
+    "pageTitle": "SBA Loan Payment Calculator (2026) — Monthly Payment, Down Payment & Amortization",
     "metaDescription": "Free SBA loan payment calculator for 2026. Calculate your exact monthly SBA loan payment, required down payment, total interest, and view a full amortization schedule. Works for 7(a), 504, and Express loans.",
     "metaKeywords": "sba loan payment calculator, sba loan down payment calculator, calculate sba loan payment, sba loan monthly payment calculator, sba loan calculator payment, how to calculate sba loan payment, sba 7a payment calculator, sba loan amortization 2026",
     "schemaData": {
@@ -2775,7 +2775,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/sba-loan-payment-calculator#app",
-          "name": "SBA Loan Payment Calculator (2026) “ Monthly Payment, Down Payment & Amortization",
+          "name": "SBA Loan Payment Calculator (2026) — Monthly Payment, Down Payment & Amortization",
           "url": "https://americacalculator.com/loan-calculators/sba-loan-payment-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -2815,7 +2815,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "SBA Loan Payment Calculator (2026) “ Monthly Payment, Down Payment & Amortization",
+              "name": "SBA Loan Payment Calculator (2026) — Monthly Payment, Down Payment & Amortization",
               "item": "https://americacalculator.com/loan-calculators/sba-loan-payment-calculator"
             }
           ]
@@ -4162,8 +4162,8 @@
     }
   },
   "construction/home-addition-cost-calculator": {
-    "pageTitle": "Home Addition Cost Calculator (2026) — Room & Square Foot Costs | AmericaCalculator",
-    "metaDescription": "Calculate total costs to add a room, master suite, second story, bathroom, or kitchen extension in 2026. Itemized labor, trade breakdown, permits, and ROI.",
+    "pageTitle": "Home Addition & House Extension Cost Calculator (2026)",
+    "metaDescription": "Calculate 2026 home addition and house extension costs by square footage (150–800+ sq ft), room type, second story, labor, permits, and ROI with worked cost examples.",
     "metaKeywords": "home addition cost calculator, home addition cost estimator calculator, room addition cost calculator, estimate home addition cost, cost of home addition calculator, home addition cost per square foot calculator, second story addition cost calculator, 2026 home addition costs",
     "schemaData": {
       "@context": "https://schema.org",
@@ -4171,7 +4171,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/construction/home-addition-cost-calculator#app",
-          "name": "Home Addition Cost Calculator (2026) — Room & Square Foot Costs",
+          "name": "Home Addition & House Extension Cost Calculator (2026)",
           "url": "https://americacalculator.com/construction/home-addition-cost-calculator",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "All",
@@ -4182,7 +4182,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Calculate total costs to add a room, master suite, second story, bathroom, or kitchen extension in 2026. Itemized labor, trade breakdown, permits, and ROI.",
+          "description": "Calculate 2026 home addition and house extension costs by square footage (150–800+ sq ft), room type, second story, labor, permits, and ROI with worked cost examples.",
           "author": {
             "@type": "Person",
             "name": "Daniel Brooks",
@@ -4211,7 +4211,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Home Addition Cost Calculator (2026) — Room & Square Foot Costs",
+              "name": "Home Addition & House Extension Cost Calculator (2026)",
               "item": "https://americacalculator.com/construction/home-addition-cost-calculator"
             }
           ]
@@ -6345,8 +6345,8 @@
     }
   },
   "blog/how-to-calculate-square-footage-of-a-building": {
-    "pageTitle": "How to Easily Calculate Square Footage of a Building",
-    "metaDescription": "Learn how to calculate building square footage using length, width, floors, and irregular sections. Includes examples for homes, offices, garages, and commercial buildings.",
+    "pageTitle": "How to Calculate Square Footage of a Building (Formula + Calculator)",
+    "metaDescription": "Use our free building square footage calculator and step-by-step formula (Length × Width) to measure single-story, multi-story, and L-shaped buildings with worked examples.",
     "metaKeywords": "how to calculate square footage of a building, building square footage formula, calculate building area, floor area calculation",
     "schemaData": {
       "@context": "https://schema.org",
@@ -6354,8 +6354,8 @@
         {
           "@type": "Article",
           "@id": "https://americacalculator.com/blog/how-to-calculate-square-footage-of-a-building#article",
-          "headline": "How to Easily Calculate Square Footage of a Building",
-          "description": "Learn how to calculate building square footage using length, width, floors, and irregular sections. Includes examples for homes, offices, garages, and commercial buildings.",
+          "headline": "How to Calculate Square Footage of a Building (Formula + Calculator)",
+          "description": "Use our free building square footage calculator and step-by-step formula (Length × Width) to measure single-story, multi-story, and L-shaped buildings with worked examples.",
           "url": "https://americacalculator.com/blog/how-to-calculate-square-footage-of-a-building",
           "mainEntityOfPage": {
             "@type": "WebPage",
@@ -6400,7 +6400,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "How to Easily Calculate Square Footage of a Building",
+              "name": "How to Calculate Square Footage of a Building (Formula + Calculator)",
               "item": "https://americacalculator.com/blog/how-to-calculate-square-footage-of-a-building"
             }
           ]
@@ -6857,7 +6857,7 @@
               "name": "What is the Ohio state income tax rate in 2026?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ohio uses a simplified progressive system in 2026: 0% on income up to $26,050, 2.75% on $26,050–$100,000, and 3.5% on income above $100,000. This is one of the lower state income tax structures in the US, particularly for mid-range salaries. Ohio does not tax Social Security income."
+                "text": "Ohio uses a simplified progressive system in 2026: 0% on income up to $26,050, and $332 plus a flat 2.75% on all Ohio taxable income above $26,050 under ORC 5747.02 (the former 3.5% bracket above $100,000 was eliminated for 2026). This is one of the lower state income tax structures in the US, particularly for mid-range salaries. Ohio does not tax Social Security income."
               }
             },
             {
@@ -6865,7 +6865,7 @@
               "name": "Which Ohio city has the highest local income tax?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Columbus and Akron both levy a 2.5% municipal income tax — among the highest in Ohio. Toledo and Dayton charge 2.25%, Cleveland 2.0%, and Cincinnati 1.8%. On a $70,000 salary, the difference between Columbus (2.5%) and Cincinnati (1.8%) is $490/year. Many smaller cities and townships charge 1.0%–1.5% or nothing at all."
+                "text": "Youngstown levies 2.75%, while Columbus, Cleveland, Akron, Toledo, and Dayton all levy a 2.5% municipal income tax. Cincinnati charges 1.8%. On a $70,000 salary, the difference between a 2.5% city like Columbus or Cleveland and Cincinnati (1.8%) is $490/year. Many smaller cities and townships charge 1.0%–2.0% or nothing at all."
               }
             },
             {
@@ -6873,7 +6873,7 @@
               "name": "How much is $50,000 after taxes in Ohio?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "A $50,000 salary in Columbus (2.5% city tax), single filer, yields approximately $39,200–$39,800 annually after federal tax (~$4,170), Ohio state tax (~$661), Columbus city tax ($1,250), and FICA ($3,825). That works out to roughly $3,267–$3,317/month. In a city with no municipal tax, take-home rises to about $40,450."
+                "text": "A $50,000 salary in Columbus or Cleveland (2.5% city tax), single filer in 2026, yields approximately $40,114–$40,173 annually (~$3,343–$3,348/month) after federal tax ($3,820), Ohio state tax ($932–$991 under ORC 5747.02), city tax ($1,250), and FICA ($3,825). In a township with no municipal tax, take-home rises to about $41,364–$41,423."
               }
             },
             {
@@ -6881,7 +6881,7 @@
               "name": "How much is $100,000 after taxes in Ohio?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "A $100,000 salary in Columbus, single filer, results in approximately $71,616 take-home annually (~$5,968/month). Federal income tax on $100,000 is approximately $16,200; Ohio state tax is ~$2,034; Columbus city tax $2,500; FICA $7,650."
+                "text": "A $100,000 salary in Columbus or Cleveland (2.5% city tax), single filer in 2026, results in approximately $74,314 take-home annually (~$6,193/month). Federal income tax is $13,170 (after the $16,100 standard deduction); Ohio state tax is ~$2,366 ($332 + 2.75% over $26,050); city tax is $2,500; and FICA is $7,650."
               }
             },
             {
@@ -7149,7 +7149,7 @@
               "name": "Which Ohio city has the highest income tax?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Columbus and Akron are tied at 2.5% — the highest of Ohio's major cities. Toledo and Dayton charge 2.25%, Cleveland charges 2.0%, and Cincinnati charges 1.8%. Some smaller municipalities charge higher rates. Always verify your specific city's current rate at tax.ohio.gov ."
+                "text": "Columbus, Cleveland, Akron, Toledo, and Dayton all levy 2.5% (and Youngstown levies 2.75%), while Cincinnati levies 1.8%. Some smaller municipalities charge higher rates. Always verify your specific city's current rate at tax.ohio.gov ."
               }
             },
             {
@@ -11233,7 +11233,7 @@
     }
   },
   "real-estate/down-payment-calculator": {
-    "pageTitle": "Down Payment Calculator (2026) “ How Much Do You Need?",
+    "pageTitle": "Down Payment Calculator (2026) — How Much Do You Need?",
     "metaDescription": "Free down payment calculator 2026. Calculate how much down payment you need for any home price, compare 3.5%, 5%, 10%, and 20% options, and see how down payment affects monthly payment and PMI.",
     "metaKeywords": "down payment calculator, how much down payment for a house, minimum down payment, 20 percent down payment calculator, mortgage down payment calculator, home down payment calculator",
     "schemaData": {
@@ -11242,7 +11242,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/real-estate/down-payment-calculator#app",
-          "name": "Down Payment Calculator (2026) “ How Much Do You Need?",
+          "name": "Down Payment Calculator (2026) — How Much Do You Need?",
           "url": "https://americacalculator.com/real-estate/down-payment-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -11282,7 +11282,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Down Payment Calculator (2026) “ How Much Do You Need?",
+              "name": "Down Payment Calculator (2026) — How Much Do You Need?",
               "item": "https://americacalculator.com/real-estate/down-payment-calculator"
             }
           ]
@@ -11721,8 +11721,8 @@
     }
   },
   "real-estate/home-inspection-cost-calculator": {
-    "pageTitle": "Home Inspection Cost Calculator 2026 | Prices by Sq Ft & State",
-    "metaDescription": "Free home inspection cost calculator for 2026. Estimate inspection costs by home square footage, age, and location. Add radon, sewer scope, and mold tests.",
+    "pageTitle": "Home Inspection Cost Calculator (2026) — Average Prices ($350–$550)",
+    "metaDescription": "A standard 2026 US home inspection costs $350–$550 ($600–$950 with radon & sewer scope). Estimate your exact inspection cost by square footage, home age, state, and add-on tests.",
     "metaKeywords": "home inspection cost calculator, how much is a home inspection, home inspection cost, average cost of home inspection, home inspection price estimator, radon inspection cost, sewer scope cost",
     "schemaData": {
       "@context": "https://schema.org",
@@ -11730,7 +11730,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/real-estate/home-inspection-cost-calculator#app",
-          "name": "Home Inspection Cost Calculator 2026",
+          "name": "Home Inspection Cost Calculator (2026) — Average Prices ($350–$550)",
           "url": "https://americacalculator.com/real-estate/home-inspection-cost-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -11741,7 +11741,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free home inspection cost calculator for 2026. Estimate inspection costs by home square footage, age, and location. Add radon, sewer scope, and mold tests.",
+          "description": "A standard 2026 US home inspection costs $350–$550 ($600–$950 with radon & sewer scope). Estimate your exact inspection cost by square footage, home age, state, and add-on tests.",
           "author": {
             "@type": "Person",
             "name": "Marcus Webb",
@@ -11770,7 +11770,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Home Inspection Cost Calculator 2026",
+              "name": "Home Inspection Cost Calculator (2026) — Average Prices ($350–$550)",
               "item": "https://americacalculator.com/real-estate/home-inspection-cost-calculator"
             }
           ]
@@ -13040,7 +13040,7 @@
   },
   "ohio/bonus-tax-calculator": {
     "pageTitle": "Ohio Bonus Tax Calculator (2026) | Net Pay",
-    "metaDescription": "Free Ohio Bonus Tax Calculator for 2026. See how much federal tax (22% flat or aggregate method), Ohio state tax, and local taxes are withheld from your bonus.",
+    "metaDescription": "Free 2026 Ohio Bonus Tax Calculator. Estimate federal supplemental tax (22%), Ohio 3.5% supplemental withholding / ORC 5747.02 annual tax ($332 + 2.75% over $26,050), FICA, and city taxes.",
     "metaKeywords": "ohio bonus tax calculator, ohio bonus after taxes, how much tax on bonus ohio, ohio bonus withholding calculator, bonus tax calculator ohio, supplemental wage ohio",
     "schemaData": {
       "@context": "https://schema.org",
@@ -13059,7 +13059,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free Ohio Bonus Tax Calculator for 2026. See how much federal tax (22% flat or aggregate method), Ohio state tax, and local taxes are withheld from your bonus.",
+          "description": "Free 2026 Ohio Bonus Tax Calculator. Estimate federal supplemental tax (22%), Ohio 3.5% supplemental withholding / ORC 5747.02 annual tax ($332 + 2.75% over $26,050), FICA, and city taxes.",
           "author": {
             "@type": "Person",
             "name": "Sarah Mitchell, CPP",
@@ -13102,7 +13102,7 @@
               "name": "How are bonuses taxed in Ohio?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Bonuses are supplemental wages. Federal withholding is typically 22% flat (for bonuses under $1M). Ohio state tax is withheld at progressive rates. Municipal taxes apply in cities like Columbus (2.5%), Cleveland (2.0%), and Cincinnati (1.8%). FICA taxes also apply."
+                "text": "Bonuses are supplemental wages. Federal withholding is typically 22% flat (for bonuses under $1M). Ohio state tax follows 2026 ORC 5747.02 ($332 plus a flat 2.75% over $26,050). Municipal taxes apply in cities like Columbus (2.5%), Cleveland (2.5%), and Cincinnati (1.8%). FICA taxes also apply."
               }
             },
             {
@@ -13118,7 +13118,7 @@
               "name": "Will I get money back from my bonus withholding?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Possibly. If your annual marginal rate is below 22% (income under ~$48,475 for single filers), you may receive a refund when you file. If your rate exceeds 22%, you may owe additional tax. Withholding is just an estimate reconciled at filing."
+                "text": "Possibly. If your annual marginal federal rate is below 22% (taxable income under $50,400 for single filers in 2026), you may receive a refund when you file. If your rate exceeds 22%, you may owe additional tax. Withholding is just an estimate reconciled at filing."
               }
             },
             {
@@ -13134,7 +13134,7 @@
               "name": "Which Ohio cities charge local income tax on bonuses?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "More than 600 Ohio municipalities levy local income taxes that apply to bonuses. Major rates: Columbus 2.5%, Akron 2.5%, Toledo 2.25%, Dayton 2.25%, Cleveland 2.0%, Cincinnati 1.8%."
+                "text": "More than 600 Ohio municipalities levy local income taxes that apply to bonuses. Major rates: Columbus 2.5%, Cleveland 2.5%, Akron 2.5%, Toledo 2.5%, Dayton 2.5%, Cincinnati 1.8%."
               }
             },
             {
@@ -13150,7 +13150,7 @@
               "name": "Are FICA taxes withheld from bonuses?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Social Security (6.2% up to the $176,100 annual wage base) and Medicare (1.45% with no cap) both apply to bonuses. If your regular wages already hit the SS wage base, no additional Social Security is withheld from your bonus."
+                "text": "Yes. Social Security (6.2% up to the $184,500 annual wage base in 2026) and Medicare (1.45% with no cap) both apply to bonuses. If your regular wages already hit the SS wage base, no additional Social Security is withheld from your bonus."
               }
             },
             {
@@ -13158,7 +13158,7 @@
               "name": "What is Ohio's state income tax rate on bonuses?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ohio has no separate bonus rate. Standard progressive rates apply: 0% up to $26,050 · 2.765% on $26,051–$46,100 · 3.226% on $46,101–$92,150 · 3.688% on $92,151–$115,300 · 3.990% above $115,300."
+                "text": "Ohio has no separate bonus rate. Under 2026 ORC 5747.02 (HB 96), Ohio applies 0% up to $26,050 and $332 plus a flat 2.75% on Ohio taxable income over $26,050 (employer paycheck withholding uses the August 1, 2026 Ohio withholding tables)."
               }
             },
             {
@@ -13467,7 +13467,7 @@
   },
   "ohio/paycheck-calculator": {
     "pageTitle": "Ohio Paycheck Calculator (2026) — Net Take-Home Pay & Tax Estimator",
-    "metaDescription": "Free 2026 Ohio Paycheck Calculator. Calculate exact net take-home pay with 2026 IRS withholding, Ohio progressive state tax ($26,050 0% floor), and RITA/CCA municipal taxes.",
+    "metaDescription": "Free 2026 Ohio Paycheck Calculator. Estimate exact net take-home pay with 2026 IRS brackets ($16,100 std deduction), $184,500 Social Security cap, Ohio ORC 5747.02 ($332 + 2.75% over $26,050), and city taxes.",
     "metaKeywords": "ohio paycheck calculator, ohio paycheck after taxes, ohio take home pay calculator, ohio net pay calculator, ohio payroll calculator, calculate my paycheck ohio, rita municipal tax calculator, columbus paycheck calculator",
     "schemaData": {
       "@context": "https://schema.org",
@@ -13486,7 +13486,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free 2026 Ohio Paycheck Calculator. Calculate exact net take-home pay with 2026 IRS withholding, Ohio progressive state tax ($26,050 0% floor), and RITA/CCA municipal taxes.",
+          "description": "Free 2026 Ohio Paycheck Calculator. Estimate exact net take-home pay with 2026 IRS brackets ($16,100 std deduction), $184,500 Social Security cap, Ohio ORC 5747.02 ($332 + 2.75% over $26,050), and city taxes.",
           "author": {
             "@type": "Person",
             "name": "Sarah Mitchell, CPP",
@@ -13529,7 +13529,7 @@
               "name": "How is Ohio state income tax calculated in 2026?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ohio uses progressive marginal brackets with a statutory $26,050 zero-tax floor. The first $26,050 of Ohio taxable income is taxed at 0%. Income between $26,050 and $100,000 is taxed at 2.75%, and income exceeding $100,000 is taxed at 3.50%."
+                "text": "Under Ohio Revised Code 5747.02 (HB 96), tax year 2026 uses a two-tier structure with a $26,050 zero-tax floor: 0% on the first $26,050 of Ohio taxable income, and $332.00 plus a flat 2.75% on all taxable income over $26,050 (the former 3.50% bracket above $100,000 was eliminated). Employer paycheck withholding follows Ohio Department of Taxation tables updated effective August 1, 2026."
               }
             },
             {
@@ -13537,7 +13537,7 @@
               "name": "What is the municipal tax rate in Columbus, Cleveland, and Cincinnati?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Columbus levies a 2.50% municipal tax, Cleveland levies 2.50%, Akron 2.50%, Dayton 2.50%, Toledo 2.25%, and Cincinnati levies 1.80%. Municipal taxes are deducted from gross earnings without standard exemptions."
+                "text": "Columbus levies 2.50%, Cleveland levies 2.50%, Akron 2.50%, Dayton 2.50%, Toledo 2.50%, and Cincinnati levies 1.80%. Municipal taxes are withheld from gross wages (including 401(k) contributions) without standard exemptions."
               }
             },
             {
@@ -13545,7 +13545,7 @@
               "name": "What is the 2026 Social Security wage base limit?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The Social Security wage base is $168,600+ in 2026. Employees pay 6.20% on all earnings up to this threshold ($10,453.20 maximum). Earnings above the cap are exempt from Social Security withholding for the remainder of the calendar year."
+                "text": "Per the Social Security Administration (SSA), the 2026 Social Security wage base limit is $184,500. Employees pay 6.20% on earnings up to $184,500 ($11,439.00 maximum annual employee tax). Earnings above $184,500 are exempt from Social Security withholding for the rest of the calendar year, while Medicare (1.45%) has no cap."
               }
             },
             {

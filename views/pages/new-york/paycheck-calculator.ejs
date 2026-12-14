@@ -231,7 +231,7 @@ body{background:var(--slate-50);color:var(--slate-800);line-height:1.6;}
 
   var FED_S=[{min:0,max:11600,rate:.10},{min:11600,max:47150,rate:.12},{min:47150,max:100525,rate:.22},{min:100525,max:191950,rate:.24},{min:191950,max:243725,rate:.32},{min:243725,max:609350,rate:.35},{min:609350,max:Infinity,rate:.37}];
   var FED_M=[{min:0,max:23200,rate:.10},{min:23200,max:94300,rate:.12},{min:94300,max:201050,rate:.22},{min:201050,max:383900,rate:.24},{min:383900,max:487450,rate:.32},{min:487450,max:731200,rate:.35},{min:731200,max:Infinity,rate:.37}];
-  var FED_STD_S=15000,FED_STD_M=30000,SS_BASE=174900,SS_R=.062,MED_R=.0145,MED_ADD=.009;
+  var FED_STD_S=16100,FED_STD_M=32200,SS_BASE=184500,SS_R=.062,MED_R=.0145,MED_ADD=.009;
 
   function cb(t,b){var x=0;for(var i=0;i<b.length;i++){if(t<=b[i].min)break;x+=(Math.min(t,b[i].max)-b[i].min)*b[i].rate;}return x;}
 

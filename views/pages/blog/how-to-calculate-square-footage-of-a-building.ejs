@@ -46,8 +46,28 @@
 .blog-related ul{list-style:none;padding:.4rem 0;margin:0;}
 .blog-related ul li a{display:block;padding:.55rem 1.25rem;font-size:.83rem;color:#475569;text-decoration:none;border-left:3px solid transparent;transition:all .15s;}
 .blog-related ul li a:hover{color:#1d4ed8;background:#eff6ff;border-left-color:#1d4ed8;}
+.sqft-calc-card{background:#fff;border-radius:13px;border:1.5px solid #bfdbfe;padding:1.6rem;margin-bottom:1.75rem;box-shadow:0 4px 16px rgba(29,78,216,.07);scroll-margin-top:6rem;}
+.sqft-calc-card h2{font-size:1.3rem;color:#0f172a;margin:0 0 .35rem;padding-bottom:.6rem;border-bottom:2px solid #eff6ff;}
+.sqft-calc-sub{font-size:.9rem;color:#64748b;margin:0 0 1.1rem;}
+.sqft-sec-row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:.6rem;align-items:end;margin-bottom:.65rem;}
+.sqft-field label{display:block;font-size:.76rem;font-weight:700;color:#475569;margin-bottom:.25rem;}
+.sqft-field input{width:100%;padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:.92rem;color:#0f172a;}
+.sqft-field input:focus{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.12);}
+.sqft-rm-btn{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:7px;padding:9px 11px;font-size:.82rem;font-weight:700;cursor:pointer;}
+.sqft-rm-btn:hover{background:#fecaca;}
+.sqft-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:.85rem 0 1rem;}
+.sqft-add-btn{background:#eff6ff;color:#1d4ed8;border:1.5px solid #93c5fd;border-radius:7px;padding:8px 14px;font-size:.84rem;font-weight:700;cursor:pointer;}
+.sqft-add-btn:hover{background:#dbeafe;}
+.sqft-opts{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;padding-top:.85rem;border-top:1px solid #f1f5f9;margin-bottom:1.15rem;}
+.sqft-results{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.sqft-res-box{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:10px;padding:.95rem;text-align:center;}
+.sqft-res-box.primary{background:linear-gradient(135deg,#1d4ed8,#1e40af);border-color:transparent;color:#fff;}
+.sqft-res-val{display:block;font-size:1.45rem;font-weight:800;color:#1d4ed8;line-height:1.15;margin-bottom:.2rem;}
+.sqft-res-box.primary .sqft-res-val{color:#fff;}
+.sqft-res-lbl{font-size:.76rem;font-weight:600;color:#64748b;}
+.sqft-res-box.primary .sqft-res-lbl{color:rgba(255,255,255,.85);}
 @media(max-width:900px){.blog-wrap{grid-template-columns:1fr;}.blog-sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;}}
-@media(max-width:580px){.blog-sidebar{grid-template-columns:1fr;}.blog-header h1{font-size:1.6rem;}}
+@media(max-width:580px){.blog-sidebar{grid-template-columns:1fr;}.blog-header h1{font-size:1.6rem;}.sqft-sec-row{grid-template-columns:1fr 1fr;}.sqft-opts,.sqft-results{grid-template-columns:1fr;}}
 </style>
 
 <main id="main-content">
@@ -69,6 +89,56 @@
     <div class="sq">Quick Answer — Building Square Footage</div>
     <p class="sa">Rectangular building: <strong>Length × Width</strong>. Multi-story: add each floor's area. Irregular: divide into sections, calculate each, sum them. A 60×40 ft one-story building = <strong>2,400 sq ft</strong>. Two stories = <strong>4,800 sq ft</strong>. Always confirm what to include (garage, basement, porch) based on the purpose of your calculation.</p>
   </div>
+
+  <section class="sqft-calc-card" id="sqft-calculator" aria-label="Building Square Footage Calculator">
+    <h2>Interactive Building Square Footage Calculator</h2>
+    <p class="sqft-calc-sub">Enter one or more rectangular sections (in feet), set the number of floors, and optionally subtract excluded spaces like an unfinished garage.</p>
+
+    <div id="sqft-sections">
+      <div class="sqft-sec-row">
+        <div class="sqft-field"><label>Section Name</label><input type="text" class="sec-name" value="Main Building"></div>
+        <div class="sqft-field"><label>Length (ft)</label><input type="number" class="sec-len" value="60" min="0" step="0.5"></div>
+        <div class="sqft-field"><label>Width (ft)</label><input type="number" class="sec-wid" value="40" min="0" step="0.5"></div>
+        <button type="button" class="sqft-rm-btn" title="Remove section" aria-label="Remove section">✕</button>
+      </div>
+      <div class="sqft-sec-row">
+        <div class="sqft-field"><label>Section Name</label><input type="text" class="sec-name" value="Extension / Wing (optional)"></div>
+        <div class="sqft-field"><label>Length (ft)</label><input type="number" class="sec-len" value="0" min="0" step="0.5"></div>
+        <div class="sqft-field"><label>Width (ft)</label><input type="number" class="sec-wid" value="0" min="0" step="0.5"></div>
+        <button type="button" class="sqft-rm-btn" title="Remove section" aria-label="Remove section">✕</button>
+      </div>
+    </div>
+
+    <div class="sqft-actions">
+      <button type="button" class="sqft-add-btn" id="sqft-add-sec">+ Add Another Section</button>
+    </div>
+
+    <div class="sqft-opts">
+      <div class="sqft-field">
+        <label for="sqft-floors">Number of Identical Floors</label>
+        <input type="number" id="sqft-floors" value="1" min="1" max="50" step="1">
+      </div>
+      <div class="sqft-field">
+        <label for="sqft-exclude">Excluded Area to Subtract (sq ft, e.g. garage)</label>
+        <input type="number" id="sqft-exclude" value="0" min="0" step="10">
+      </div>
+    </div>
+
+    <div class="sqft-results">
+      <div class="sqft-res-box primary">
+        <span class="sqft-res-val" id="sqft-res-total">2,400 sq ft</span>
+        <span class="sqft-res-lbl">Total Building Area</span>
+      </div>
+      <div class="sqft-res-box">
+        <span class="sqft-res-val" id="sqft-res-footprint">2,400 sq ft</span>
+        <span class="sqft-res-lbl">Ground Footprint (1 Floor)</span>
+      </div>
+      <div class="sqft-res-box">
+        <span class="sqft-res-val" id="sqft-res-metric">222.97 m²</span>
+        <span class="sqft-res-lbl">Square Meters (Metric)</span>
+      </div>
+    </div>
+  </section>
 
   <div class="blog-section" id="formula">
     <h2>Building Square Footage Formula</h2>
@@ -158,7 +228,7 @@
   <div class="blog-cta">
     <h3>Calculate Building &amp; Room Areas Instantly</h3>
     <p>Use our free construction calculators for concrete, slabs, cubic yards, and more — designed for US homeowners and contractors.</p>
-    <div class="blog-cta-btn">
+    <div class="blog-cta-btns">
       <a href="/construction/concrete-calculator">🧱 Concrete Calculator</a>
       <a href="/construction/concrete-slab-calculator" class="sec">📐 Concrete Slab</a>
       <a href="/blog/how-to-calculate-square-feet-of-a-room" class="sec">🏠 Room Square Footage</a>
@@ -207,6 +277,7 @@
     <div class="blog-toc-head">📋 On This Page</div>
     <ul>
       <li><a href="#quick-answer">Quick Answer</a></li>
+      <li><a href="#sqft-calculator">Square Footage Calculator</a></li>
       <li><a href="#formula">Building Formula</a></li>
       <li><a href="#step">Step-by-Step Method</a></li>
       <li><a href="#irregular">Irregular Buildings</a></li>
@@ -239,12 +310,77 @@
 </div>
 </main>
 <script>
-document.querySelectorAll('.blog-faq-q').forEach(function(q){
-  q.addEventListener('click',function(){
-    var item=this.closest('.blog-faq-item'),was=item.classList.contains('open');
-    document.querySelectorAll('.blog-faq-item').forEach(function(x){x.classList.remove('open');});
-    if(!was)item.classList.add('open');
+(function(){
+  var secWrap = document.getElementById('sqft-sections');
+  var addBtn = document.getElementById('sqft-add-sec');
+  var floorsEl = document.getElementById('sqft-floors');
+  var exclEl = document.getElementById('sqft-exclude');
+  var outTotal = document.getElementById('sqft-res-total');
+  var outFoot = document.getElementById('sqft-res-footprint');
+  var outMetric = document.getElementById('sqft-res-metric');
+
+  function calcSqft(){
+    if(!secWrap) return;
+    var rows = secWrap.querySelectorAll('.sqft-sec-row');
+    var footprint = 0;
+    rows.forEach(function(row){
+      var l = parseFloat(row.querySelector('.sec-len').value) || 0;
+      var w = parseFloat(row.querySelector('.sec-wid').value) || 0;
+      if(l > 0 && w > 0) footprint += (l * w);
+    });
+    var floors = Math.max(1, parseInt(floorsEl.value, 10) || 1);
+    var excl = Math.max(0, parseFloat(exclEl.value) || 0);
+    var total = Math.max(0, (footprint * floors) - excl);
+    var sqm = total * 0.092903;
+    outTotal.textContent = Math.round(total).toLocaleString('en-US') + ' sq ft';
+    outFoot.textContent = Math.round(footprint).toLocaleString('en-US') + ' sq ft';
+    outMetric.textContent = sqm.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m²';
+  }
+
+  function bindRow(row){
+    row.querySelectorAll('input').forEach(function(inp){ inp.addEventListener('input', calcSqft); });
+    var rm = row.querySelector('.sqft-rm-btn');
+    if(rm){
+      rm.addEventListener('click', function(){
+        if(secWrap.querySelectorAll('.sqft-sec-row').length > 1){
+          row.remove();
+          calcSqft();
+        } else {
+          row.querySelector('.sec-len').value = 0;
+          row.querySelector('.sec-wid').value = 0;
+          calcSqft();
+        }
+      });
+    }
+  }
+
+  if(secWrap){
+    secWrap.querySelectorAll('.sqft-sec-row').forEach(bindRow);
+    addBtn.addEventListener('click', function(){
+      var count = secWrap.querySelectorAll('.sqft-sec-row').length + 1;
+      var row = document.createElement('div');
+      row.className = 'sqft-sec-row';
+      row.innerHTML =
+        '<div class="sqft-field"><label>Section Name</label><input type="text" class="sec-name" value="Section ' + count + '"></div>' +
+        '<div class="sqft-field"><label>Length (ft)</label><input type="number" class="sec-len" value="20" min="0" step="0.5"></div>' +
+        '<div class="sqft-field"><label>Width (ft)</label><input type="number" class="sec-wid" value="15" min="0" step="0.5"></div>' +
+        '<button type="button" class="sqft-rm-btn" title="Remove section" aria-label="Remove section">✕</button>';
+      secWrap.appendChild(row);
+      bindRow(row);
+      calcSqft();
+    });
+    floorsEl.addEventListener('input', calcSqft);
+    exclEl.addEventListener('input', calcSqft);
+    calcSqft();
+  }
+
+  document.querySelectorAll('.blog-faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=this.closest('.blog-faq-item'),was=item.classList.contains('open');
+      document.querySelectorAll('.blog-faq-item').forEach(function(x){x.classList.remove('open');});
+      if(!was)item.classList.add('open');
+    });
   });
-});
+})();
 </script>
 <%- include('../../partials/footer') %>
