@@ -408,8 +408,8 @@
     }
   },
   "loan-calculators/auto-loan-calculator": {
-    "pageTitle": "Auto Loan Calculator (2026) — Car Payment with Trade-In, Tax & Down Payment",
-    "metaDescription": "Free auto loan calculator (2026). Calculate exact monthly car payments with trade-in equity, sales tax, down payment, and 20/4/10 affordability rules. Instant amortization schedule.",
+    "pageTitle": "Auto Loan Calculator (2026) — Car Payment, Trade-In & Tax Table",
+    "metaDescription": "Free 2026 auto loan calculator with $15k–$50k payment table (48–84 months at 6.5% APR), trade-in payoff equity, sales tax credit, and amortization schedule.",
     "metaKeywords": "auto loan calculator, car payment calculator, car loan calculator 2026, trade in calculator, auto loan with tax and down payment, used car loan calculator, 20 4 10 rule calculator",
     "schemaData": {
       "@context": "https://schema.org",
@@ -417,7 +417,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/auto-loan-calculator#app",
-          "name": "Auto Loan Calculator (2026) — Car Payment with Trade-In, Tax & Down Payment",
+          "name": "Auto Loan Calculator (2026) — Car Payment, Trade-In & Tax Table",
           "url": "https://americacalculator.com/loan-calculators/auto-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -428,7 +428,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free auto loan calculator (2026). Calculate exact monthly car payments with trade-in equity, sales tax, down payment, and 20/4/10 affordability rules. Instant amortization schedule.",
+          "description": "Free 2026 auto loan calculator with $15k–$50k payment table (48–84 months at 6.5% APR), trade-in payoff equity, sales tax credit, and amortization schedule.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -457,7 +457,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Auto Loan Calculator (2026) — Car Payment with Trade-In, Tax & Down Payment",
+              "name": "Auto Loan Calculator (2026) — Car Payment, Trade-In & Tax Table",
               "item": "https://americacalculator.com/loan-calculators/auto-loan-calculator"
             }
           ]
@@ -791,8 +791,8 @@
     }
   },
   "loan-calculators/cd-interest-calculator": {
-    "pageTitle": "CD Interest Calculator (2026) — Calculate APY, Growth & Returns | AmericaCalculator",
-    "metaDescription": "Free 2026 CD interest calculator. Calculate Certificate of Deposit maturity value, total interest earned, and APY across daily, monthly, and annual compounding schedules. Includes CD laddering strategies.",
+    "pageTitle": "CD Calculator (2026) — Interest, APY & $10k–$100k Earnings",
+    "metaDescription": "Free live CD calculator for 2026. $10,000 at 4.50% APR earns $460.25/yr (4.602% APY) compounded daily. Includes $10k–$100k earnings table and CD ladder guide.",
     "metaKeywords": "CD interest calculator, certificate of deposit calculator, CD calculator, CD rate calculator, CD return calculator, compound interest CD, CD ladder calculator",
     "schemaData": {
       "@context": "https://schema.org",
@@ -800,7 +800,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/cd-interest-calculator#app",
-          "name": "CD Interest Calculator (2026) — Calculate APY, Growth & Returns",
+          "name": "CD Calculator (2026) — Interest, APY & $10k–$100k Earnings",
           "url": "https://americacalculator.com/loan-calculators/cd-interest-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -811,7 +811,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free 2026 CD interest calculator. Calculate Certificate of Deposit maturity value, total interest earned, and APY across daily, monthly, and annual compounding schedules. Includes CD laddering strategies.",
+          "description": "Free live CD calculator for 2026. $10,000 at 4.50% APR earns $460.25/yr (4.602% APY) compounded daily. Includes $10k–$100k earnings table and CD ladder guide.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -840,7 +840,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "CD Interest Calculator (2026) — Calculate APY, Growth & Returns",
+              "name": "CD Calculator (2026) — Interest, APY & $10k–$100k Earnings",
               "item": "https://americacalculator.com/loan-calculators/cd-interest-calculator"
             }
           ]
@@ -887,6 +887,30 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "When your CD reaches its maturity date, banks typically provide a 7 to 10-day \"grace period.\" During this window, you can withdraw your funds, add more money, or transfer the balance to a checking account. If you do nothing, the bank will automatically roll over the balance into a new CD of the same duration at the prevailing market interest rate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much interest does $10,000 earn in a 1-year CD?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "At 4.50% APR compounded daily (4.60% APY), a $10,000 1-year CD earns $460.25 . At 5.00% APR compounded daily (5.13% APY), it earns $512.67 before taxes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is APY calculated from interest rate (APR)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The formula is APY = (1 + r / n) n − 1 , where r is the nominal annual rate (decimal) and n is compounding periods per year (365 for daily, 12 for monthly). More frequent compounding raises APY slightly above the stated APR."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is daily compounding better than monthly compounding on a CD?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, slightly. On a $50,000 1-year CD at 5.00% nominal rate, daily compounding earns $2,563.37 versus $2,558.09 for monthly compounding—about $5.28 more per year. Always compare CDs by their APY so compounding frequency is already baked in."
               }
             }
           ]
@@ -2470,8 +2494,8 @@
     }
   },
   "loan-calculators/rv-loan-calculator": {
-    "pageTitle": "RV Loan Calculator (2026) — Monthly Camper & Motorhome Terms",
-    "metaDescription": "Calculate monthly payments for motorhomes, travel trailers, and campers. Compare RV loan rates by credit score, loan terms up to 20 years, and down payments.",
+    "pageTitle": "RV Loan Calculator (2026) — Monthly Payments (10, 15 & 20-Yr)",
+    "metaDescription": "Calculate RV loan payments for Class A, Class C, fifth wheels, and travel trailers ($25k–$150k). Compare 10, 15, and 20-year monthly costs, rates, and down payments.",
     "metaKeywords": "rv loan calculator, loan calculator rv, rv loan payment calculator, 20-year rv loan calculator, 15 year rv loan calculator, used rv loan calculator, rv loan calculator with down payment, credit karma rv loan calculator, rv camper loan calculator",
     "schemaData": {
       "@context": "https://schema.org",
@@ -2479,7 +2503,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/rv-loan-calculator#app",
-          "name": "RV Loan Calculator (2026) — Monthly Camper & Motorhome Terms",
+          "name": "RV Loan Calculator (2026) — Monthly Payments (10, 15 & 20-Yr)",
           "url": "https://americacalculator.com/loan-calculators/rv-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -2490,7 +2514,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Calculate monthly payments for motorhomes, travel trailers, and campers. Compare RV loan rates by credit score, loan terms up to 20 years, and down payments.",
+          "description": "Calculate RV loan payments for Class A, Class C, fifth wheels, and travel trailers ($25k–$150k). Compare 10, 15, and 20-year monthly costs, rates, and down payments.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -2519,7 +2543,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "RV Loan Calculator (2026) — Monthly Camper & Motorhome Terms",
+              "name": "RV Loan Calculator (2026) — Monthly Payments (10, 15 & 20-Yr)",
               "item": "https://americacalculator.com/loan-calculators/rv-loan-calculator"
             }
           ]
@@ -2638,8 +2662,8 @@
     }
   },
   "loan-calculators/sba-loan-calculator": {
-    "pageTitle": "SBA Loan Calculator (2026) — SBA 7(a) & 504 Payment Estimator",
-    "metaDescription": "Calculate monthly payments for SBA 7(a) and 504 small business loans. Compare 2026 interest rates, guaranty fees, amortization schedules, and down payment terms.",
+    "pageTitle": "SBA Loan Calculator (2026) — 7(a) & 504 Cost, Fees & Payments",
+    "metaDescription": "Estimate SBA 7(a) and 504 loan costs, guaranty fees, and monthly payments ($100k–$1M summary table). Updated for 2026 Prime rates and SOP 50 10 7.1 rules.",
     "metaKeywords": "sba loan calculator, sba 7a loan calculator, sba 504 loan calculator, small business loan payment calculator, sba loan amortization schedule, sba loan rates 2026, prime rate today, sba guaranty fee calculator",
     "schemaData": {
       "@context": "https://schema.org",
@@ -2647,7 +2671,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/sba-loan-calculator#app",
-          "name": "SBA Loan Calculator (2026) — SBA 7(a) & 504 Payment Estimator",
+          "name": "SBA Loan Calculator (2026) — 7(a) & 504 Cost, Fees & Payments",
           "url": "https://americacalculator.com/loan-calculators/sba-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -2658,7 +2682,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Calculate monthly payments for SBA 7(a) and 504 small business loans. Compare 2026 interest rates, guaranty fees, amortization schedules, and down payment terms.",
+          "description": "Estimate SBA 7(a) and 504 loan costs, guaranty fees, and monthly payments ($100k–$1M summary table). Updated for 2026 Prime rates and SOP 50 10 7.1 rules.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -2687,7 +2711,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "SBA Loan Calculator (2026) — SBA 7(a) & 504 Payment Estimator",
+              "name": "SBA Loan Calculator (2026) — 7(a) & 504 Cost, Fees & Payments",
               "item": "https://americacalculator.com/loan-calculators/sba-loan-calculator"
             }
           ]
@@ -12535,8 +12559,8 @@
     }
   },
   "real-estate/rent-vs-buy-calculator": {
-    "pageTitle": "Rent vs Buy Calculator (2026) — True 5, 10, 20 & 30-Year Comparison | AmericaCalculator",
-    "metaDescription": "Free 2026 rent vs buy calculator. Compare the true financial cost of renting versus homeownership over 5, 10, 20, and 30 years with equity, opportunity cost, and appreciation.",
+    "pageTitle": "Rent vs Buy Calculator by Location (2026) — City Break-Even",
+    "metaDescription": "Free 2026 rent vs buy calculator by location. Load US city presets (Columbus, Charlotte, Orlando, Chicago, Austin, LA, NYC) and compare 5, 10, 20, and 30-year costs.",
     "metaKeywords": "rent vs buy calculator, is it better to rent or buy, rent or buy a house, cost of renting vs buying, rent vs buy break even calculator",
     "schemaData": {
       "@context": "https://schema.org",
@@ -12544,7 +12568,7 @@
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/real-estate/rent-vs-buy-calculator#app",
-          "name": "Rent vs Buy Calculator (2026) — True 5, 10, 20 & 30-Year Comparison",
+          "name": "Rent vs Buy Calculator by Location (2026) — City Break-Even",
           "url": "https://americacalculator.com/real-estate/rent-vs-buy-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -12555,7 +12579,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free 2026 rent vs buy calculator. Compare the true financial cost of renting versus homeownership over 5, 10, 20, and 30 years with equity, opportunity cost, and appreciation.",
+          "description": "Free 2026 rent vs buy calculator by location. Load US city presets (Columbus, Charlotte, Orlando, Chicago, Austin, LA, NYC) and compare 5, 10, 20, and 30-year costs.",
           "author": {
             "@type": "Person",
             "name": "Marcus Webb",
@@ -12584,7 +12608,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Rent vs Buy Calculator (2026) — True 5, 10, 20 & 30-Year Comparison",
+              "name": "Rent vs Buy Calculator by Location (2026) — City Break-Even",
               "item": "https://americacalculator.com/real-estate/rent-vs-buy-calculator"
             }
           ]
@@ -12598,7 +12622,15 @@
               "name": "Is it better to rent or buy in 2026?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "At 2026 rates (~7%), monthly buying costs exceed renting in most markets. However, equity buildup and appreciation favor buyers who stay 5+ years. If you plan to move within 3 years, renting is almost always cheaper after accounting for closing and selling costs."
+                "text": "At 2026 mortgage rates (~6.75%–7%), monthly buying costs exceed renting in most major US metros. Buying tends to win if you stay long-term (10+ years in many cities, sooner if rates fall or appreciation beats 3.5%/yr). If you plan to move within 3–5 years, renting is almost always cheaper after closing and selling costs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does location affect the rent vs. buy calculation?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Location changes four major inputs: home price-to-rent ratio, annual property taxes (under 0.9% in NC vs. 1.8%+ in TX and IL), homeowners insurance (higher in FL and coastal states), and local appreciation. Use the US City Preset dropdown above to see how your metro compares."
               }
             },
             {
@@ -12606,7 +12638,15 @@
               "name": "How long do you need to stay to make buying worth it?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Typically 5-7 years in most US markets. High-cost coastal cities (NYC, SF) can take 10+ years. Affordable Midwest markets (Indianapolis, Columbus) can break even in 3-4 years. Use the year tabs above to find your specific break-even point."
+                "text": "Historically 5–7 years was the rule of thumb when mortgage rates were 3%–4%. At ~6.75% rates and a 7% stock market alternative, break-even stretches to 12–20 years in moderate metros like Chicago, Orlando, Charlotte, and Columbus — and longer in high-cost coastal cities like Los Angeles unless prices surge."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the Price-to-Rent Ratio and what is a good number?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Price-to-Rent Ratio equals Home Price divided by Annual Rent. Under 15 generally favors buying (e.g., Chicago at 13.5 or Midwest cities). Between 16 and 20 is balanced or leans toward renting at high interest rates. Above 21 (e.g., Los Angeles at 23.2) strongly favors renting."
               }
             },
             {
@@ -12614,7 +12654,7 @@
               "name": "What is opportunity cost in this calculator?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Opportunity cost is the investment return you forgo by putting money into a down payment instead of investing it. This calculator assumes your down payment - and any monthly savings from renting - could earn a market return (default 7%/yr). This \"lost\" return is a real cost of buying."
+                "text": "Opportunity cost is the investment return you give up by tying your down payment (and any extra monthly housing expense) into a house instead of an index fund. This calculator defaults to a 7% annual return, which you can lower to 4%–5% if you keep cash in high-yield savings or CDs."
               }
             },
             {
@@ -12622,7 +12662,23 @@
               "name": "Does renting build any wealth?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Renting itself builds no equity. However, if you invest the difference between renting and buying (down payment + monthly savings), you can build significant wealth. The rent vs buy decision is not simply about housing costs - it is about total financial outcome."
+                "text": "Renting itself builds no home equity. However, renters build significant wealth when they consistently invest both the unspent down payment and the monthly difference between owning and renting."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What hidden costs do first-time buyers forget?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Many buyers compare rent only to mortgage principal and interest (P&I). Don't forget property taxes, homeowners insurance, 1%/year maintenance reserves, HOA fees, closing costs (2%–5% buying), and realtor commissions (5%–6% selling)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does refinancing affect rent vs. buy break-even?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you buy at 6.75%–7% today and refinance to 5.25%–5.75% in 2–3 years, your monthly payment drops permanently while rents keep rising 3%/yr. Try entering a lower mortgage rate in the calculator to model a future refinance scenario."
               }
             }
           ]
@@ -13368,18 +13424,18 @@
     }
   },
   "ohio/overtime-calculator": {
-    "pageTitle": "Ohio Overtime Pay Calculator (2026 Gross & Net Take-Home) | AmericaCalculator",
-    "metaDescription": "Calculate Ohio 1.5x overtime and 2.0x double-time gross and net take-home pay for 2026. Includes Federal brackets, FICA, Ohio HB 96 2.75% flat tax, and Columbus/Cleveland/Cincinnati city tax.",
+    "pageTitle": "Ohio Overtime Calculator 2026: Your Take-Home Pay",
+    "metaDescription": "Calculate Ohio 1.5x overtime net take-home pay for 2026. Quick examples for $20–$40/hr (50 hrs) with Federal, FICA ($184,500 cap), 2.75% Ohio tax & city tax.",
     "metaKeywords": "overtime calculator ohio, ohio overtime pay calculator 2026, ohio time and a half calculator, ohio overtime tax calculator, cleveland overtime take home pay",
-    "pageUpdated": "2026-11-18",
+    "pageUpdated": "2026-12-19",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "Ohio Overtime Pay Calculator (2026)",
+          "name": "Ohio Overtime Calculator 2026: Your Take-Home Pay",
           "url": "https://americacalculator.com/ohio/overtime-calculator",
-          "description": "Calculate Ohio regular, 1.5x overtime, and 2.0x double-time gross and net paycheck totals using 2026 Federal brackets, FICA, Ohio HB 96 flat 2.75% state tax, and Ohio city tax rates.",
+          "description": "Calculate Ohio regular, 1.5x overtime, and 2.0x double-time gross and net paycheck totals using 2026 Federal brackets, FICA ($184,500 cap), Ohio HB 96 flat 2.75% state tax, and Ohio city tax rates.",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript",
@@ -13412,7 +13468,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Ohio Overtime Pay Calculator (2026)",
+              "name": "Ohio Overtime Calculator 2026: Your Take-Home Pay",
               "item": "https://americacalculator.com/ohio/overtime-calculator"
             }
           ]
@@ -13458,6 +13514,30 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "No. Neither Ohio law nor the FLSA mandates double-time (2.0x) pay on weekends or holidays; it is strictly an employer policy or union benefit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is time-and-a-half on $20, $25, or $30 an hour in Ohio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Time-and-a-half (1.5x) equals $30.00/hr on $20/hr base, $37.50/hr on $25/hr base, and $45.00/hr on $30/hr base. After federal, FICA (7.65%), Ohio 2.75% state tax, and a typical 2.5% city tax, a Single filer usually nets roughly 65%–72% of each overtime hour."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much is Ohio overtime tax withheld compared to regular pay?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Overtime is taxed at the exact same annual rate as regular wages, though payroll systems annualize large paychecks and may withhold federal tax temporarily at 22% instead of 12%. Any excess withholding comes back as a tax refund when you file your federal return."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Ohio have a 2026 tax deduction on overtime pay?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Check current federal IRS and Ohio Department of Taxation guidance for your specific filing year, as standard W-2 employer withholding tables still deduct federal income tax, Social Security (6.2% up to $184,500), Medicare (1.45%), Ohio state tax, and municipal income taxes from each paycheck."
               }
             }
           ]

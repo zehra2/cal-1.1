@@ -208,17 +208,17 @@ export const PHASE1_META_UPDATES: Record<
     }),
   },
   'ohio/overtime-calculator': {
-    pageTitle: 'Ohio Overtime Pay Calculator (2026 Gross & Net Take-Home) | AmericaCalculator',
+    pageTitle: 'Ohio Overtime Calculator 2026: Your Take-Home Pay',
     metaDescription:
-      'Calculate Ohio 1.5x overtime and 2.0x double-time gross and net take-home pay for 2026. Includes Federal brackets, FICA, Ohio HB 96 2.75% flat tax, and Columbus/Cleveland/Cincinnati city tax.',
+      'Calculate Ohio 1.5x overtime net take-home pay for 2026. Quick examples for $20–$40/hr (50 hrs) with Federal, FICA ($184,500 cap), 2.75% Ohio tax & city tax.',
     metaKeywords:
       'overtime calculator ohio, ohio overtime pay calculator 2026, ohio time and a half calculator, ohio overtime tax calculator, cleveland overtime take home pay',
-    pageUpdated: '2026-11-18',
+    pageUpdated: '2026-12-19',
     schemaData: buildSchemaGraph({
       url: 'https://americacalculator.com/ohio/overtime-calculator',
-      name: 'Ohio Overtime Pay Calculator (2026)',
+      name: 'Ohio Overtime Calculator 2026: Your Take-Home Pay',
       description:
-        'Calculate Ohio regular, 1.5x overtime, and 2.0x double-time gross and net paycheck totals using 2026 Federal brackets, FICA, Ohio HB 96 flat 2.75% state tax, and Ohio city tax rates.',
+        'Calculate Ohio regular, 1.5x overtime, and 2.0x double-time gross and net paycheck totals using 2026 Federal brackets, FICA ($184,500 cap), Ohio HB 96 flat 2.75% state tax, and Ohio city tax rates.',
       categoryLabel: 'Ohio Tax & Paycheck Hub',
       categoryUrl: 'https://americacalculator.com/ohio/',
       faqs: [
@@ -241,6 +241,18 @@ export const PHASE1_META_UPDATES: Record<
         {
           q: 'Is double-time pay required on Sundays or holidays in Ohio?',
           a: 'No. Neither Ohio law nor the FLSA mandates double-time (2.0x) pay on weekends or holidays; it is strictly an employer policy or union benefit.',
+        },
+        {
+          q: 'What is time-and-a-half on $20, $25, or $30 an hour in Ohio?',
+          a: 'Time-and-a-half (1.5x) equals $30.00/hr on $20/hr base, $37.50/hr on $25/hr base, and $45.00/hr on $30/hr base. After federal, FICA (7.65%), Ohio 2.75% state tax, and a typical 2.5% city tax, a Single filer usually nets roughly 65%–72% of each overtime hour.',
+        },
+        {
+          q: 'How much is Ohio overtime tax withheld compared to regular pay?',
+          a: 'Overtime is taxed at the exact same annual rate as regular wages, though payroll systems annualize large paychecks and may withhold federal tax temporarily at 22% instead of 12%. Any excess withholding comes back as a tax refund when you file your federal return.',
+        },
+        {
+          q: 'Does Ohio have a 2026 tax deduction on overtime pay?',
+          a: 'Check current federal IRS and Ohio Department of Taxation guidance for your specific filing year, as standard W-2 employer withholding tables still deduct federal income tax, Social Security (6.2% up to $184,500), Medicare (1.45%), Ohio state tax, and municipal income taxes from each paycheck.',
         },
       ],
     }),

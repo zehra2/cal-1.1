@@ -36,25 +36,28 @@
   <div class="cd-bc"><a href="/">Home</a> &rsaquo; <a href="/loan-calculators/">Loan &amp; Savings Calculators</a> &rsaquo; CD Interest Calculator</div>
 
   <div class="cd-hero">
-    <h1>Certificate of Deposit (CD) Interest Calculator</h1>
-    <p>Estimate your final balance, total compound interest earned, and effective Annual Percentage Yield (APY) for any CD term with daily, monthly, or quarterly compounding.</p>
+    <h1>CD Calculator (2026) — Interest, APY &amp; Maturity Earnings</h1>
+    <p>Instantly calculate how much your Certificate of Deposit earns at maturity with daily, monthly, quarterly, or annual compounding. Compare effective APY against $10k–$100k real earnings benchmarks below.</p>
+    <div style="margin-top:1rem;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:0.85rem 1.1rem;font-size:0.92rem;color:#f8fafc;">
+      <strong>Quick Answer (2026):</strong> At <strong>4.50% APR compounded daily</strong> (4.60% APY), a <strong>$10,000</strong> 1-year CD earns <strong>$460</strong>, <strong>$25,000</strong> earns <strong>$1,151</strong>, <strong>$50,000</strong> earns <strong>$2,301</strong>, and <strong>$100,000</strong> earns <strong>$4,602</strong>. At <strong>5.00% APR</strong> (5.13% APY), $10,000 earns <strong>$513</strong> in one year.
+    </div>
   </div>
 
   <div class="cd-grid">
     <div class="cd-card">
       <h2>Calculate CD Maturity Value</h2>
-      <form method="POST">
+      <form id="cd-calc-form" method="POST">
         <div class="cd-form-group">
           <label for="principal">Initial Deposit Amount ($):</label>
-          <input type="number" step="any" id="principal" name="principal" required value="<%= post.principal ?? '10000' %>">
+          <input type="number" step="any" id="principal" name="principal" min="0" required value="<%= post.principal ?? '10000' %>">
         </div>
         <div class="cd-form-group">
           <label for="rate">Stated Annual Interest Rate (%):</label>
-          <input type="number" step="0.01" id="rate" name="rate" required value="<%= post.rate ?? '5.00' %>">
+          <input type="number" step="0.01" id="rate" name="rate" min="0" max="25" required value="<%= post.rate ?? '4.50' %>">
         </div>
         <div class="cd-form-group">
-          <label for="year">Term Length (in Years):</label>
-          <input type="number" step="0.25" id="year" name="year" required value="<%= post.years ?? '1' %>">
+          <label for="year">Term Length (in Years — use 0.5 for 6 mo):</label>
+          <input type="number" step="0.25" id="year" name="year" min="0.08" max="30" required value="<%= post.years ?? '1' %>">
         </div>
         <div class="cd-form-group">
           <label for="compound_frequency">Compounding Frequency:</label>
@@ -71,36 +74,57 @@
 
     <div class="cd-card">
       <h2>Investment Summary</h2>
-      <% if (result) { %>
       <div class="cd-res-box">
         <div class="cd-stat-highlight">
-          <div class="cd-stat-val">$<%= result.total_amount %></div>
+          <div class="cd-stat-val" id="cd-out-total">$<%= result ? result.total_amount : '10,460.25' %></div>
           <div class="cd-stat-lbl">Final Balance at Maturity</div>
         </div>
         <div class="cd-res-row">
           <span>Initial Deposit:</span>
-          <strong>$<%= result.principal %></strong>
+          <strong id="cd-out-principal">$<%= result ? result.principal : '10,000.00' %></strong>
         </div>
         <div class="cd-res-row">
           <span>Total Interest Earned:</span>
-          <strong style="color:#16a34a;">+$<%= result.total_interest %></strong>
+          <strong id="cd-out-interest" style="color:#16a34a;">+$<%= result ? result.total_interest : '460.25' %></strong>
         </div>
         <div class="cd-res-row">
-          <span>Annual Percentage Yield (APY):</span>
-          <strong><%= result.apy %>%</strong>
+          <span>Effective Annual Percentage Yield (APY):</span>
+          <strong id="cd-out-apy"><%= result ? result.apy : '4.602' %>%</strong>
         </div>
         <div class="cd-res-row">
           <span>Investment Horizon:</span>
-          <strong><%= result.years %> Years</strong>
+          <strong id="cd-out-years"><%= result ? result.years : '1' %> Year(s)</strong>
+        </div>
+        <div class="cd-res-row" style="border-bottom:none;">
+          <span>Avg. Monthly Interest Earned:</span>
+          <strong id="cd-out-monthly">$38.35 / mo</strong>
         </div>
       </div>
-      <% } else { %>
-      <div class="cd-res-box" style="text-align:center;padding:3rem 1.5rem;color:#64748b;">
-        <p style="margin:0 0 1rem;font-size:1.1rem;font-weight:600;color:#0f172a;">Instant Growth Breakdown</p>
-        <p style="margin:0;font-size:.92rem;">Enter your deposit details on the left and click calculate to see complete yield comparisons, APY analysis, and compounding totals.</p>
-      </div>
-      <% } %>
     </div>
+  </div>
+
+  <div class="cd-content-section">
+    <h2>How Much Does a CD Earn? ($10k, $25k, $50k &amp; $100k Quick Table)</h2>
+    <p>See exact total interest earned with <strong>daily compounding</strong> (standard at most US online banks) across popular 2026 deposit sizes and terms:</p>
+    <table class="cd-table">
+      <thead>
+        <tr>
+          <th>Deposit Amount</th>
+          <th>6-Month (4.50% APR)</th>
+          <th>1-Year (4.50% APR)</th>
+          <th>1-Year (5.00% APR)</th>
+          <th>3-Year (4.25% APR)</th>
+          <th>5-Year (4.00% APR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>$10,000</strong></td><td>$228</td><td><strong>$460</strong></td><td>$513</td><td>$1,360</td><td>$2,214</td></tr>
+        <tr><td><strong>$25,000</strong></td><td>$569</td><td><strong>$1,151</strong></td><td>$1,282</td><td>$3,399</td><td>$5,535</td></tr>
+        <tr><td><strong>$50,000</strong></td><td>$1,138</td><td><strong>$2,301</strong></td><td>$2,563</td><td>$6,799</td><td>$11,069</td></tr>
+        <tr><td><strong>$100,000</strong></td><td>$2,275</td><td><strong>$4,602</strong></td><td>$5,127</td><td>$13,598</td><td>$22,139</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.86rem;color:#64748b;margin-bottom:0;">Earnings shown before federal/state income tax (reported annually on IRS Form 1099-INT). Effective APY: 4.602% on 4.50% daily, 5.127% on 5.00% daily.</p>
   </div>
 
   <div class="cd-content-section">
@@ -299,6 +323,18 @@
       <div class="cd-faq-q">What happens when a CD matures?</div>
       <div class="cd-faq-a">When your CD reaches its maturity date, banks typically provide a 7 to 10-day "grace period." During this window, you can withdraw your funds, add more money, or transfer the balance to a checking account. If you do nothing, the bank will automatically roll over the balance into a new CD of the same duration at the prevailing market interest rate.</div>
     </div>
+    <div class="cd-faq-item">
+      <div class="cd-faq-q">How much interest does $10,000 earn in a 1-year CD?</div>
+      <div class="cd-faq-a">At 4.50% APR compounded daily (4.60% APY), a $10,000 1-year CD earns <strong>$460.25</strong>. At 5.00% APR compounded daily (5.13% APY), it earns <strong>$512.67</strong> before taxes.</div>
+    </div>
+    <div class="cd-faq-item">
+      <div class="cd-faq-q">How is APY calculated from interest rate (APR)?</div>
+      <div class="cd-faq-a">The formula is <strong>APY = (1 + r / n)<sup>n</sup> − 1</strong>, where <em>r</em> is the nominal annual rate (decimal) and <em>n</em> is compounding periods per year (365 for daily, 12 for monthly). More frequent compounding raises APY slightly above the stated APR.</div>
+    </div>
+    <div class="cd-faq-item">
+      <div class="cd-faq-q">Is daily compounding better than monthly compounding on a CD?</div>
+      <div class="cd-faq-a">Yes, slightly. On a $50,000 1-year CD at 5.00% nominal rate, daily compounding earns $2,563.37 versus $2,558.09 for monthly compounding—about $5.28 more per year. Always compare CDs by their <strong>APY</strong> so compounding frequency is already baked in.</div>
+    </div>
   </div>
 
   <!-- Related Tools -->
@@ -327,15 +363,52 @@
 </main>
 
 <script>
-document.querySelectorAll('.cd-faq-q').forEach(function(q){
-  q.addEventListener('click', function(){
-    var a = this.nextElementSibling;
-    if(a.style.display === 'none' || a.style.display === ''){
-      a.style.display = 'block';
-    } else {
-      a.style.display = 'none';
-    }
+(function(){
+  var form = document.getElementById('cd-calc-form');
+  var pEl = document.getElementById('principal');
+  var rEl = document.getElementById('rate');
+  var yEl = document.getElementById('year');
+  var nEl = document.getElementById('compound_frequency');
+
+  function fmt(v){
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function calcCD(){
+    var P = Math.max(0, parseFloat(pEl.value) || 0);
+    var rPct = Math.max(0, parseFloat(rEl.value) || 0);
+    var r = rPct / 100;
+    var t = Math.max(0.01, parseFloat(yEl.value) || 1);
+    var n = Math.max(1, parseInt(nEl.value, 10) || 365);
+
+    var A = P * Math.pow(1 + r / n, n * t);
+    var interest = A - P;
+    var apy = (Math.pow(1 + r / n, n) - 1) * 100;
+    var monthlyAvg = interest / (t * 12);
+
+    document.getElementById('cd-out-total').textContent = fmt(A);
+    document.getElementById('cd-out-principal').textContent = fmt(P);
+    document.getElementById('cd-out-interest').textContent = '+' + fmt(interest);
+    document.getElementById('cd-out-apy').textContent = apy.toFixed(3) + '%';
+    document.getElementById('cd-out-years').textContent = t + (t === 1 ? ' Year' : ' Years');
+    document.getElementById('cd-out-monthly').textContent = fmt(monthlyAvg) + ' / mo';
+  }
+
+  if (form) {
+    form.addEventListener('submit', function(e){ e.preventDefault(); calcCD(); });
+    [pEl, rEl, yEl, nEl].forEach(function(el){
+      el.addEventListener('input', calcCD);
+      el.addEventListener('change', calcCD);
+    });
+    calcCD();
+  }
+
+  document.querySelectorAll('.cd-faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var a = this.nextElementSibling;
+      a.style.display = (a.style.display === 'none') ? 'block' : 'none';
+    });
   });
-});
+})();
 </script>
 <%- include('../../partials/footer') %>
