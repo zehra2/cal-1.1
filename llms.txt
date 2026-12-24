@@ -4,7 +4,7 @@
 
 - Website: https://americacalculator.com/
 - Sitemap: https://americacalculator.com/sitemap.xml
-- Last Updated: 2026-12-19
+- Last Updated: 2026-12-24
 
 ## Construction & Materials Calculators (US Imperial)
 - [Asphalt Calculator (2026)](https://americacalculator.com/construction/asphalt-calculator)
@@ -116,7 +116,7 @@
 
 ## Additional State Payroll & Electrical Tools
 - [California Paycheck Calculator (2026)](https://americacalculator.com/california/paycheck-calculator)
-- [Texas Paycheck Calculator (2026 Take-Home Pay](https://americacalculator.com/texas/paycheck-calculator)
+- [Texas Paycheck Calculator 2026: Salary & Take-Home](https://americacalculator.com/texas/paycheck-calculator)
 - [Florida Paycheck Calculator (2026)](https://americacalculator.com/florida/paycheck-calculator)
 - [New York Paycheck Calculator (2026)](https://americacalculator.com/new-york/paycheck-calculator)
 - [Pennsylvania Paycheck Calculator (2026)](https://americacalculator.com/pennsylvania/paycheck-calculator)

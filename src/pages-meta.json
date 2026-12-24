@@ -1278,16 +1278,16 @@
     }
   },
   "loan-calculators/fha-loan-calculator": {
-    "pageTitle": "FHA Loan Calculator ({2026}) – 3.5% Down & MIP Estimator",
-    "metaDescription": "Free FHA loan calculator for {2026}. Estimate monthly mortgage payments with 3.5% down, calculate Upfront and Annual MIP, and check 2026 FHA county loan limits.",
-    "metaKeywords": "fha loan calculator, fha mortgage calculator, fha mip calculator, 3.5 down payment calculator, fha monthly payment, fha loan limits {2026}",
+    "pageTitle": "FHA Loan Calculator (2026) – 3.5% Down & MIP Estimator",
+    "metaDescription": "Free FHA loan calculator for 2026. Estimate monthly mortgage payments with 3.5% down, calculate Upfront and Annual MIP, and check 2026 FHA county loan limits.",
+    "metaKeywords": "fha loan calculator, fha mortgage calculator, fha mip calculator, 3.5 down payment calculator, fha monthly payment, fha loan limits 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/fha-loan-calculator#app",
-          "name": "FHA Loan Calculator ({2026}) – 3.5% Down & MIP Estimator",
+          "name": "FHA Loan Calculator (2026) – 3.5% Down & MIP Estimator",
           "url": "https://americacalculator.com/loan-calculators/fha-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -1298,7 +1298,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free FHA loan calculator for {2026}. Estimate monthly mortgage payments with 3.5% down, calculate Upfront and Annual MIP, and check 2026 FHA county loan limits.",
+          "description": "Free FHA loan calculator for 2026. Estimate monthly mortgage payments with 3.5% down, calculate Upfront and Annual MIP, and check 2026 FHA county loan limits.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -1327,7 +1327,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "FHA Loan Calculator ({2026}) – 3.5% Down & MIP Estimator",
+              "name": "FHA Loan Calculator (2026) – 3.5% Down & MIP Estimator",
               "item": "https://americacalculator.com/loan-calculators/fha-loan-calculator"
             }
           ]
@@ -1830,16 +1830,16 @@
     }
   },
   "loan-calculators/jumbo-loan-calculator": {
-    "pageTitle": "Jumbo Loan Calculator ({2026}) – Luxury Mortgage & Conforming Limit Tool",
-    "metaDescription": "Free Jumbo loan calculator for {2026}. Estimate monthly luxury mortgage payments above FHFA limits ($766,550+), calculate asset reserve requirements, and model 80-10-10 piggyback loans.",
-    "metaKeywords": "jumbo loan calculator, jumbo mortgage calculator, conforming limit calculator, non-conforming loan calculator, luxury mortgage payments, jumbo interest rate {2026}",
+    "pageTitle": "Jumbo Loan Calculator (2026) – Luxury Mortgage & Conforming Limit Tool",
+    "metaDescription": "Free Jumbo loan calculator for 2026. Estimate monthly luxury mortgage payments above FHFA limits ($766,550+), calculate asset reserve requirements, and model 80-10-10 piggyback loans.",
+    "metaKeywords": "jumbo loan calculator, jumbo mortgage calculator, conforming limit calculator, non-conforming loan calculator, luxury mortgage payments, jumbo interest rate 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/jumbo-loan-calculator#app",
-          "name": "Jumbo Loan Calculator ({2026}) – Luxury Mortgage & Conforming Limit Tool",
+          "name": "Jumbo Loan Calculator (2026) – Luxury Mortgage & Conforming Limit Tool",
           "url": "https://americacalculator.com/loan-calculators/jumbo-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -1850,7 +1850,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free Jumbo loan calculator for {2026}. Estimate monthly luxury mortgage payments above FHFA limits ($766,550+), calculate asset reserve requirements, and model 80-10-10 piggyback loans.",
+          "description": "Free Jumbo loan calculator for 2026. Estimate monthly luxury mortgage payments above FHFA limits ($766,550+), calculate asset reserve requirements, and model 80-10-10 piggyback loans.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -1879,7 +1879,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Jumbo Loan Calculator ({2026}) – Luxury Mortgage & Conforming Limit Tool",
+              "name": "Jumbo Loan Calculator (2026) – Luxury Mortgage & Conforming Limit Tool",
               "item": "https://americacalculator.com/loan-calculators/jumbo-loan-calculator"
             }
           ]
@@ -2918,16 +2918,16 @@
     }
   },
   "loan-calculators/usda-loan-calculator": {
-    "pageTitle": "USDA Loan Calculator ({2026}) – 0% Down Rural Housing & Fee Tool",
-    "metaDescription": "Free USDA loan calculator for {2026}. Estimate monthly mortgage payments with 0% down, calculate the 1.0% upfront guarantee fee, 0.35% annual fee, and verify income limits.",
-    "metaKeywords": "usda loan calculator, usda mortgage calculator, usda guarantee fee calculator, 0 down rural housing loan, usda monthly payment, usda loan limits {2026}",
+    "pageTitle": "USDA Loan Calculator (2026) – 0% Down Rural Housing & Fee Tool",
+    "metaDescription": "Free USDA loan calculator for 2026. Estimate monthly mortgage payments with 0% down, calculate the 1.0% upfront guarantee fee, 0.35% annual fee, and verify income limits.",
+    "metaKeywords": "usda loan calculator, usda mortgage calculator, usda guarantee fee calculator, 0 down rural housing loan, usda monthly payment, usda loan limits 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/usda-loan-calculator#app",
-          "name": "USDA Loan Calculator ({2026}) – 0% Down Rural Housing & Fee Tool",
+          "name": "USDA Loan Calculator (2026) – 0% Down Rural Housing & Fee Tool",
           "url": "https://americacalculator.com/loan-calculators/usda-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -2938,7 +2938,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free USDA loan calculator for {2026}. Estimate monthly mortgage payments with 0% down, calculate the 1.0% upfront guarantee fee, 0.35% annual fee, and verify income limits.",
+          "description": "Free USDA loan calculator for 2026. Estimate monthly mortgage payments with 0% down, calculate the 1.0% upfront guarantee fee, 0.35% annual fee, and verify income limits.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -2967,7 +2967,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "USDA Loan Calculator ({2026}) – 0% Down Rural Housing & Fee Tool",
+              "name": "USDA Loan Calculator (2026) – 0% Down Rural Housing & Fee Tool",
               "item": "https://americacalculator.com/loan-calculators/usda-loan-calculator"
             }
           ]
@@ -3046,16 +3046,16 @@
     }
   },
   "loan-calculators/va-loan-calculator": {
-    "pageTitle": "VA Loan Calculator ({2026}) – 0% Down & Funding Fee Estimator",
-    "metaDescription": "Free VA loan calculator for {2026}. Estimate monthly mortgage payments with 0% down, calculate 2026 VA funding fees, compare PMI savings, and model disability exemptions.",
-    "metaKeywords": "va loan calculator, va mortgage calculator, va funding fee calculator, 0 down mortgage calculator, military home loan calculator, va loan payments {2026}",
+    "pageTitle": "VA Loan Calculator (2026) – 0% Down & Funding Fee Estimator",
+    "metaDescription": "Free VA loan calculator for 2026. Estimate monthly mortgage payments with 0% down, calculate 2026 VA funding fees, compare PMI savings, and model disability exemptions.",
+    "metaKeywords": "va loan calculator, va mortgage calculator, va funding fee calculator, 0 down mortgage calculator, military home loan calculator, va loan payments 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/loan-calculators/va-loan-calculator#app",
-          "name": "VA Loan Calculator ({2026}) – 0% Down & Funding Fee Estimator",
+          "name": "VA Loan Calculator (2026) – 0% Down & Funding Fee Estimator",
           "url": "https://americacalculator.com/loan-calculators/va-loan-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -3066,7 +3066,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free VA loan calculator for {2026}. Estimate monthly mortgage payments with 0% down, calculate 2026 VA funding fees, compare PMI savings, and model disability exemptions.",
+          "description": "Free VA loan calculator for 2026. Estimate monthly mortgage payments with 0% down, calculate 2026 VA funding fees, compare PMI savings, and model disability exemptions.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -3095,7 +3095,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "VA Loan Calculator ({2026}) – 0% Down & Funding Fee Estimator",
+              "name": "VA Loan Calculator (2026) – 0% Down & Funding Fee Estimator",
               "item": "https://americacalculator.com/loan-calculators/va-loan-calculator"
             }
           ]
@@ -3450,9 +3450,9 @@
     "pageTitle": "RREF Calculator"
   },
   "construction/asphalt-calculator": {
-    "pageTitle": "Asphalt Calculator (2026) — Hot Mix Tons, Yards & Driveway Cost | AmericaCalculator",
-    "metaDescription": "Calculate hot-mix asphalt (HMA) tonnage at 145 lb/ft³, cubic yards, loose laydown thickness, 6-inch road base subbase, and 2026 US driveway paving costs.",
-    "metaKeywords": "asphalt calculator, asphalt tonnage calculator, hot mix asphalt calculator, asphalt driveway cost calculator 2026, tons of asphalt per cubic yard",
+    "pageTitle": "Asphalt Calculator (2026) — Tons, Yards & Driveway Cost",
+    "metaDescription": "Calculate asphalt tons & cost (1,000 sq ft at 2\" = ~12.1 tons, ~$4–$8/sq ft installed). Uses 145 lb/ft³ hot-mix density, 10% waste & gravel subbase.",
+    "metaKeywords": "asphalt calculator, american asphalt calculator, asphalt tonnage calculator, hot mix asphalt calculator, asphalt driveway cost calculator 2026, tons of asphalt per cubic yard",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
@@ -3545,7 +3545,7 @@
         }
       ]
     },
-    "pageUpdated": "2026-11-20"
+    "pageUpdated": "2026-12-24"
   },
   "construction/concrete-bag-calculator": {
     "pageTitle": "Concrete Bag Calculator (2026) — 40lb, 60lb & 80lb Bags per Yard | AmericaCalculator",
@@ -7867,16 +7867,16 @@
     "metaKeywords": "automation roi calculator, rpa roi calculator, software roi calculator, business automation roi, workflow automation roi, it automation roi, ai roi calculator, how to calculate automation roi"
   },
   "business/break-even-calculator": {
-    "pageTitle": "Break-Even Calculator ({2026}) – Unit & Revenue Break-Even Point",
-    "metaDescription": "Free break-even calculator for {2026}. Calculate break-even units, break-even revenue, contribution margin ratio, margin of safety, and target profit sales with instant live results.",
-    "metaKeywords": "break even calculator, break even analysis calculator, contribution margin calculator, break even point formula, margin of safety calculator, business profit calculator {2026}",
+    "pageTitle": "Break-Even Calculator (2026) – Unit & Revenue Break-Even Point",
+    "metaDescription": "Free break-even calculator for 2026. Calculate break-even units, break-even revenue, contribution margin ratio, margin of safety, and target profit sales with instant live results.",
+    "metaKeywords": "break even calculator, break even analysis calculator, contribution margin calculator, break even point formula, margin of safety calculator, business profit calculator 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/business/break-even-calculator#app",
-          "name": "Break-Even Calculator ({2026}) – Unit & Revenue Break-Even Point",
+          "name": "Break-Even Calculator (2026) – Unit & Revenue Break-Even Point",
           "url": "https://americacalculator.com/business/break-even-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -7887,7 +7887,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free break-even calculator for {2026}. Calculate break-even units, break-even revenue, contribution margin ratio, margin of safety, and target profit sales with instant live results.",
+          "description": "Free break-even calculator for 2026. Calculate break-even units, break-even revenue, contribution margin ratio, margin of safety, and target profit sales with instant live results.",
           "author": {
             "@type": "Person",
             "name": "James Carter",
@@ -7916,7 +7916,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Break-Even Calculator ({2026}) – Unit & Revenue Break-Even Point",
+              "name": "Break-Even Calculator (2026) – Unit & Revenue Break-Even Point",
               "item": "https://americacalculator.com/business/break-even-calculator"
             }
           ]
@@ -8380,9 +8380,9 @@
     }
   },
   "business/ltv-cac-calculator": {
-    "pageTitle": "LTV:CAC Calculator ({2026}) – SaaS & E-Commerce Unit Economics",
-    "metaDescription": "Free LTV:CAC calculator for {2026}. Calculate Customer Lifetime Value (LTV), Customer Acquisition Cost (CAC), LTV:CAC ratio benchmarks, and payback period in months.",
-    "metaKeywords": "ltv cac calculator, customer lifetime value calculator, customer acquisition cost calculator, saas unit economics calculator, ltv to cac ratio, cac payback period {2026}"
+    "pageTitle": "LTV:CAC Calculator (2026) – SaaS & E-Commerce Unit Economics",
+    "metaDescription": "Free LTV:CAC calculator for 2026. Calculate Customer Lifetime Value (LTV), Customer Acquisition Cost (CAC), LTV:CAC ratio benchmarks, and payback period in months.",
+    "metaKeywords": "ltv cac calculator, customer lifetime value calculator, customer acquisition cost calculator, saas unit economics calculator, ltv to cac ratio, cac payback period 2026"
   },
   "business/marketing-roi-calculator": {
     "pageTitle": "Marketing ROI Calculator (2026) | Ad Spend, ROAS & CAC",
@@ -9293,16 +9293,16 @@
     }
   },
   "real-estate/brrrr-calculator": {
-    "pageTitle": "BRRRR Calculator ({2026}) – Buy, Rehab, Rent, Refinance, Repeat",
-    "metaDescription": "Free BRRRR calculator for {2026}. Model all 5 phases of real estate investing: calculate cash invested, ARV, cash-out refi proceeds, capital recycled %, and infinite ROI.",
-    "metaKeywords": "brrrr calculator, buy rehab rent refinance repeat calculator, real estate investment calculator, arv calculator, cash out refi calculator, infinite return real estate {2026}",
+    "pageTitle": "BRRRR Calculator (2026) – Buy, Rehab, Rent, Refinance, Repeat",
+    "metaDescription": "Free BRRRR calculator for 2026. Model all 5 phases of real estate investing: calculate cash invested, ARV, cash-out refi proceeds, capital recycled %, and infinite ROI.",
+    "metaKeywords": "brrrr calculator, buy rehab rent refinance repeat calculator, real estate investment calculator, arv calculator, cash out refi calculator, infinite return real estate 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/real-estate/brrrr-calculator#app",
-          "name": "BRRRR Calculator ({2026}) – Buy, Rehab, Rent, Refinance, Repeat",
+          "name": "BRRRR Calculator (2026) – Buy, Rehab, Rent, Refinance, Repeat",
           "url": "https://americacalculator.com/real-estate/brrrr-calculator",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -9313,7 +9313,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free BRRRR calculator for {2026}. Model all 5 phases of real estate investing: calculate cash invested, ARV, cash-out refi proceeds, capital recycled %, and infinite ROI.",
+          "description": "Free BRRRR calculator for 2026. Model all 5 phases of real estate investing: calculate cash invested, ARV, cash-out refi proceeds, capital recycled %, and infinite ROI.",
           "author": {
             "@type": "Person",
             "name": "Marcus Webb",
@@ -9342,7 +9342,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "BRRRR Calculator ({2026}) – Buy, Rehab, Rent, Refinance, Repeat",
+              "name": "BRRRR Calculator (2026) – Buy, Rehab, Rent, Refinance, Repeat",
               "item": "https://americacalculator.com/real-estate/brrrr-calculator"
             }
           ]
@@ -10113,16 +10113,16 @@
     }
   },
   "real-estate/closing-cost-calculator-georgia": {
-    "pageTitle": "Georgia Closing Cost Calculator ({2026}) – Atlanta & State Intangible Tax",
-    "metaDescription": "Free Georgia closing cost calculator for {2026}. Calculate buyer & seller settlement costs, GA Intangible Recording Tax ($1.50/$500), State Transfer Tax ($1/$1k), and attorney fees.",
-    "metaKeywords": "georgia closing cost calculator, atlanta closing costs, georgia transfer tax calculator, georgia intangible recording tax, ga buyer closing costs, ga seller closing costs {2026}",
+    "pageTitle": "Georgia Closing Cost Calculator (2026) – Atlanta & State Intangible Tax",
+    "metaDescription": "Free Georgia closing cost calculator for 2026. Calculate buyer & seller settlement costs, GA Intangible Recording Tax ($1.50/$500), State Transfer Tax ($1/$1k), and attorney fees.",
+    "metaKeywords": "georgia closing cost calculator, atlanta closing costs, georgia transfer tax calculator, georgia intangible recording tax, ga buyer closing costs, ga seller closing costs 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/real-estate/closing-cost-calculator-georgia#app",
-          "name": "Georgia Closing Cost Calculator ({2026}) – Atlanta & State Intangible Tax",
+          "name": "Georgia Closing Cost Calculator (2026) – Atlanta & State Intangible Tax",
           "url": "https://americacalculator.com/real-estate/closing-cost-calculator-georgia",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -10133,7 +10133,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free Georgia closing cost calculator for {2026}. Calculate buyer & seller settlement costs, GA Intangible Recording Tax ($1.50/$500), State Transfer Tax ($1/$1k), and attorney fees.",
+          "description": "Free Georgia closing cost calculator for 2026. Calculate buyer & seller settlement costs, GA Intangible Recording Tax ($1.50/$500), State Transfer Tax ($1/$1k), and attorney fees.",
           "author": {
             "@type": "Person",
             "name": "Marcus Webb",
@@ -10162,7 +10162,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Georgia Closing Cost Calculator ({2026}) – Atlanta & State Intangible Tax",
+              "name": "Georgia Closing Cost Calculator (2026) – Atlanta & State Intangible Tax",
               "item": "https://americacalculator.com/real-estate/closing-cost-calculator-georgia"
             }
           ]
@@ -10241,16 +10241,16 @@
     }
   },
   "real-estate/closing-cost-calculator-illinois": {
-    "pageTitle": "Illinois Closing Cost Calculator ({2026}) – Chicago & County Transfer Tax",
-    "metaDescription": "Free Illinois closing cost calculator for {2026}. Estimate buyer & seller settlement fees, City of Chicago transfer taxes ($5.25/$500), Cook County prorations, and title fees.",
-    "metaKeywords": "illinois closing cost calculator, chicago transfer tax calculator, cook county closing costs, illinois buyer closing costs, illinois seller closing costs {2026}",
+    "pageTitle": "Illinois Closing Cost Calculator (2026) – Chicago & County Transfer Tax",
+    "metaDescription": "Free Illinois closing cost calculator for 2026. Estimate buyer & seller settlement fees, City of Chicago transfer taxes ($5.25/$500), Cook County prorations, and title fees.",
+    "metaKeywords": "illinois closing cost calculator, chicago transfer tax calculator, cook county closing costs, illinois buyer closing costs, illinois seller closing costs 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/real-estate/closing-cost-calculator-illinois#app",
-          "name": "Illinois Closing Cost Calculator ({2026}) – Chicago & County Transfer Tax",
+          "name": "Illinois Closing Cost Calculator (2026) – Chicago & County Transfer Tax",
           "url": "https://americacalculator.com/real-estate/closing-cost-calculator-illinois",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -10261,7 +10261,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free Illinois closing cost calculator for {2026}. Estimate buyer & seller settlement fees, City of Chicago transfer taxes ($5.25/$500), Cook County prorations, and title fees.",
+          "description": "Free Illinois closing cost calculator for 2026. Estimate buyer & seller settlement fees, City of Chicago transfer taxes ($5.25/$500), Cook County prorations, and title fees.",
           "author": {
             "@type": "Person",
             "name": "Marcus Webb",
@@ -10290,7 +10290,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Illinois Closing Cost Calculator ({2026}) – Chicago & County Transfer Tax",
+              "name": "Illinois Closing Cost Calculator (2026) – Chicago & County Transfer Tax",
               "item": "https://americacalculator.com/real-estate/closing-cost-calculator-illinois"
             }
           ]
@@ -10625,16 +10625,16 @@
     }
   },
   "real-estate/closing-cost-calculator-north-carolina": {
-    "pageTitle": "North Carolina Closing Cost Calculator ({2026}) – NC Excise Stamp & Due Diligence",
-    "metaDescription": "Free North Carolina closing cost calculator for {2026}. Calculate buyer & seller settlement fees, NC Excise Stamp Tax ($1/$500 / $2/$1k), due diligence fees, and attorney costs.",
-    "metaKeywords": "north carolina closing cost calculator, nc excise tax calculator, charlotte closing costs, raleigh closing costs, nc due diligence fee, nc buyer closing costs, nc seller closing costs {2026}",
+    "pageTitle": "North Carolina Closing Cost Calculator (2026) – NC Excise Stamp & Due Diligence",
+    "metaDescription": "Free North Carolina closing cost calculator for 2026. Calculate buyer & seller settlement fees, NC Excise Stamp Tax ($1/$500 / $2/$1k), due diligence fees, and attorney costs.",
+    "metaKeywords": "north carolina closing cost calculator, nc excise tax calculator, charlotte closing costs, raleigh closing costs, nc due diligence fee, nc buyer closing costs, nc seller closing costs 2026",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
           "@id": "https://americacalculator.com/real-estate/closing-cost-calculator-north-carolina#app",
-          "name": "North Carolina Closing Cost Calculator ({2026}) – NC Excise Stamp & Due Diligence",
+          "name": "North Carolina Closing Cost Calculator (2026) – NC Excise Stamp & Due Diligence",
           "url": "https://americacalculator.com/real-estate/closing-cost-calculator-north-carolina",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
@@ -10645,7 +10645,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free North Carolina closing cost calculator for {2026}. Calculate buyer & seller settlement fees, NC Excise Stamp Tax ($1/$500 / $2/$1k), due diligence fees, and attorney costs.",
+          "description": "Free North Carolina closing cost calculator for 2026. Calculate buyer & seller settlement fees, NC Excise Stamp Tax ($1/$500 / $2/$1k), due diligence fees, and attorney costs.",
           "author": {
             "@type": "Person",
             "name": "Marcus Webb",
@@ -10674,7 +10674,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "North Carolina Closing Cost Calculator ({2026}) – NC Excise Stamp & Due Diligence",
+              "name": "North Carolina Closing Cost Calculator (2026) – NC Excise Stamp & Due Diligence",
               "item": "https://americacalculator.com/real-estate/closing-cost-calculator-north-carolina"
             }
           ]
@@ -14603,10 +14603,10 @@
     "metaKeywords": "texas payroll calculators, texas paycheck calculator, texas hourly paycheck calculator, texas salary calculator, texas take home pay, texas 0 percent state income tax"
   },
   "texas/paycheck-calculator": {
-    "pageTitle": "Texas Paycheck Calculator (2026 Take-Home Pay — 0% State Tax) | AmericaCalculator",
-    "metaDescription": "Calculate your 2026 Texas salary or hourly take-home pay with 0% state & city income tax. Updated for 2026 IRS brackets, $16,100/$32,200 standard deductions, and $184,500 SSA wage cap.",
-    "metaKeywords": "texas paycheck calculator 2026, texas take home pay calculator, texas salary after taxes, texas hourly paycheck calculator, 0 state income tax texas",
-    "pageUpdated": "2026-11-18",
+    "pageTitle": "Texas Paycheck Calculator 2026: Salary & Take-Home Pay ($0 State Tax)",
+    "metaDescription": "Free 2026 Texas paycheck & salary calculator. $50k nets ~$42,355/yr, $75k ~$61,593, $100k ~$79,180 (Single, $0 state tax). Federal brackets & $184,500 SS cap.",
+    "metaKeywords": "texas paycheck calculator 2026, texas take home pay calculator, texas salary after taxes, salary calculator texas, texas hourly paycheck calculator, 0 state income tax texas",
+    "pageUpdated": "2026-12-24",
     "schemaData": {
       "@context": "https://schema.org",
       "@graph": [
