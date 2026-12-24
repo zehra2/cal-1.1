@@ -251,8 +251,6 @@ ${ex.steps.map((st) => `          <li>${escapeHtml(st)}</li>`).join('\n')}
     <p class="ac-lead">${escapeHtml(spec.lead)}</p>
   </header>
 
-  <%- adAboveHero() %>
-
   <section class="ac-calc-card" aria-label="${escapeHtml(item.name)}">
     <div class="ac-calc-grid">
       <div class="ac-inputs">

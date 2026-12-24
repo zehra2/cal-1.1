@@ -145,6 +145,8 @@ body{background:#f8fafc;}
     </div>
   </div>
 
+  <%- adMidContent1() %>
+
   <div class="rc-section">
     <h2>Rent vs. Buy: The Complete Financial Decision Framework in <%= currentYear %></h2>
     <p>Deciding whether to rent or purchase a home is one of the most consequential personal finance decisions you will ever make. While cultural tradition often treats homeownership as a mandatory milestone, elevated mortgage interest rates in <%= currentYear %> have altered the mathematics of housing affordability across the United States.</p>
@@ -227,6 +229,8 @@ body{background:#f8fafc;}
     <p style="font-size:.78rem;color:#64748b;margin-top:0;">*Monthly ownership cost includes P&amp;I, property tax, homeowners insurance, and 1%/yr maintenance. Assumes 3.5%/yr appreciation (3.0% Chicago, 4.0% LA), 6% selling costs, and zero itemized tax deductions. Refinancing to a lower rate or faster appreciation shortens break-even significantly.</p>
   </div>
 
+  <%- adMidContent2() %>
+
   <div class="rc-section">
     <h2>Frequently Asked Questions</h2>
     <% const _faqs = [
@@ -240,6 +244,8 @@ body{background:#f8fafc;}
       ["How does refinancing affect rent vs. buy break-even?", "If you buy at 6.75%–7% today and refinance to 5.25%–5.75% in 2–3 years, your monthly payment drops permanently while rents keep rising 3%/yr. Try entering a lower mortgage rate in the calculator to model a future refinance scenario."]
     ]; _faqs.forEach(function(f) { %><div class="rc-faq-item"><div class="rc-faq-q"><%- f[0] %></div><div class="rc-faq-a"><%- f[1] %></div></div><% }); %>
   </div>
+
+  <%- adAfterFAQ() %>
 
   <div class="rc-section">
     <h2>Related Real Estate Calculators</h2>

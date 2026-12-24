@@ -6,6 +6,11 @@
 .footer-bottom a:hover{color:#e2e8f0;}
 </style>
 
+<% if (typeof showFallbackFooterAd !== 'undefined' && showFallbackFooterAd && typeof adAfterFAQ === 'function') { %>
+  <div style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:8px 0;">
+    <%- adAfterFAQ() %>
+  </div>
+<% } %>
   <footer class="site-footer">
     <div class="footer-inner">
 

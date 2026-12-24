@@ -258,12 +258,12 @@ export const PHASE1_META_UPDATES: Record<
     }),
   },
   'texas/paycheck-calculator': {
-    pageTitle: 'Texas Paycheck Calculator (2026 Take-Home Pay — 0% State Tax) | AmericaCalculator',
+    pageTitle: 'Texas Paycheck Calculator 2026: Salary & Take-Home Pay ($0 State Tax)',
     metaDescription:
-      'Calculate your 2026 Texas salary or hourly take-home pay with 0% state & city income tax. Updated for 2026 IRS brackets, $16,100/$32,200 standard deductions, and $184,500 SSA wage cap.',
+      'Free 2026 Texas paycheck & salary calculator. $50k nets ~$42,355/yr, $75k ~$61,593, $100k ~$79,180 (Single, $0 state tax). Federal brackets & $184,500 SS cap.',
     metaKeywords:
-      'texas paycheck calculator 2026, texas take home pay calculator, texas salary after taxes, texas hourly paycheck calculator, 0 state income tax texas',
-    pageUpdated: '2026-11-18',
+      'texas paycheck calculator 2026, texas take home pay calculator, texas salary after taxes, salary calculator texas, texas hourly paycheck calculator, 0 state income tax texas',
+    pageUpdated: '2026-12-24',
     schemaData: buildSchemaGraph({
       url: 'https://americacalculator.com/texas/paycheck-calculator',
       name: 'Texas Paycheck Calculator (2026)',
@@ -562,12 +562,12 @@ export const PHASE1_META_UPDATES: Record<
     }),
   },
   'construction/asphalt-calculator': {
-    pageTitle: 'Asphalt Calculator (2026) — Hot Mix Tons, Yards & Driveway Cost | AmericaCalculator',
+    pageTitle: 'Asphalt Calculator (2026) — Tons, Yards & Driveway Cost',
     metaDescription:
-      'Calculate hot-mix asphalt (HMA) tonnage at 145 lb/ft³, cubic yards, loose laydown thickness, 6-inch road base subbase, and 2026 US driveway paving costs.',
+      'Calculate asphalt tons & cost (1,000 sq ft at 2" = ~12.1 tons, ~$4–$8/sq ft installed). Uses 145 lb/ft³ hot-mix density, 10% waste & gravel subbase.',
     metaKeywords:
-      'asphalt calculator, asphalt tonnage calculator, hot mix asphalt calculator, asphalt driveway cost calculator 2026, tons of asphalt per cubic yard',
-    pageUpdated: '2026-11-20',
+      'asphalt calculator, american asphalt calculator, asphalt tonnage calculator, hot mix asphalt calculator, asphalt driveway cost calculator 2026, tons of asphalt per cubic yard',
+    pageUpdated: '2026-12-24',
     schemaData: buildSchemaGraph({
       url: 'https://americacalculator.com/construction/asphalt-calculator',
       name: 'Asphalt Paving Tonnage & Cost Calculator — Hot Mix Tons & 2026 Pricing',

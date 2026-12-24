@@ -17,8 +17,10 @@ import {
   adMidContent1,
   adMidContent2,
   adAfterFAQ,
+  adSidebar,
   adMobileAnchor,
   adForCurrentPage,
+  shouldShowManualAds,
   trackAdImpression,
 } from '../src/adsense.ts';
 import {
@@ -219,6 +221,10 @@ function main() {
       };
     }
 
+    const templateSource = fs.readFileSync(templatePath, 'utf8');
+    const hasManualAds = /adAboveHero|adMidContent1|adMidContent2|adAfterFAQ|adSidebar|adForCurrentPage/.test(templateSource);
+    const showFallbackFooterAd = shouldShowManualAds(slug, isNoindex) && !hasManualAds;
+
     const locals = {
       baseUrl: '',
       reqPath: rawPath,
@@ -239,17 +245,19 @@ function main() {
       ogImageHeight: meta.ogImageHeight || '630',
       schemaData: meta.schemaData || null,
       noindex: isNoindex,
+      showFallbackFooterAd,
       adAboveHero,
       adMidContent1,
       adMidContent2,
       adAfterFAQ,
+      adSidebar,
       adMobileAnchor,
       adForCurrentPage: () => adForCurrentPage(rawPath),
       trackAdImpression,
       ...extra,
     };
 
-    const html = ejs.render(fs.readFileSync(templatePath, 'utf8'), locals, {
+    const html = ejs.render(templateSource, locals, {
       filename: templatePath,
     });
 

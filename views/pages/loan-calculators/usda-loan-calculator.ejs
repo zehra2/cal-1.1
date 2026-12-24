@@ -118,6 +118,8 @@
   </div>
 
   <!-- CONTENT & GUIDES -->
+  <%- adMidContent1() %>
+
   <div class="calculator-content-body">
     <div class="quick-answer-card">
       <h2>How the USDA Rural Development Loan Program Works in <%= currentYear %></h2>
@@ -126,6 +128,29 @@
       </p>
     </div>
 
+    <h2>2026 USDA Loan Monthly Payment Examples (0% Down, 6.25% APR, 30-Year Fixed)</h2>
+    <p>Includes the <strong>1.00% upfront guarantee fee</strong> rolled into the loan balance plus the <strong>0.35% annual fee</strong> divided monthly (excludes property taxes and homeowners insurance).</p>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Home Price</th>
+            <th>Upfront Fee (1.00%)</th>
+            <th>Monthly P&amp;I</th>
+            <th>Monthly Guarantee Fee</th>
+            <th>Est. Total (excl. Escrow)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>$200,000</strong></td><td>$2,000</td><td>$1,244 / mo</td><td>~$58 / mo</td><td><strong>~$1,302 / mo</strong></td></tr>
+          <tr><td><strong>$275,000</strong></td><td>$2,750</td><td>$1,710 / mo</td><td>~$80 / mo</td><td><strong>~$1,790 / mo</strong></td></tr>
+          <tr><td><strong>$350,000</strong></td><td>$3,500</td><td>$2,177 / mo</td><td>~$102 / mo</td><td><strong>~$2,279 / mo</strong></td></tr>
+          <tr><td><strong>$425,000</strong></td><td>$4,250</td><td>$2,643 / mo</td><td>~$124 / mo</td><td><strong>~$2,767 / mo</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.9rem;color:#475569;">Planning cash-to-close on a rural purchase? Estimate fees with our <a href="/real-estate/closing-cost-calculator" style="color:#1d4ed8;font-weight:700;text-decoration:underline;">Closing Cost Calculator &rarr;</a> or compare military zero-down terms with our <a href="/loan-calculators/va-loan-calculator" style="color:#1d4ed8;font-weight:700;text-decoration:underline;">VA Loan Calculator &rarr;</a></p>
+
     <h2>2026 USDA Guarantee Fee Structure Explained</h2>
     <p>Every USDA loan incorporates two fee elements to protect the lender against default:</p>
     <ul>
@@ -133,7 +158,9 @@
       <li><strong>Annual Guarantee Fee (0.35%):</strong> Paid in 12 monthly installments. On a $325,000 base loan, the annual fee is $1,137.50 per year, or just <strong>$94.79 per month</strong>—saving borrowers over $600 per year compared to an equivalent FHA loan.</li>
     </ul>
 
-    <h2>USDA vs. FHA vs. Conventional 97%: Comprehensive 2026 Comparison</h2>
+    <%- adMidContent2() %>
+
+  <h2>USDA vs. FHA vs. Conventional 97%: Comprehensive 2026 Comparison</h2>
     <div class="table-responsive">
       <table class="data-table">
         <thead>
@@ -205,6 +232,8 @@
       <li><strong>Well &amp; Septic Separation:</strong> Private water wells must meet minimum distance separation requirements from septic tanks and drain fields (typically 50 to 100 feet depending on state health codes).</li>
       <li><strong>Access Requirements:</strong> The property must have direct, paved or all-weather gravel road access with a legally recorded road maintenance agreement if private.</li>
     </ul>
+
+<%- adAfterFAQ() %>
 
 <h2>Frequently Asked Questions (FAQ)</h2>
     <div class="faq-item">

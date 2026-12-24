@@ -8,8 +8,10 @@ import {
   adMidContent1,
   adMidContent2,
   adAfterFAQ,
+  adSidebar,
   adMobileAnchor,
   adForCurrentPage,
+  shouldShowManualAds,
   trackAdImpression,
 } from './src/adsense.ts';
 import {
@@ -149,9 +151,11 @@ function buildLocals(req: Request, slugKey: string, extra: Record<string, unknow
     adMidContent1,
     adMidContent2,
     adAfterFAQ,
+    adSidebar,
     adMobileAnchor,
     adForCurrentPage: () => adForCurrentPage(rawPath),
     trackAdImpression,
+    showFallbackFooterAd: false,
     ...extra,
   };
 }
@@ -204,8 +208,11 @@ function renderPage(req: Request, res: Response, slugKey: string, extra: Record<
   if (isNoindex) {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   }
+  const viewContent = fs.readFileSync(viewFile, 'utf-8');
+  const hasManualAds = /adAboveHero|adMidContent1|adMidContent2|adAfterFAQ|adSidebar|adForCurrentPage/.test(viewContent);
+  const showFallbackFooterAd = shouldShowManualAds(slugKey, isNoindex) && !hasManualAds;
   const mergedExtra = { ...defaultExtrasForSlug(slugKey), ...extra };
-  return res.render(`pages/${slugKey}`, buildLocals(req, slugKey, { noindex: isNoindex, ...mergedExtra }));
+  return res.render(`pages/${slugKey}`, buildLocals(req, slugKey, { noindex: isNoindex, showFallbackFooterAd, ...mergedExtra }));
 }
 
 function render404(req: Request, res: Response) {
