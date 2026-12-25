@@ -13,8 +13,22 @@ var adSlots = {
   mid_content_1: "3163885774",
   mid_content_2: "7206358557",
   after_faq: "5893276886",
-  mobile_anchor: "6664147080"
+  mobile_anchor: "6664147080",
+  sidebar_ad: "8659041023"
 };
+var EXCLUDED_AD_SLUGS = /* @__PURE__ */ new Set([
+  "about",
+  "contact",
+  "privacy-policy",
+  "terms-and-conditions",
+  "404"
+]);
+function shouldShowManualAds(slugKey, isNoindex = false) {
+  if (!adsEnabled) return false;
+  if (isNoindex) return false;
+  if (EXCLUDED_AD_SLUGS.has(slugKey)) return false;
+  return true;
+}
 function buildAdUnit(slotKey, format = "auto", sizeStyle = "banner") {
   if (!adsEnabled) {
     return "<!-- Ads disabled -->";
@@ -24,14 +38,15 @@ function buildAdUnit(slotKey, format = "auto", sizeStyle = "banner") {
     return `<!-- AD SETUP NEEDED: ${slotKey} -->`;
   }
   const styles = {
-    banner: "display:block;text-align:center;margin:1.5rem 0;min-height:90px;",
-    rect: "display:block;text-align:center;margin:1.5rem 0;min-height:250px;",
-    square: "display:block;text-align:center;margin:1.5rem 0;min-height:280px;",
+    banner: "display:block;max-width:1120px;margin:1.5rem auto;padding:0 12px;text-align:center;min-height:90px;overflow:hidden;box-sizing:border-box;",
+    rect: "display:block;max-width:1120px;margin:1.75rem auto;padding:0 12px;text-align:center;min-height:250px;overflow:hidden;box-sizing:border-box;",
+    square: "display:block;max-width:1120px;margin:1.5rem auto;padding:0 12px;text-align:center;min-height:280px;overflow:hidden;box-sizing:border-box;",
     mobile: "display:inline-block;width:320px;height:50px;"
   };
   const style = styles[sizeStyle] ?? styles.banner;
   return `
-    <div class="ad-container" style="${style}">
+    <div class="ad-container" aria-label="Advertisement" style="${style}">
+        <div style="font-size:10px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin:0 0 6px;">Advertisement</div>
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="${adsensePublisher}"
@@ -52,6 +67,9 @@ function adMidContent2() {
 }
 function adAfterFAQ() {
   return buildAdUnit("after_faq", "auto", "rect");
+}
+function adSidebar() {
+  return buildAdUnit("sidebar_ad", "auto", "square");
 }
 function adMobileAnchor() {
   if (!adsEnabled) return "<!-- Ads disabled -->";
@@ -390,9 +408,8 @@ function buildLocals(req, slugKey, extra = {}) {
   const currentDateShort = `${shortMonths[now.getMonth()]} ${now.getDate()}, ${currentYear}`;
   const currentYearMonth = `${currentYear}-${String(now.getMonth() + 1).padStart(2, "0")}`;
   const rawPath = req.path || "/";
-  let normPath = rawPath.replace(/\/+$/, "").toLowerCase();
-  if (!normPath) normPath = "/";
-  const canonicalUrl = `https://americacalculator.com${normPath}`;
+  const canonicalPath = slugKey === "index" ? "/" : slugKey.endsWith("/index") ? `/${slugKey.replace(/\/index$/, "/")}` : `/${slugKey}`;
+  const canonicalUrl = `https://americacalculator.com${canonicalPath.toLowerCase()}`;
   const meta = pagesMeta[slugKey] || {};
   const currentPage = path.basename(slugKey);
   return {
@@ -416,9 +433,11 @@ function buildLocals(req, slugKey, extra = {}) {
     adMidContent1,
     adMidContent2,
     adAfterFAQ,
+    adSidebar,
     adMobileAnchor,
     adForCurrentPage: () => adForCurrentPage(rawPath),
     trackAdImpression,
+    showFallbackFooterAd: false,
     ...extra
   };
 }
@@ -436,6 +455,28 @@ var NOINDEX_SLUGS = /* @__PURE__ */ new Set([
   "calculators/differential-equation",
   "404"
 ]);
+function defaultExtrasForSlug(slugKey) {
+  switch (slugKey) {
+    case "construction/stair-calculator":
+      return calculateStairDefaults({});
+    case "construction/asphalt-calculator":
+    case "loan-calculators/cd-interest-calculator":
+    case "business/freight-class-calculator":
+      return { post: {}, result: null };
+    case "loan-calculators/personal-loan-calculator":
+      return calculatePersonalLoan(null);
+    case "contact":
+      return {
+        success: false,
+        errors: [],
+        mailerError: "",
+        form: { name: "", email: "", subject: "", message: "" },
+        csrfToken: createCsrfToken()
+      };
+    default:
+      return {};
+  }
+}
 function renderPage(req, res, slugKey, extra = {}) {
   const viewFile = path.join(PAGES_DIR, `${slugKey}.ejs`);
   if (!fs.existsSync(viewFile)) {
@@ -445,7 +486,11 @@ function renderPage(req, res, slugKey, extra = {}) {
   if (isNoindex) {
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
   }
-  return res.render(`pages/${slugKey}`, buildLocals(req, slugKey, { noindex: isNoindex, ...extra }));
+  const viewContent = fs.readFileSync(viewFile, "utf-8");
+  const hasManualAds = /adAboveHero|adMidContent1|adMidContent2|adAfterFAQ|adSidebar|adForCurrentPage/.test(viewContent);
+  const showFallbackFooterAd = shouldShowManualAds(slugKey, isNoindex) && !hasManualAds;
+  const mergedExtra = { ...defaultExtrasForSlug(slugKey), ...extra };
+  return res.render(`pages/${slugKey}`, buildLocals(req, slugKey, { noindex: isNoindex, showFallbackFooterAd, ...mergedExtra }));
 }
 function render404(req, res) {
   const view404 = path.join(PAGES_DIR, "404.ejs");
@@ -496,19 +541,26 @@ var REDIRECTS = {
   "/calculators/home-addition-cost.php": "/construction/home-addition-cost-calculator",
   "/calculators/cubic-yard.php": "/construction/cubic-yard-calculator",
   "/calculators/board-foot.php": "/construction/board-foot-calculator",
-  "/construction/board-foot-calculator": "/blog/how-to-calculate-board-feet-lumber",
   "/calculators/stair.php": "/construction/stair-calculator",
   "/calculators/asphalt.php": "/construction/asphalt-calculator",
   "/disclaimer": "/terms-and-conditions",
   "/terms-and-condition": "/terms-and-conditions",
   "/business/real-estate-roi-calculator": "/real-estate/roi-calculator",
   "/business/rental-property-roi-calculator": "/real-estate/rental-property-calculator",
+  "/california": "/california/paycheck-calculator",
+  "/florida": "/florida/paycheck-calculator",
+  "/new-york": "/new-york/paycheck-calculator",
+  "/pennsylvania": "/pennsylvania/paycheck-calculator",
+  "/texas": "/texas/paycheck-calculator",
   "/loan-calculators/mortgage-calculator": "/real-estate/mortgage-calculator",
   "/real-estate/house-hacking-calculator": "/real-estate/rental-yield-calculator",
   "/real-estate/noi-calculator": "/real-estate/cap-rate-calculator",
   "/blog/how-to-calculate-closing-cost": "/blog/how-to-calculate-closing-costs",
   "/blog/nominal-vs-actual-lumber-dimension": "/blog/nominal-vs-actual-lumber-dimensions",
-  "/blog/how-much-are-closing-costs-in-texa": "/blog/how-much-are-closing-costs-in-texas"
+  "/blog/how-much-are-closing-costs-in-texa": "/blog/how-much-are-closing-costs-in-texas",
+  "/real-estate/closing-cost-calculator-texa": "/real-estate/closing-cost-calculator-texas",
+  "/calculators/cd-interest": "/loan-calculators/cd-interest-calculator",
+  "/methodology": "/about"
 };
 var ALIASES = {
   "/real-estate/how-much-house-can-i-afford": "real-estate/home-affordability-calculator",
@@ -518,9 +570,33 @@ var ALIASES = {
 };
 app.use((req, res, next) => {
   const clean = req.path.length > 1 ? req.path.replace(/\/+$/, "") : req.path;
+  const qsIndex = req.originalUrl.indexOf("?");
+  const qs = qsIndex !== -1 ? req.originalUrl.slice(qsIndex) : "";
   const target = REDIRECTS[clean.toLowerCase()];
   if (target) {
-    return res.redirect(301, target);
+    return res.redirect(301, `${target}${qs}`);
+  }
+  if (/\.php$/i.test(clean)) {
+    const stripped = clean.replace(/\/index\.php$/i, "/").replace(/\.php$/i, "") || "/";
+    if (req.method === "GET" || req.method === "HEAD") {
+      return res.redirect(301, `${stripped}${qs}`);
+    }
+    req.url = `${stripped}${qs}`;
+  }
+  if ((req.method === "GET" || req.method === "HEAD") && req.path.length > 1) {
+    const trimmed = req.path.replace(/^\/+|\/+$/g, "");
+    const normalized = path.posix.normalize(trimmed);
+    if (normalized && !normalized.startsWith("..") && !normalized.includes("..")) {
+      const hasTrailingSlash = req.path.endsWith("/");
+      const exactFile = path.join(PAGES_DIR, `${normalized}.ejs`);
+      const indexFile = path.join(PAGES_DIR, normalized, "index.ejs");
+      if (hasTrailingSlash && fs.existsSync(exactFile) && !fs.existsSync(indexFile)) {
+        return res.redirect(301, `/${normalized}${qs}`);
+      }
+      if (!hasTrailingSlash && fs.existsSync(indexFile) && !fs.existsSync(exactFile)) {
+        return res.redirect(301, `/${normalized}/${qs}`);
+      }
+    }
   }
   return next();
 });
