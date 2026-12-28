@@ -38,6 +38,29 @@ export function buildSchemaGraph(opts: {
   categoryUrl: string;
   faqs: Array<{ q: string; a: string }>;
 }) {
+  const isTax = /\/(ohio|texas|california|florida|new-york|pennsylvania)\/|paycheck|bonus-tax|overtime|tax/.test(opts.url);
+  const isRe = /\/(real-estate|construction)\/|concrete|rafter|stair|asphalt|closing-cost|home-|mortgage|rental|hoa/.test(opts.url);
+  const reviewer = isTax
+    ? {
+        '@type': 'Person',
+        name: 'Sarah Mitchell, CPP',
+        jobTitle: 'Certified Payroll Professional — Tax & Payroll',
+        url: 'https://americacalculator.com/about#team',
+      }
+    : isRe
+    ? {
+        '@type': 'Person',
+        name: 'Marcus Webb',
+        jobTitle: 'Real Estate Analyst & Licensed Broker',
+        url: 'https://americacalculator.com/about#team',
+      }
+    : {
+        '@type': 'Person',
+        name: 'James Carter',
+        jobTitle: 'Financial Analyst — Loans & SBA Finance',
+        url: 'https://americacalculator.com/about#team',
+      };
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -46,7 +69,7 @@ export function buildSchemaGraph(opts: {
         name: opts.name,
         url: opts.url,
         description: opts.description,
-        applicationCategory: 'FinanceApplication',
+        applicationCategory: isRe ? 'UtilitiesApplication' : 'FinanceApplication',
         operatingSystem: 'Any',
         browserRequirements: 'Requires JavaScript',
         offers: {
@@ -54,6 +77,8 @@ export function buildSchemaGraph(opts: {
           price: '0',
           priceCurrency: 'USD',
         },
+        author: reviewer,
+        reviewedBy: reviewer,
         publisher: {
           '@type': 'Organization',
           name: 'AmericaCalculator.com',

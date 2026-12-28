@@ -38,10 +38,7 @@ interface RolloutState {
 const NOINDEX_OR_EXCLUDED = new Set<string>([
   '404',
   'math/index',
-  'technology/index',
-  'technology/bottleneck-calculator',
   'business/ltv-cac-calculator',
-  'business/automation-roi-calculator',
   'business/real-estate-roi-calculator',
   'business/rental-property-roi-calculator',
   'california/index',
@@ -543,9 +540,35 @@ function main() {
     ? JSON.parse(fs.readFileSync(META_PATH, 'utf8'))
     : {};
 
-  // Always ensure Phase 1 upgraded metadata + JSON-LD schemas are applied
+  // Always ensure Phase 1 upgraded metadata + JSON-LD schemas are applied without truncating titles/descriptions
   for (const [slug, m] of Object.entries(PHASE1_META_UPDATES)) {
-    meta[slug] = { ...(meta[slug] || {}), ...m };
+    const prev = meta[slug] || {};
+    const cleanT = (raw: string) => {
+      let t = raw.replace(/\s*[|\-–—]\s*AmericaCalculator(\.com)?$/i, '').replace(/\s+/g, ' ').trim();
+      if (t.length <= 60) return t;
+      const parts = t.split(/\s*[|—–]\s*/);
+      if (parts.length > 1 && parts[0].length >= 20 && parts[0].length <= 60) return parts[0].trim();
+      const cut = t.slice(0, 60);
+      const sp = cut.lastIndexOf(' ');
+      return (sp > 20 ? cut.slice(0, sp) : cut).replace(/[,:\-|–—&\s]+$/, '').trim();
+    };
+    const cleanD = (raw: string) => {
+      const d = raw.replace(/\s+/g, ' ').trim();
+      if (d.length <= 158) return d;
+      const win = d.slice(0, 158);
+      const dot = Math.max(win.lastIndexOf('. '), win.lastIndexOf('! '), win.lastIndexOf('? '));
+      if (dot >= 95) return win.slice(0, dot + 1).trim();
+      const cut = d.slice(0, 155);
+      const sp = cut.lastIndexOf(' ');
+      const trimmed = (sp > 80 ? cut.slice(0, sp) : cut).replace(/[,;:\-|–—&\s]+$/, '').trim();
+      return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+    };
+    meta[slug] = {
+      ...prev,
+      ...m,
+      pageTitle: prev.pageTitle && prev.pageTitle.length <= 60 ? prev.pageTitle : cleanT(m.pageTitle || ''),
+      metaDescription: prev.metaDescription && prev.metaDescription.length <= 160 ? prev.metaDescription : cleanD(m.metaDescription || ''),
+    };
   }
 
   const schedule: { totalDays: number; days: ScheduleDay[] } = JSON.parse(

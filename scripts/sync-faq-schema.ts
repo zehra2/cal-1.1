@@ -461,6 +461,12 @@ export function buildPageSchemaGraph(params: {
         jobTitle: author.jobTitle,
         url: author.url,
       },
+      reviewedBy: {
+        '@type': 'Person',
+        name: reviewer.name,
+        jobTitle: reviewer.jobTitle,
+        url: reviewer.url,
+      },
       publisher: { '@id': 'https://americacalculator.com/#organization' },
     });
   } else if (slug.startsWith('blog/') && slug !== 'blog/index') {

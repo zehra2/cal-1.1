@@ -4,7 +4,7 @@
 
 - Website: https://americacalculator.com/
 - Sitemap: https://americacalculator.com/sitemap.xml
-- Last Updated: 2026-12-24
+- Last Updated: 2026-12-28
 
 ## Construction & Materials Calculators (US Imperial)
 - [Asphalt Calculator (2026)](https://americacalculator.com/construction/asphalt-calculator)
@@ -27,7 +27,7 @@
 - [Gravel & Crushed Stone Calculator (2026)](https://americacalculator.com/construction/gravel-calculator)
 - [Gutter Size & Downspout Calculator (2026)](https://americacalculator.com/construction/gutter-calculator)
 - [Hardie Plank Siding Calculator (2026)](https://americacalculator.com/construction/hardie-plank-calculator)
-- [Home Addition & House Extension Cost Calculator (2026)](https://americacalculator.com/construction/home-addition-cost-calculator)
+- [Home Addition Cost Calculator (2026)](https://americacalculator.com/construction/home-addition-cost-calculator)
 - [Linear Feet Calculator 2026](https://americacalculator.com/construction/linear-feet-calculator)
 - [Metal Roofing Panel Calculator (2026)](https://americacalculator.com/construction/metal-roofing-calculator)
 - [Mortar Bag Calculator (2026)](https://americacalculator.com/construction/mortar-calculator)
@@ -45,10 +45,10 @@
 ## Loan & SBA Financing Calculators (USD)
 - [Amortization Calculator (2026)](https://americacalculator.com/loan-calculators/amortization-calculator)
 - [Auto Loan Calculator (2026)](https://americacalculator.com/loan-calculators/auto-loan-calculator)
-- [Boat Loan Payment Calculator (2026)](https://americacalculator.com/loan-calculators/boat-loan-calculator)
+- [Boat Loan Calculator (2026)](https://americacalculator.com/loan-calculators/boat-loan-calculator)
 - [Business Loan Calculator (2026)](https://americacalculator.com/loan-calculators/business-loan-calculator)
 - [CD Calculator (2026)](https://americacalculator.com/loan-calculators/cd-interest-calculator)
-- [Commercial Real Estate Loan Calculator (2026)](https://americacalculator.com/loan-calculators/commercial-loan-calculator)
+- [Commercial Loan Calculator (2026)](https://americacalculator.com/loan-calculators/commercial-loan-calculator)
 - [Debt-to-Income Calculator (2026)](https://americacalculator.com/loan-calculators/debt-to-income-calculator)
 - [Equipment Loan & Lease Calculator (2026)](https://americacalculator.com/loan-calculators/equipment-loan-calculator)
 - [FHA Loan Calculator (2026)](https://americacalculator.com/loan-calculators/fha-loan-calculator)
@@ -85,7 +85,7 @@
 - [Texas Closing Cost Calculator (2026)](https://americacalculator.com/real-estate/closing-cost-calculator-texas)
 - [Down Payment Calculator (2026)](https://americacalculator.com/real-estate/down-payment-calculator)
 - [DSCR Calculator (2026)](https://americacalculator.com/real-estate/dscr-calculator)
-- [HOA Fee & Buying Power Impact Calculator (2026)](https://americacalculator.com/real-estate/hoa-fee-calculator)
+- [HOA Fee Calculator (2026)](https://americacalculator.com/real-estate/hoa-fee-calculator)
 - [How Much House Can I Afford Calculator (2026)](https://americacalculator.com/real-estate/home-affordability-calculator)
 - [Home Inspection Cost Calculator (2026)](https://americacalculator.com/real-estate/home-inspection-cost-calculator)
 - [Investment Property Closing Cost Calculator (2026)](https://americacalculator.com/real-estate/investment-property-closing-cost-calculator)
@@ -95,6 +95,7 @@
 
 ## Business, Solar & Freight ROI Calculators
 - [Amazon FBA ROI Calculator (2026)](https://americacalculator.com/business/amazon-roi-calculator)
+- [Automation ROI Calculator (2026)](https://americacalculator.com/business/automation-roi-calculator)
 - [Break-Even Calculator (2026)](https://americacalculator.com/business/break-even-calculator)
 - [Business Valuation Calculator (2026)](https://americacalculator.com/business/business-valuation-calculator)
 - [Freelance Rate Calculator (2026)](https://americacalculator.com/business/freelance-rate-calculator)

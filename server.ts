@@ -163,10 +163,7 @@ function buildLocals(req: Request, slugKey: string, extra: Record<string, unknow
 // Off-niche or academic routes kept accessible but excluded from search index
 const NOINDEX_SLUGS = new Set<string>([
   'math/index',
-  'technology/index',
-  'technology/bottleneck-calculator',
   'business/ltv-cac-calculator',
-  'business/automation-roi-calculator',
   'calculators/rref',
   'calculators/determinant',
   'calculators/inverse-matrix',
