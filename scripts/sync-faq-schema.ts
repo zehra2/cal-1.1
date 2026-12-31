@@ -382,7 +382,7 @@ export function getAuthorReviewerForSlug(slug: string): { author: EditorialPerso
   if (
     s.startsWith('construction/') ||
     s.startsWith('technology/') ||
-    /lumber|board-feet|roof|square-f|second-story|concrete|stair|asphalt|deck|fence|framing|drywall|mulch|gravel|paint|tile|paver|rebar|baluster/.test(s)
+    /lumber|board-feet|renovation|remodel|roof|square-f|second-story|concrete|stair|asphalt|deck|fence|framing|drywall|mulch|gravel|paint|tile|paver|rebar|baluster/.test(s)
   ) {
     return { author: EDITORIAL_TEAM.daniel, reviewer: EDITORIAL_TEAM.james };
   }
@@ -393,7 +393,7 @@ export function getAuthorReviewerForSlug(slug: string): { author: EditorialPerso
     s.startsWith('florida/') ||
     s.startsWith('new-york/') ||
     s.startsWith('pennsylvania/') ||
-    /paycheck|income-tax|overtime|withholding|salary|payroll/.test(s)
+    /paycheck|income-tax|overtime|withholding|salary|payroll|freelancer-tax/.test(s)
   ) {
     return { author: EDITORIAL_TEAM.sarah, reviewer: EDITORIAL_TEAM.james };
   }
@@ -495,6 +495,36 @@ export function buildPageSchemaGraph(params: {
         url: reviewer.url,
       },
       publisher: { '@id': 'https://americacalculator.com/#organization' },
+    });
+  } else if (slug.startsWith('downloads/') && slug !== 'downloads/index') {
+    const fileMatch = slug.split('/')[1];
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#app`,
+      name: cleanName,
+      description: metaDescription || cleanName,
+      url: canonicalUrl,
+      applicationCategory: /renovation|material/.test(slug) ? 'UtilitiesApplication' : 'FinanceApplication',
+      operatingSystem: 'Microsoft Excel, Google Sheets, Apple Numbers, LibreOffice',
+      browserRequirements: 'Requires Excel, Google Sheets, Apple Numbers, or LibreOffice Calc',
+      inLanguage: 'en-US',
+      isAccessibleForFree: true,
+      downloadUrl: `https://americacalculator.com/downloads/files/${fileMatch}.xlsx`,
+      fileFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      dateModified,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      isPartOf: { '@id': 'https://americacalculator.com/#website' },
+      publisher: { '@id': 'https://americacalculator.com/#organization' },
+      reviewedBy: {
+        '@type': 'Person',
+        name: author.name,
+        jobTitle: author.jobTitle,
+        url: author.url,
+      },
     });
   } else {
     const pageType =

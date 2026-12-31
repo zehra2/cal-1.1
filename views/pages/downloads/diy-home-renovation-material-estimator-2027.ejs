@@ -1,0 +1,425 @@
+<%- include('../../partials/header') %>
+<style>
+.tpl-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 46px 20px 40px;
+  border-bottom: 1px solid #334155;
+}
+.tpl-hero-inner { max-width: 1080px; margin: 0 auto; }
+.tpl-breadcrumb {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: 0.84rem; color: #94a3b8; margin-bottom: 14px;
+}
+.tpl-breadcrumb a { color: #93c5fd; text-decoration: none; }
+.tpl-breadcrumb a:hover { text-decoration: underline; }
+.tpl-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 6px; margin-bottom: 14px;
+}
+.tpl-hero h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.22; margin: 0 0 14px; color: #ffffff; }
+.tpl-hero-lead { font-size: 1.04rem; line-height: 1.65; color: #cbd5e1; max-width: 820px; margin: 0 0 22px; }
+.tpl-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tpl-btn-primary {
+  display: inline-flex; align-items: center; gap: 9px; background: #d97706;
+  color: #ffffff !important; font-weight: 700; font-size: 0.96rem; padding: 13px 24px;
+  border-radius: 8px; text-decoration: none; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.tpl-btn-primary:hover { background: #b45309; transform: translateY(-1px); }
+.tpl-btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc !important; font-weight: 600; font-size: 0.92rem; padding: 12px 20px;
+  border-radius: 8px; text-decoration: none;
+}
+.tpl-btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+.tpl-btn-icon { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+.tpl-meta-row {
+  display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 22px; padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.85rem; color: #cbd5e1;
+}
+.tpl-container { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+.tpl-preview-card {
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px;
+  padding: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); margin-bottom: 24px;
+}
+.tpl-preview-img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #e2e8f0; }
+.tpl-preview-caption { font-size: 0.84rem; color: #64748b; margin: 12px 4px 2px; text-align: center; }
+.tpl-kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+.tpl-kpi {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #d97706;
+  border-radius: 10px; padding: 16px;
+}
+.tpl-kpi-label { font-size: 0.78rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.tpl-kpi-val { font-size: 1.45rem; font-weight: 800; color: #0f172a; }
+.tpl-kpi-sub { font-size: 0.8rem; color: #475569; margin-top: 3px; }
+.tpl-section {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+  padding: 32px; margin-bottom: 28px;
+}
+.tpl-section h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 14px; line-height: 1.3; }
+.tpl-section h3 { font-size: 1.12rem; font-weight: 700; color: #1e293b; margin: 22px 0 8px; }
+.tpl-section p, .tpl-section li { font-size: 0.96rem; line-height: 1.72; color: #334155; }
+.tpl-section ul, .tpl-section ol { padding-left: 22px; margin: 10px 0 16px; }
+.tpl-table-wrap { overflow-x: auto; margin: 18px 0; }
+.tpl-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+.tpl-table th { background: #0f172a; color: #ffffff; text-align: left; padding: 11px 14px; font-weight: 700; }
+.tpl-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+.tpl-table tr:nth-child(even) td { background: #f8fafc; }
+.tpl-table code {
+  background: #fffbeb; color: #b45309; padding: 2px 6px; border-radius: 4px;
+  font-size: 0.85em; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.tpl-callout {
+  background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706;
+  border-radius: 10px; padding: 20px 22px; margin: 20px 0;
+}
+.tpl-callout h3 { margin: 0 0 8px; color: #92400e; font-size: 1.05rem; }
+.tpl-callout p { margin: 0 0 10px; color: #1e293b; font-size: 0.94rem; }
+.tpl-callout p:last-child { margin-bottom: 0; }
+.tpl-dl-band {
+  background: linear-gradient(135deg, #fffbeb 0%, #f8fafc 100%);
+  border: 1px solid #fcd34d; border-radius: 12px; padding: 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 24px 0;
+}
+.tpl-dl-band h3 { margin: 0 0 4px; font-size: 1.15rem; color: #78350f; }
+.tpl-dl-band p { margin: 0; font-size: 0.92rem; color: #334155; }
+.tpl-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.tpl-link-card {
+  display: block; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 16px; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tpl-link-card:hover { border-color: #d97706; transform: translateY(-2px); }
+.tpl-link-card strong { display: block; color: #0f172a; font-size: 0.96rem; margin-bottom: 5px; }
+.tpl-link-card span { display: block; color: #475569; font-size: 0.85rem; line-height: 1.45; }
+.tpl-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.tpl-faq-btn {
+  width: 100%; text-align: left; background: #ffffff; border: 0; padding: 16px 20px;
+  font-size: 0.98rem; font-weight: 700; color: #0f172a; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.tpl-faq-btn:hover { background: #f8fafc; }
+.tpl-faq-icon { width: 18px; height: 18px; fill: #64748b; flex-shrink: 0; transition: transform 0.2s ease; }
+.tpl-faq-item.open .tpl-faq-icon { transform: rotate(180deg); }
+.tpl-faq-ans { display: none; padding: 0 20px 18px; font-size: 0.93rem; line-height: 1.68; color: #334155; }
+.tpl-faq-item.open .tpl-faq-ans { display: block; }
+@media (max-width: 720px) {
+  .tpl-hero h1 { font-size: 1.7rem; }
+  .tpl-section { padding: 22px 18px; }
+  .tpl-dl-band { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+<section class="tpl-hero">
+  <div class="tpl-hero-inner">
+    <nav class="tpl-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/downloads/">Free Templates</a>
+      <span>/</span>
+      <span>DIY Home Renovation Estimator (2027)</span>
+    </nav>
+    <span class="tpl-badge">Free 2027 Excel &amp; Google Sheets Template &bull; No Sign-Up</span>
+    <h1>Free DIY Home Renovation &amp; Material Estimator (2027 Excel)</h1>
+    <p class="tpl-hero-lead">Stop making extra hardware-store runs or watching remodel costs spiral past your quote. Track every line item with a 15% contingency reserve, built-in formulas for concrete cubic yards, drywall sheets, and lumber board feet, plus a phase-by-phase homeowner checklist.</p>
+    <div class="tpl-hero-actions">
+      <a href="/downloads/files/diy-home-renovation-material-estimator-2027.xlsx" class="tpl-btn-primary" download>
+        <svg class="tpl-btn-icon" viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+        Download Free .XLSX (12 KB)
+      </a>
+      <a href="/construction/home-addition-cost-calculator" class="tpl-btn-secondary">Open Live Addition Cost Calculator &rarr;</a>
+    </div>
+    <div class="tpl-meta-row">
+      <span><strong>Format:</strong> OpenXML (.xlsx), Macro-Free</span>
+      <span><strong>Tabs:</strong> Budget, Material Calcs &amp; Checklist</span>
+      <span><strong>Compatible With:</strong> Excel, Google Sheets, Apple Numbers, LibreOffice</span>
+      <span><strong>Edition:</strong> 2027 Homeowner Release</span>
+    </div>
+  </div>
+</section>
+
+<main id="main-content" class="tpl-container">
+  <div class="tpl-preview-card">
+    <img src="/image/templates/diy-home-renovation-material-estimator-2027.svg" width="1200" height="675" alt="Preview of the 2027 DIY Home Renovation and Material Estimator showing project budget subtotal, 15% contingency reserve, concrete cubic yards, drywall sheets, and lumber board feet" class="tpl-preview-img" loading="eager">
+    <p class="tpl-preview-caption">Preview of the <strong>Project Budget</strong> &amp; <strong>Material Calculators</strong> tabs with live concrete, drywall, and lumber formulas.</p>
+  </div>
+
+  <div class="tpl-kpi-strip" aria-label="Sample renovation budget snapshot">
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Base Estimate</div>
+      <div class="tpl-kpi-val">$28,458</div>
+      <div class="tpl-kpi-sub">Materials, labor &amp; permits</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">15% Contingency</div>
+      <div class="tpl-kpi-val">$4,269</div>
+      <div class="tpl-kpi-sub">Hidden-damage reserve</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Total Budget</div>
+      <div class="tpl-kpi-val">$32,727</div>
+      <div class="tpl-kpi-sub">All-in planned funding</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Spent to Date</div>
+      <div class="tpl-kpi-val">$10,770</div>
+      <div class="tpl-kpi-sub">Tracks budget vs. actual</div>
+    </div>
+  </div>
+
+  <%- adMidContent1() %>
+
+  <article class="tpl-section">
+    <h2>Why Home Renovations Go 20%–35% Over Budget (And How to Stop It)</h2>
+    <p>Most home additions, deck builds, and basement remodels run over budget for two predictable reasons: forgetting material waste allowances (usually 10%–15% for cuts and breakage) and failing to track actual receipts against the original estimate. Even a small miscalculation on a concrete patio pour or drywall order can cost hundreds of dollars in extra delivery fees and lost weekend time.</p>
+    <p>The free <strong>2027 DIY Home Renovation &amp; Material Estimator</strong> keeps your entire remodel in one organized workbook. You get live material quantity calculators linked directly to US retail standards—80 lb and 60 lb concrete bags, 4&times;8 and 4&times;12 drywall sheets, and nominal lumber board feet—plus a line-by-line budget that warns you as spending approaches your reserve.</p>
+
+    <h2>What Is Included Inside the 3-Tab Workbook</h2>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Worksheet Tab</th>
+            <th>What It Tracks &amp; Calculates</th>
+            <th>Best Used For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Project Budget</strong></td>
+            <td>Category-by-category materials, labor, permits, fixtures, and waste allowance comparing Estimated Cost vs. Actual Spend, Variance, 15% Contingency Reserve, and All-In Total Budget.</td>
+            <td>Planning a room addition, kitchen refresh, deck, patio, or basement finishing budget.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Material Calculators</strong></td>
+            <td>Dedicated formula blocks for <strong>Concrete Slabs</strong> (cubic yards + 80 lb / 60 lb bag counts), <strong>Drywall</strong> (wall + ceiling square footage + 4&times;8 &amp; 4&times;12 sheet counts), and <strong>Lumber Board Feet</strong> (quantity &times; thickness &times; width &times; length &divide; 12).</td>
+            <td>Generating exact pickup lists for Home Depot, Lowe's, or your local lumber yard.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Renovation Checklist</strong></td>
+            <td>Ordered construction workflow from permits and utility locates through demolition, framing, rough-in MEP, inspections, insulation, drywall, trim, and final punch list with Owner &amp; Status columns.</td>
+            <td>Preventing out-of-order work and coordinating subcontractors or DIY weekend milestones.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked Example: Pre-Loaded Quantities Inside the File</h2>
+    <p>Open the workbook and you will immediately see verified baseline quantities covering a realistic <strong>$32,727</strong> remodel (<strong>$28,458</strong> subtotal plus <strong>$4,269</strong> 15% contingency reserve, with <strong>$10,770</strong> logged as spent to date) alongside three ready-to-edit material takeoffs:</p>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Material Takeoff</th>
+            <th>Sample Dimensions &amp; Waste Factor</th>
+            <th>Calculated Order Quantity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Concrete Slab / Patio</strong></td>
+            <td>20 ft &times; 12 ft &times; 4 in thick (+10% waste)</td>
+            <td><strong>3.26 cu yds</strong> &mdash; <strong>147</strong> (80 lb bags) or <strong>196</strong> (60 lb bags)</td>
+          </tr>
+          <tr>
+            <td><strong>Drywall Walls &amp; Ceiling</strong></td>
+            <td>16 ft &times; 12 ft room, 8 ft ceiling (minus openings, +10% waste)</td>
+            <td><strong>600 sq ft</strong> &mdash; <strong>21</strong> (4&times;8 sheets) or <strong>14</strong> (4&times;12 sheets)</td>
+          </tr>
+          <tr>
+            <td><strong>Framing / Deck Lumber</strong></td>
+            <td>40 pcs of 2&times;6&times;10 nominal boards @ $1.95/BF</td>
+            <td><strong>400.0 board feet</strong> &mdash; <strong>$780</strong> estimated material cost</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tpl-dl-band">
+      <div>
+        <h3>Build your shopping list before you swipe your card</h3>
+        <p>Download the free 2027 estimator (.xlsx) and swap in your own room dimensions and contractor quotes.</p>
+      </div>
+      <a href="/downloads/files/diy-home-renovation-material-estimator-2027.xlsx" class="tpl-btn-primary" download>
+        <svg class="tpl-btn-icon" viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+        Download Free .XLSX
+      </a>
+    </div>
+
+    <%- adMidContent2() %>
+
+    <h2>Live Material Formulas Built Into the Spreadsheet</h2>
+    <p>Every takeoff uses clean, standard spreadsheet math that transfers smoothly between Microsoft Excel and Google Sheets:</p>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Quantity Needed</th>
+            <th>Spreadsheet Formula Logic</th>
+            <th>Why It Saves Money</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Concrete Cubic Yards</td>
+            <td><code>=(L * W * (Depth_in/12) / 27) * (1 + Waste)</code></td>
+            <td>Automatically rounds bag counts up with <code>=ROUNDUP()</code> so you don't run short mid-pour.</td>
+          </tr>
+          <tr>
+            <td>80 lb Concrete Bags</td>
+            <td><code>=ROUNDUP(Cu_Yds / 0.0222, 0)</code></td>
+            <td>One 80 lb bag yields ~0.60 cu ft (0.0222 cu yd); 60 lb yields ~0.45 cu ft.</td>
+          </tr>
+          <tr>
+            <td>Drywall 4&times;8 Sheets</td>
+            <td><code>=ROUNDUP((Net_SqFt * (1 + Waste)) / 32, 0)</code></td>
+            <td>Prevents ordering too few sheets for odd wall cuts and corners.</td>
+          </tr>
+          <tr>
+            <td>Lumber Board Feet (BF)</td>
+            <td><code>=(Qty * Thick_in * Width_in * Length_ft) / 12</code></td>
+            <td>Matches how lumber yards and mills price bulk framing and hardwood orders.</td>
+          </tr>
+          <tr>
+            <td>15% Contingency Reserve</td>
+            <td><code>=SUM(Estimated_Costs) * 0.15</code></td>
+            <td>Absorbs hidden rot, electrical upgrades, or permit changes without halting the job.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tpl-callout">
+      <h3>How to Open This Template in Google Sheets</h3>
+      <ol>
+        <li>Download <code>diy-home-renovation-material-estimator-2027.xlsx</code> using the button above.</li>
+        <li>Go to <strong>Google Drive</strong>, click <strong>+ New &rarr; File upload</strong>, and select the file.</li>
+        <li>Open it with <strong>Google Sheets</strong>. You can share the sheet with a spouse or contractor in real time so every Home Depot receipt updates your actual budget immediately.</li>
+      </ol>
+      <p>Keep the <strong>15% contingency</strong> intact for pre-1980 homes, where hidden wiring, plumbing, or framing repairs appear far more frequently during demolition.</p>
+    </div>
+
+    <h2>Cross-Check With Our Live Construction Calculators</h2>
+    <p>Need to estimate a single task right in your driveway or hardware-store aisle? Pair this workbook with our dedicated online estimators:</p>
+    <div class="tpl-links-grid">
+      <a href="/construction/home-addition-cost-calculator" class="tpl-link-card">
+        <strong>Home Addition Cost Calculator</strong>
+        <span>Estimate total addition costs per square foot by region and finish level.</span>
+      </a>
+      <a href="/construction/concrete-calculator" class="tpl-link-card">
+        <strong>Concrete Calculator</strong>
+        <span>Calculate slabs, footings, stairs, and 60/80 lb bag counts instantly.</span>
+      </a>
+      <a href="/construction/drywall-calculator" class="tpl-link-card">
+        <strong>Drywall Calculator</strong>
+        <span>Estimate 4&times;8, 4&times;10, and 4&times;12 sheets plus tape and joint compound.</span>
+      </a>
+      <a href="/construction/board-foot-calculator" class="tpl-link-card">
+        <strong>Board Foot Calculator</strong>
+        <span>Price hardwood and framing lumber orders accurately before pickup.</span>
+      </a>
+    </div>
+  </article>
+
+  <section class="tpl-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+    <div class="tpl-faq-item open">
+      <button type="button" class="tpl-faq-btn" aria-expanded="true">
+        <span>Is this DIY home renovation spreadsheet free for homeowners and contractors?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Yes. It is 100% free with no signup required, no macros, and full editing access so you can customize categories, unit prices, and tax rates for any US remodel.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Why does the template recommend a 15% contingency reserve?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Remodeling behind walls routinely uncovers uneven subfloors, outdated wiring, or extra permit requirements. Setting aside 15% (10% for simple cosmetic swaps, 20% for older homes) keeps surprises from derailing your project.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Should I mix 147 bags of concrete or order a ready-mix truck?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">As a rule of thumb, pours under 1 cubic yard are easy to handle with bags. For a 20&times;12 ft, 4-inch slab requiring 3.26 cubic yards (147 80 lb bags), ordering a ready-mix truck is usually faster, more consistent, and similar in total cost once you factor in labor and mixer rental.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Does the drywall sheet calculator include a waste allowance?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Yes. The Material Calculators tab includes an editable waste percentage (defaulting to 10%) and rounds up to full sheets. Increase it to 15% for rooms with angled ceilings, closets, or multiple windows.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>How do I customize the board-feet lumber table for 2&times;4s or decking?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Simply overwrite the piece count, nominal thickness (in inches), nominal width (in inches), length (in feet), and price per board foot. The workbook uses nominal dimensions, which is standard US industry practice for board-feet calculations.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Can I track multiple rooms or add extra budget rows?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Yes. Insert rows anywhere inside the Project Budget table (above the Subtotal row) so Excel and Google Sheets automatically expand the <code>=SUM()</code> ranges and recalculate your contingency reserve.</div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="tpl-section">
+    <h2>More Free 2027 Spreadsheet Templates</h2>
+    <div class="tpl-links-grid">
+      <a href="/downloads/free-rental-property-spreadsheet-2027" class="tpl-link-card">
+        <strong>Rental Property Analysis Spreadsheet</strong>
+        <span>Underwrite NOI, Cap Rate, Cash-on-Cash, DSCR, and 10-year projections.</span>
+      </a>
+      <a href="/downloads/freelancer-tax-take-home-estimator-2027" class="tpl-link-card">
+        <strong>Freelancer Tax &amp; Take-Home Estimator</strong>
+        <span>Estimate net profit, SE tax, federal/state tax, and quarterly 1040-ES payments.</span>
+      </a>
+      <a href="/downloads/debt-payoff-tracker-snowball-avalanche-2027" class="tpl-link-card">
+        <strong>Debt Payoff Tracker (Snowball vs Avalanche)</strong>
+        <span>Compare payoff months and total interest saved across every debt.</span>
+      </a>
+      <a href="/downloads/" class="tpl-link-card">
+        <strong>Browse All Free Downloads</strong>
+        <span>See all Excel financial models, amortization schedules, and PDF cheat sheets.</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var items = document.querySelectorAll('.tpl-faq-item');
+  items.forEach(function(item) {
+    var btn = item.querySelector('.tpl-faq-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      var isOpen = item.classList.contains('open');
+      items.forEach(function(other) {
+        other.classList.remove('open');
+        var ob = other.querySelector('.tpl-faq-btn');
+        if (ob) ob.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+});
+</script>
+<%- include('../../partials/footer') %>

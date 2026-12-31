@@ -1,10 +1,26 @@
 # AmericaCalculator.com
 
-> Free US-focused calculators for construction estimating (Imperial units), SBA & specialty loans, real estate investing, state closing costs, and state paycheck taxes (USD).
+> Free US-focused calculators and downloadable 2027 Excel/Google Sheets templates for construction estimating (Imperial units), SBA & specialty loans, real estate investing, state closing costs, retirement planning, and state paycheck taxes (USD).
 
 - Website: https://americacalculator.com/
 - Sitemap: https://americacalculator.com/sitemap.xml
-- Last Updated: 2026-12-28
+- Free Templates Hub: https://americacalculator.com/downloads/
+- Last Updated: 2026-12-31
+
+## Core Category Hubs
+- [Construction Calculators](https://americacalculator.com/construction/)
+- [Loan Calculators](https://americacalculator.com/loan-calculators/)
+- [Real Estate Calculators](https://americacalculator.com/real-estate/)
+- [Business Calculators](https://americacalculator.com/business/)
+- [Ohio Tax & Paycheck Calculators](https://americacalculator.com/ohio/)
+- [Technology & Electrical Calculators](https://americacalculator.com/technology/)
+- [Free Excel & PDF Templates](https://americacalculator.com/downloads/)
+
+## Free 2027 Excel & Google Sheets Templates
+- [Free Debt Payoff Tracker: Snowball vs Avalanche (2027)](https://americacalculator.com/downloads/debt-payoff-tracker-snowball-avalanche-2027)
+- [Free DIY Home Renovation & Material Estimator (2027 Excel)](https://americacalculator.com/downloads/diy-home-renovation-material-estimator-2027)
+- [Free Rental Property Analysis Spreadsheet (2027 Excel)](https://americacalculator.com/downloads/free-rental-property-spreadsheet-2027)
+- [Free Freelancer Take-Home Pay & Tax Estimator (2027 Excel)](https://americacalculator.com/downloads/freelancer-tax-take-home-estimator-2027)
 
 ## Construction & Materials Calculators (US Imperial)
 - [Asphalt Calculator (2026)](https://americacalculator.com/construction/asphalt-calculator)
@@ -54,7 +70,7 @@
 - [FHA Loan Calculator (2026)](https://americacalculator.com/loan-calculators/fha-loan-calculator)
 - [Hard Money Loan Calculator (2026)](https://americacalculator.com/loan-calculators/hard-money-loan-calculator)
 - [HELOC Calculator (2026)](https://americacalculator.com/loan-calculators/heloc-calculator)
-- [Interest-Only Mortgage Calculator (2026): Payment &](https://americacalculator.com/loan-calculators/interest-only-loan-calculator)
+- [Interest-Only Mortgage Calculator (2026): Payment & Schedule](https://americacalculator.com/loan-calculators/interest-only-loan-calculator)
 - [Jumbo Loan Calculator (2026)](https://americacalculator.com/loan-calculators/jumbo-loan-calculator)
 - [Land Loan Calculator (2026)](https://americacalculator.com/loan-calculators/land-loan-calculator)
 - [Mortgage Payoff Calculator with Extra Payments (2026)](https://americacalculator.com/loan-calculators/mortgage-payoff-calculator)
@@ -92,6 +108,12 @@
 - [Mortgage Calculator (2026)](https://americacalculator.com/real-estate/mortgage-calculator)
 - [Mortgage Refinance Calculator (2026)](https://americacalculator.com/real-estate/mortgage-refinance-calculator)
 - [Property Tax Calculator (2026)](https://americacalculator.com/real-estate/property-tax-calculator)
+- [Rent Affordability Calculator (2026)](https://americacalculator.com/real-estate/rent-affordability-calculator)
+- [Rent vs Buy Calculator by Location (2026)](https://americacalculator.com/real-estate/rent-vs-buy-calculator)
+- [Rental Property Calculator (2026)](https://americacalculator.com/real-estate/rental-property-calculator)
+- [Rental Yield Calculator (2026)](https://americacalculator.com/real-estate/rental-yield-calculator)
+- [Real Estate ROI Calculator (2026)](https://americacalculator.com/real-estate/roi-calculator)
+- [Seller Closing Cost Calculator (2026)](https://americacalculator.com/real-estate/seller-closing-cost-calculator)
 
 ## Business, Solar & Freight ROI Calculators
 - [Amazon FBA ROI Calculator (2026)](https://americacalculator.com/business/amazon-roi-calculator)
@@ -105,20 +127,25 @@
 - [Profit Margin Calculator (2026)](https://americacalculator.com/business/profit-margin-calculator)
 - [Project ROI Calculator (2026)](https://americacalculator.com/business/project-roi-calculator)
 - [ROI Calculator 2026 USA](https://americacalculator.com/business/roi-calculator)
-- [Solar Panel Payback Period & ROI Calculator (2026 US](https://americacalculator.com/business/solar-roi-calculator)
+- [Solar Panel Payback Period & ROI Calculator (2026 US Guide)](https://americacalculator.com/business/solar-roi-calculator)
 
 ## Ohio & US State Paycheck Tax Calculators
 - [Ohio Bonus Tax Calculator (2026)](https://americacalculator.com/ohio/bonus-tax-calculator)
-- [Ohio Hourly Paycheck Calculator (2026 HB 96 2.75%](https://americacalculator.com/ohio/hourly-paycheck-calculator)
+- [Ohio Hourly Paycheck Calculator (2026 HB 96 2.75% Flat Tax)](https://americacalculator.com/ohio/hourly-paycheck-calculator)
 - [Ohio Overtime Calculator 2026: Your Take-Home Pay](https://americacalculator.com/ohio/overtime-calculator)
 - [Ohio Paycheck Calculator (2026)](https://americacalculator.com/ohio/paycheck-calculator)
 - [Ohio Payroll Tax Calculator (2026)](https://americacalculator.com/ohio/payroll-tax-calculator)
 - [Ohio Salary Paycheck Calculator (2026)](https://americacalculator.com/ohio/salary-paycheck-calculator)
 
-## Additional State Payroll & Electrical Tools
+## Retirement & Investment Calculators
+- [Investment Growth Calculator (2026)](https://americacalculator.com/calculators/investment-growth-calculator)
+- [Retirement Savings Calculator (2026): How Long Will It Last?](https://americacalculator.com/calculators/retirement-savings)
+
+## Additional State Payroll & Technology Tools
 - [California Paycheck Calculator (2026)](https://americacalculator.com/california/paycheck-calculator)
-- [Texas Paycheck Calculator 2026: Salary & Take-Home](https://americacalculator.com/texas/paycheck-calculator)
+- [Texas Paycheck Calculator 2026: Salary & Take-Home Pay](https://americacalculator.com/texas/paycheck-calculator)
 - [Florida Paycheck Calculator (2026)](https://americacalculator.com/florida/paycheck-calculator)
 - [New York Paycheck Calculator (2026)](https://americacalculator.com/new-york/paycheck-calculator)
 - [Pennsylvania Paycheck Calculator (2026)](https://americacalculator.com/pennsylvania/paycheck-calculator)
 - [Voltage Drop Calculator (2026)](https://americacalculator.com/technology/voltage-drop-calculator)
+- [PC Bottleneck Calculator (2026)](https://americacalculator.com/technology/bottleneck-calculator)

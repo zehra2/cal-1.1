@@ -21,6 +21,7 @@
     "@types/express": "^5.0.0",
     "@types/node": "^22.14.0",
     "esbuild": "^0.25.0",
+    "exceljs": "^4.4.0",
     "tsx": "^4.19.2",
     "typescript": "^5.8.2"
   }

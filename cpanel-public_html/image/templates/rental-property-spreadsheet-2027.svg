@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1200" height="675" fill="#f1f5f9"/>
+  <rect x="32" y="24" width="1136" height="627" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="32" y="24" width="1136" height="68" rx="14" fill="#0f172a"/>
+  <rect x="32" y="70" width="1136" height="22" fill="#047857"/>
+  <text x="64" y="60" font-size="25" font-weight="bold" fill="#ffffff">2027 RENTAL PROPERTY ANALYSIS SPREADSHEET</text>
+  <text x="64" y="86" font-size="13" fill="#d1fae5">Property Dashboard   |   10-Year Projection   |   BRRRR Deal Check   |   AmericaCalculator.com</text>
+  <!-- Left Card -->
+  <rect x="60" y="118" width="440" height="32" rx="6" fill="#1d4ed8"/>
+  <text x="76" y="139" font-size="14" font-weight="bold" fill="#ffffff">PURCHASE &amp; FINANCING ASSUMPTIONS</text>
+  <rect x="60" y="150" width="440" height="250" fill="#ffffff" stroke="#e2e8f0"/>
+  
+    <rect x="60" y="150" width="275" height="41" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="335" y="150" width="165" height="41" fill="#eff6ff" stroke="#cbd5e1"/>
+    <text x="76" y="176" font-size="15" fill="#1e293b">Purchase Price</text>
+    <text x="484" y="176" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="end">$275,000</text>
+    <rect x="60" y="191" width="275" height="41" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="335" y="191" width="165" height="41" fill="#eff6ff" stroke="#cbd5e1"/>
+    <text x="76" y="217" font-size="15" fill="#1e293b">Closing Costs + Rehab</text>
+    <text x="484" y="217" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="end">$20,250</text>
+    <rect x="60" y="232" width="275" height="41" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="335" y="232" width="165" height="41" fill="#eff6ff" stroke="#cbd5e1"/>
+    <text x="76" y="258" font-size="15" fill="#1e293b">Down Payment (20%)</text>
+    <text x="484" y="258" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="end">$55,000</text>
+    <rect x="60" y="273" width="275" height="41" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="335" y="273" width="165" height="41" fill="#eff6ff" stroke="#cbd5e1"/>
+    <text x="76" y="299" font-size="15" fill="#1e293b">Mortgage Rate (30-Yr)</text>
+    <text x="484" y="299" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="end">6.50%</text>
+    <rect x="60" y="314" width="275" height="41" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="335" y="314" width="165" height="41" fill="#eff6ff" stroke="#cbd5e1"/>
+    <text x="76" y="340" font-size="15" fill="#1e293b">Gross Monthly Rent</text>
+    <text x="484" y="340" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="end">$2,450</text>
+    <rect x="60" y="355" width="275" height="41" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="335" y="355" width="165" height="41" fill="#eff6ff" stroke="#cbd5e1"/>
+    <text x="76" y="381" font-size="15" fill="#1e293b">Vacancy Allowance</text>
+    <text x="484" y="381" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="end">5.0%</text>
+  <!-- Right KPI Boxes -->
+  <rect x="530" y="118" width="608" height="32" rx="6" fill="#047857"/>
+  <text x="546" y="139" font-size="14" font-weight="bold" fill="#ffffff">LIVE DEAL METRICS &amp; 10-YEAR CASH FLOW</text>
+  
+    <rect x="530" y="162" width="143" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="601" y="188" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">CAP RATE</text>
+    <text x="601" y="224" font-size="23" font-weight="bold" fill="#1d4ed8" text-anchor="middle">6.37%</text>
+    <rect x="685" y="162" width="143" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="756" y="188" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">MONTHLY NOI</text>
+    <text x="756" y="224" font-size="23" font-weight="bold" fill="#047857" text-anchor="middle">$1,460</text>
+    <rect x="840" y="162" width="143" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="911" y="188" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">DSCR RATIO</text>
+    <text x="911" y="224" font-size="23" font-weight="bold" fill="#0f766e" text-anchor="middle">1.05x</text>
+    <rect x="995" y="162" width="143" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="1066" y="188" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">TOTAL CASH IN</text>
+    <text x="1066" y="224" font-size="23" font-weight="bold" fill="#334155" text-anchor="middle">$75,250</text>
+  <!-- Bar Chart -->
+  <rect x="530" y="262" width="608" height="190" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="550" y="288" font-size="13" font-weight="bold" fill="#334155">10-Year Projected Total Equity Growth ($100K → $235K)</text>
+  
+    <rect x="560" y="385.44" width="36" height="34.56" rx="4" fill="#10b981"/>
+    <text x="578" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y1</text>
+    <rect x="614" y="378.24" width="36" height="41.76" rx="4" fill="#10b981"/>
+    <text x="632" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y2</text>
+    <rect x="668" y="371.04" width="36" height="48.96" rx="4" fill="#10b981"/>
+    <text x="686" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y3</text>
+    <rect x="722" y="363.12" width="36" height="56.879999999999995" rx="4" fill="#10b981"/>
+    <text x="740" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y4</text>
+    <rect x="776" y="354.48" width="36" height="65.52" rx="4" fill="#10b981"/>
+    <text x="794" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y5</text>
+    <rect x="830" y="345.12" width="36" height="74.88" rx="4" fill="#10b981"/>
+    <text x="848" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y6</text>
+    <rect x="884" y="335.76" width="36" height="84.24" rx="4" fill="#10b981"/>
+    <text x="902" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y7</text>
+    <rect x="938" y="326.4" width="36" height="93.6" rx="4" fill="#10b981"/>
+    <text x="956" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y8</text>
+    <rect x="992" y="316.32" width="36" height="103.67999999999999" rx="4" fill="#10b981"/>
+    <text x="1010" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y9</text>
+    <rect x="1046" y="306.24" width="36" height="113.75999999999999" rx="4" fill="#047857"/>
+    <text x="1064" y="438" font-size="11" fill="#64748b" text-anchor="middle">Y10</text>
+  <!-- Bottom Table -->
+  <rect x="60" y="472" width="1078" height="32" rx="6" fill="#1e293b"/>
+  <text x="80" y="493" font-size="13" font-weight="bold" fill="#ffffff">Year       Gross Income          Oper. Expenses          NOI             Debt Service       Property Value       Total Equity</text>
+  
+    <rect x="60" y="504" width="1078" height="38" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="80" y="528" font-size="14" fill="#0f172a" font-weight="normal">2027</text>
+    <text x="200" y="528" font-size="14" fill="#334155">$28,500</text>
+    <text x="365" y="528" font-size="14" fill="#334155">$10,980</text>
+    <text x="530" y="528" font-size="14" fill="#047857" font-weight="bold">$17,520</text>
+    <text x="650" y="528" font-size="14" fill="#334155">$16,687</text>
+    <text x="805" y="528" font-size="14" fill="#334155">$284,625</text>
+    <text x="980" y="528" font-size="14" fill="#1d4ed8" font-weight="bold">$67,114</text>
+    <rect x="60" y="542" width="1078" height="38" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="80" y="566" font-size="14" fill="#0f172a" font-weight="normal">2031</text>
+    <text x="200" y="566" font-size="14" fill="#334155">$32,077</text>
+    <text x="365" y="566" font-size="14" fill="#334155">$12,120</text>
+    <text x="530" y="566" font-size="14" fill="#047857" font-weight="bold">$19,957</text>
+    <text x="650" y="566" font-size="14" fill="#334155">$16,687</text>
+    <text x="805" y="566" font-size="14" fill="#334155">$326,612</text>
+    <text x="980" y="566" font-size="14" fill="#1d4ed8" font-weight="bold">$121,490</text>
+    <rect x="60" y="580" width="1078" height="38" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="80" y="604" font-size="14" fill="#0f172a" font-weight="bold">2036</text>
+    <text x="200" y="604" font-size="14" fill="#334155">$37,186</text>
+    <text x="365" y="604" font-size="14" fill="#334155">$13,713</text>
+    <text x="530" y="604" font-size="14" fill="#047857" font-weight="bold">$23,473</text>
+    <text x="650" y="604" font-size="14" fill="#334155">$16,687</text>
+    <text x="805" y="604" font-size="14" fill="#334155">$387,915</text>
+    <text x="980" y="604" font-size="14" fill="#1d4ed8" font-weight="bold">$204,882</text>
+  <text x="600" y="638" font-size="12" fill="#64748b" text-anchor="middle">100% Free Excel (.xlsx) &amp; Google Sheets Compatible · Macro-Free Live Formulas · AmericaCalculator.com</text>
+</svg>

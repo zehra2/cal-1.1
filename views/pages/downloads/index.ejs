@@ -289,9 +289,100 @@
   display: block;
 }
 
+.dl-featured-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.dl-featured-head h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+.dl-featured-head p {
+  font-size: 0.94rem;
+  color: #475569;
+  margin: 4px 0 0;
+}
+.dl-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 24px;
+  margin-bottom: 44px;
+}
+.dl-feat-card {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dl-feat-card:hover {
+  transform: translateY(-3px);
+  border-color: #2563eb;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.11);
+}
+.dl-feat-thumb {
+  display: block;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+.dl-feat-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.dl-feat-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.dl-feat-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.dl-feat-body h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+.dl-feat-body p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+.dl-section-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 12px 0 20px;
+}
 @media (max-width: 768px) {
   .dl-hero h1 { font-size: 1.85rem; }
   .dl-grid { grid-template-columns: 1fr; }
+  .dl-featured-grid { grid-template-columns: 1fr; }
   .dl-editorial { padding: 24px 20px; }
 }
 </style>
@@ -328,6 +419,80 @@
 
 <main id="main-content" class="dl-container">
 
+  <section aria-labelledby="featured-2027-heading">
+    <div class="dl-featured-head">
+      <div>
+        <h2 id="featured-2027-heading">Featured 2027 Free Spreadsheet Templates</h2>
+        <p>Multi-tab Excel &amp; Google Sheets workbooks with live formulas, worked examples, and zero sign-up.</p>
+      </div>
+    </div>
+    <div class="dl-featured-grid">
+      <article class="dl-feat-card">
+        <a href="/downloads/free-rental-property-spreadsheet-2027" class="dl-feat-thumb">
+          <img src="/image/templates/rental-property-spreadsheet-2027.svg" width="1200" height="675" alt="2027 Rental Property Analysis Spreadsheet preview" loading="eager">
+        </a>
+        <div class="dl-feat-body">
+          <span class="dl-feat-tag">Real Estate &bull; 3 Tabs</span>
+          <h3>2027 Rental Property Analysis Spreadsheet</h3>
+          <p>Analyze purchase price, rent, vacancy, CapEx, NOI, Cap Rate, Cash-on-Cash, DSCR, a 10-year projection, and BRRRR refinance cash-out.</p>
+          <div class="dl-card-actions">
+            <a href="/downloads/free-rental-property-spreadsheet-2027" class="dl-btn-download">View Guide &amp; Download</a>
+            <a href="/real-estate/rental-property-calculator" class="dl-btn-tool">Live Tool</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dl-feat-card">
+        <a href="/downloads/diy-home-renovation-material-estimator-2027" class="dl-feat-thumb">
+          <img src="/image/templates/diy-home-renovation-material-estimator-2027.svg" width="1200" height="675" alt="2027 DIY Home Renovation and Material Estimator preview" loading="eager">
+        </a>
+        <div class="dl-feat-body">
+          <span class="dl-feat-tag">Construction &bull; 3 Tabs</span>
+          <h3>DIY Home Renovation &amp; Material Estimator (2027)</h3>
+          <p>Budget room remodels with a 15% contingency reserve, homeowner checklist, and live formulas for concrete yards, drywall sheets, and board feet.</p>
+          <div class="dl-card-actions">
+            <a href="/downloads/diy-home-renovation-material-estimator-2027" class="dl-btn-download">View Guide &amp; Download</a>
+            <a href="/construction/home-addition-cost-calculator" class="dl-btn-tool">Live Tool</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dl-feat-card">
+        <a href="/downloads/freelancer-tax-take-home-estimator-2027" class="dl-feat-thumb">
+          <img src="/image/templates/freelancer-tax-take-home-estimator-2027.svg" width="1200" height="675" alt="2027 Freelancer Tax and Take-Home Pay Estimator preview" loading="lazy">
+        </a>
+        <div class="dl-feat-body">
+          <span class="dl-feat-tag">Business &amp; Tax &bull; 3 Tabs</span>
+          <h3>Freelancer Take-Home Pay &amp; Tax Estimator (2027)</h3>
+          <p>Calculate net profit, 15.3% SE tax, progressive federal &amp; state taxes, quarterly IRS 1040-ES installments, and your true after-tax hourly rate.</p>
+          <div class="dl-card-actions">
+            <a href="/downloads/freelancer-tax-take-home-estimator-2027" class="dl-btn-download">View Guide &amp; Download</a>
+            <a href="/business/freelance-rate-calculator" class="dl-btn-tool">Live Tool</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dl-feat-card">
+        <a href="/downloads/debt-payoff-tracker-snowball-avalanche-2027" class="dl-feat-thumb">
+          <img src="/image/templates/debt-payoff-tracker-snowball-avalanche-2027.svg" width="1200" height="675" alt="2027 Debt Payoff Tracker Snowball vs Avalanche preview" loading="lazy">
+        </a>
+        <div class="dl-feat-body">
+          <span class="dl-feat-tag">Debt &amp; Loans &bull; 3 Tabs</span>
+          <h3>Debt Payoff Tracker: Snowball vs. Avalanche (2027)</h3>
+          <p>Compare automated month-by-month rollover schedules side by side to see exact payoff dates and how much interest Avalanche saves.</p>
+          <div class="dl-card-actions">
+            <a href="/downloads/debt-payoff-tracker-snowball-avalanche-2027" class="dl-btn-download">View Guide &amp; Download</a>
+            <a href="/loan-calculators/debt-to-income-calculator" class="dl-btn-tool">Live Tool</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <%- adMidContent1() %>
+
+  <h2 class="dl-section-title">All Financial Models &amp; Reference Guides</h2>
+
   <!-- Download Grid -->
   <div class="dl-grid">
 
@@ -340,13 +505,13 @@
       <h2>30-Year Loan Amortization Schedule with Extra Principal</h2>
       <p>Comprehensive 360-month waterfall schedule featuring live dynamic formulas (=PMT, =PPMT, =IPMT) and an extra monthly principal payoff acceleration dashboard.</p>
       
-      <div class="dl-spec">
+      <div class="dl-specs">
         <div><span>Format:</span><span>Excel (.xlsx)</span></div>
         <div><span>Calculations:</span><span>360 Months Amortization, Interest Savings</span></div>
         <div><span>File Size:</span><span>26 KB</span></div>
       </div>
 
-      <div class="dl-card-action">
+      <div class="dl-card-actions">
         <a href="/downloads/files/loan-amortization-schedule-extra-payments-2026.xlsx" class="dl-btn-download" download>
           <svg viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
           Download .XLSX
@@ -364,13 +529,13 @@
       <h2>Ohio Paycheck &amp; W-2 Tax Withholding Model (2026)</h2>
       <p>Accurate biweekly and monthly payroll calculations with 2026 Ohio progressive brackets ($26,050 0% floor), RITA/CCA municipal tax rates, school district taxes, and IRS Pub 15-T withholding.</p>
       
-      <div class="dl-spec">
+      <div class="dl-specs">
         <div><span>Format:</span><span>Excel (.xlsx)</span></div>
         <div><span>Calculations:</span><span>Fed Withholding, FICA, Ohio Brackets, Muni</span></div>
         <div><span>File Size:</span><span>7 KB</span></div>
       </div>
 
-      <div class="dl-card-action">
+      <div class="dl-card-actions">
         <a href="/downloads/files/ohio-paycheck-w2-tax-calculator-2026.xlsx" class="dl-btn-download" download>
           <svg viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
           Download .XLSX
@@ -388,13 +553,13 @@
       <h2>SBA 7(a) &amp; 504 Commercial Loan Amortization Model</h2>
       <p>Small Business Administration loan structuring tool incorporating WSJ Prime spreads, tiered SBA guaranty fees, 10/25-year schedules, and automated Debt Service Coverage Ratio (DSCR) testing.</p>
       
-      <div class="dl-spec">
+      <div class="dl-specs">
         <div><span>Format:</span><span>Excel (.xlsx)</span></div>
         <div><span>Calculations:</span><span>Guaranty Fee, Prime Spread, P&amp;I, DSCR Audit</span></div>
         <div><span>File Size:</span><span>8 KB</span></div>
       </div>
 
-      <div class="dl-card-action">
+      <div class="dl-card-actions">
         <a href="/downloads/files/sba-7a-504-loan-schedule-2026.xlsx" class="dl-btn-download" download>
           <svg viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
           Download .XLSX
@@ -412,13 +577,13 @@
       <h2>Rental Property Investment &amp; Cash Flow Underwriting</h2>
       <p>Institutional 1-4 unit acquisition underwriting template. Automatically calculates Gross Operating Income, the 50% operating expense rule, NOI, Cap Rate, Cash-on-Cash Return, and DSCR.</p>
       
-      <div class="dl-spec">
+      <div class="dl-specs">
         <div><span>Format:</span><span>Excel (.xlsx)</span></div>
         <div><span>Calculations:</span><span>NOI, Cap Rate, Cash-on-Cash, 50% Rule, DSCR</span></div>
         <div><span>File Size:</span><span>7 KB</span></div>
       </div>
 
-      <div class="dl-card-action">
+      <div class="dl-card-actions">
         <a href="/downloads/files/rental-property-investment-cashflow-model-2026.xlsx" class="dl-btn-download" download>
           <svg viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
           Download .XLSX
@@ -436,13 +601,13 @@
       <h2>Auto Loan Multi-Term Financing &amp; Comparison Model</h2>
       <p>Compare 36, 48, 60, 72, and 84-month auto loan terms side-by-side. Evaluates trade-in equity, negative equity rollover, documentation fees, state sales tax, and cumulative interest penalties.</p>
       
-      <div class="dl-spec">
+      <div class="dl-specs">
         <div><span>Format:</span><span>Excel (.xlsx)</span></div>
         <div><span>Calculations:</span><span>36 to 84 Mo Comparison, Trade-in Tax Shield, Total Interest</span></div>
         <div><span>File Size:</span><span>7 KB</span></div>
       </div>
 
-      <div class="dl-card-action">
+      <div class="dl-card-actions">
         <a href="/downloads/files/auto-loan-comparison-financing-model-2026.xlsx" class="dl-btn-download" download>
           <svg viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
           Download .XLSX
@@ -460,13 +625,13 @@
       <h2>Corporate Capital Budgeting &amp; Multi-Year Project ROI</h2>
       <p>Executive project evaluation model for corporate investments. Features automated 5-year cash flow projections, dynamic Net Present Value (=NPV), Internal Rate of Return (=IRR), and payback period.</p>
       
-      <div class="dl-spec">
+      <div class="dl-specs">
         <div><span>Format:</span><span>Excel (.xlsx)</span></div>
         <div><span>Calculations:</span><span>=NPV, =IRR, WACC Discount Rate, Payback Horizon</span></div>
         <div><span>File Size:</span><span>7 KB</span></div>
       </div>
 
-      <div class="dl-card-action">
+      <div class="dl-card-actions">
         <a href="/downloads/files/business-project-roi-capital-budgeting-model-2026.xlsx" class="dl-btn-download" download>
           <svg viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
           Download .XLSX
@@ -484,13 +649,13 @@
       <h2>2026 Financial, Debt &amp; Tax Metrics Reference Guide</h2>
       <p>Institutional 2-page printable executive reference cheat sheet. Packed with exact loan formulas, Cap Rate vs. Cash-on-Cash definitions, SBA DSCR approval thresholds, and 2026 IRS/Ohio statutory tax brackets.</p>
       
-      <div class="dl-spec">
+      <div class="dl-specs">
         <div><span>Format:</span><span>Vector PDF (Printable Letter)</span></div>
         <div><span>Coverage:</span><span>Amortization Math, DSCR Tiers, 2026 Brackets, ASTM Concrete</span></div>
         <div><span>File Size:</span><span>9 KB</span></div>
       </div>
 
-      <div class="dl-card-action">
+      <div class="dl-card-actions">
         <a href="/downloads/files/2026-financial-loan-metrics-cheat-sheet.pdf" class="dl-btn-download" download>
           <svg viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
           Download PDF Guide
@@ -575,6 +740,8 @@
     </div>
 
   </section>
+
+  <%- adAfterFAQ() %>
 
 </main>
 

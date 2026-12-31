@@ -1,0 +1,448 @@
+<%- include('../../partials/header') %>
+<style>
+.tpl-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 46px 20px 40px;
+  border-bottom: 1px solid #334155;
+}
+.tpl-hero-inner { max-width: 1080px; margin: 0 auto; }
+.tpl-breadcrumb {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: 0.84rem; color: #94a3b8; margin-bottom: 14px;
+}
+.tpl-breadcrumb a { color: #93c5fd; text-decoration: none; }
+.tpl-breadcrumb a:hover { text-decoration: underline; }
+.tpl-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #93c5fd; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 6px; margin-bottom: 14px;
+}
+.tpl-hero h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.22; margin: 0 0 14px; color: #ffffff; }
+.tpl-hero-lead { font-size: 1.04rem; line-height: 1.65; color: #cbd5e1; max-width: 820px; margin: 0 0 22px; }
+.tpl-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tpl-btn-primary {
+  display: inline-flex; align-items: center; gap: 9px; background: #2563eb;
+  color: #ffffff !important; font-weight: 700; font-size: 0.96rem; padding: 13px 24px;
+  border-radius: 8px; text-decoration: none; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.tpl-btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+.tpl-btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc !important; font-weight: 600; font-size: 0.92rem; padding: 12px 20px;
+  border-radius: 8px; text-decoration: none;
+}
+.tpl-btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+.tpl-btn-icon { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+.tpl-meta-row {
+  display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 22px; padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.85rem; color: #cbd5e1;
+}
+.tpl-container { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+.tpl-preview-card {
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px;
+  padding: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); margin-bottom: 24px;
+}
+.tpl-preview-img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #e2e8f0; }
+.tpl-preview-caption { font-size: 0.84rem; color: #64748b; margin: 12px 4px 2px; text-align: center; }
+.tpl-kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+.tpl-kpi {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #2563eb;
+  border-radius: 10px; padding: 16px;
+}
+.tpl-kpi-label { font-size: 0.78rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.tpl-kpi-val { font-size: 1.45rem; font-weight: 800; color: #0f172a; }
+.tpl-kpi-sub { font-size: 0.8rem; color: #475569; margin-top: 3px; }
+.tpl-section {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+  padding: 32px; margin-bottom: 28px;
+}
+.tpl-section h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 14px; line-height: 1.3; }
+.tpl-section h3 { font-size: 1.12rem; font-weight: 700; color: #1e293b; margin: 22px 0 8px; }
+.tpl-section p, .tpl-section li { font-size: 0.96rem; line-height: 1.72; color: #334155; }
+.tpl-section ul, .tpl-section ol { padding-left: 22px; margin: 10px 0 16px; }
+.tpl-table-wrap { overflow-x: auto; margin: 18px 0; }
+.tpl-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+.tpl-table th { background: #0f172a; color: #ffffff; text-align: left; padding: 11px 14px; font-weight: 700; }
+.tpl-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+.tpl-table tr:nth-child(even) td { background: #f8fafc; }
+.tpl-table code {
+  background: #eff6ff; color: #1d4ed8; padding: 2px 6px; border-radius: 4px;
+  font-size: 0.85em; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.tpl-callout {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb;
+  border-radius: 10px; padding: 20px 22px; margin: 20px 0;
+}
+.tpl-callout h3 { margin: 0 0 8px; color: #1e3a8a; font-size: 1.05rem; }
+.tpl-callout p { margin: 0 0 10px; color: #1e293b; font-size: 0.94rem; }
+.tpl-callout p:last-child { margin-bottom: 0; }
+.tpl-dl-band {
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1px solid #93c5fd; border-radius: 12px; padding: 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 24px 0;
+}
+.tpl-dl-band h3 { margin: 0 0 4px; font-size: 1.15rem; color: #1e3a8a; }
+.tpl-dl-band p { margin: 0; font-size: 0.92rem; color: #334155; }
+.tpl-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.tpl-link-card {
+  display: block; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 16px; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tpl-link-card:hover { border-color: #2563eb; transform: translateY(-2px); }
+.tpl-link-card strong { display: block; color: #0f172a; font-size: 0.96rem; margin-bottom: 5px; }
+.tpl-link-card span { display: block; color: #475569; font-size: 0.85rem; line-height: 1.45; }
+.tpl-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.tpl-faq-btn {
+  width: 100%; text-align: left; background: #ffffff; border: 0; padding: 16px 20px;
+  font-size: 0.98rem; font-weight: 700; color: #0f172a; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.tpl-faq-btn:hover { background: #f8fafc; }
+.tpl-faq-icon { width: 18px; height: 18px; fill: #64748b; flex-shrink: 0; transition: transform 0.2s ease; }
+.tpl-faq-item.open .tpl-faq-icon { transform: rotate(180deg); }
+.tpl-faq-ans { display: none; padding: 0 20px 18px; font-size: 0.93rem; line-height: 1.68; color: #334155; }
+.tpl-faq-item.open .tpl-faq-ans { display: block; }
+@media (max-width: 720px) {
+  .tpl-hero h1 { font-size: 1.7rem; }
+  .tpl-section { padding: 22px 18px; }
+  .tpl-dl-band { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+<section class="tpl-hero">
+  <div class="tpl-hero-inner">
+    <nav class="tpl-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/downloads/">Free Templates</a>
+      <span>/</span>
+      <span>Freelancer Tax &amp; Take-Home Estimator (2027)</span>
+    </nav>
+    <span class="tpl-badge">Free 2027 Excel &amp; Google Sheets Template &bull; No Sign-Up</span>
+    <h1>Free Freelancer Take-Home Pay &amp; Tax Estimator (2027 Excel)</h1>
+    <p class="tpl-hero-lead">Turn your hourly rate into real take-home pay—before tax season surprises you. Enter billable hours, retainers, business expenses, health insurance, and Solo 401(k) contributions to calculate net profit, 15.3% self-employment tax, progressive federal tax, state tax, and IRS quarterly 1040-ES payments.</p>
+    <div class="tpl-hero-actions">
+      <a href="/downloads/files/freelancer-tax-take-home-estimator-2027.xlsx" class="tpl-btn-primary" download>
+        <svg class="tpl-btn-icon" viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+        Download Free .XLSX (11 KB)
+      </a>
+      <a href="/business/freelance-rate-calculator" class="tpl-btn-secondary">Open Live Freelance Rate Calculator &rarr;</a>
+    </div>
+    <div class="tpl-meta-row">
+      <span><strong>Format:</strong> OpenXML (.xlsx), Macro-Free</span>
+      <span><strong>Tabs:</strong> Dashboard, Quarterly Taxes &amp; Expense Log</span>
+      <span><strong>Compatible With:</strong> Excel, Google Sheets, Apple Numbers, LibreOffice</span>
+      <span><strong>Edition:</strong> 2027 1099 / Solo Tax Release</span>
+    </div>
+  </div>
+</section>
+
+<main id="main-content" class="tpl-container">
+  <div class="tpl-preview-card">
+    <img src="/image/templates/freelancer-tax-take-home-estimator-2027.svg" width="1200" height="675" alt="Preview of the 2027 Freelancer Tax and Take-Home Pay Estimator showing gross revenue, net profit, self-employment tax, federal and state taxes, quarterly 1040-ES payments, and true net hourly rate" class="tpl-preview-img" loading="eager">
+    <p class="tpl-preview-caption">Preview of the <strong>Profit &amp; Tax Dashboard</strong> tab showing a pre-loaded $95/hr solo consultant earning $141,800 gross.</p>
+  </div>
+
+  <div class="tpl-kpi-strip" aria-label="Sample freelancer income snapshot">
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Net Profit</div>
+      <div class="tpl-kpi-val">$127,600</div>
+      <div class="tpl-kpi-sub">After $14,200 expenses</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Total Est. Tax</div>
+      <div class="tpl-kpi-val">$28,876</div>
+      <div class="tpl-kpi-sub">SE + Federal + State</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Take-Home Pay</div>
+      <div class="tpl-kpi-val">$98,724</div>
+      <div class="tpl-kpi-sub">$8,227/mo &bull; $68.56/hr net</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Quarterly 1040-ES</div>
+      <div class="tpl-kpi-val">$7,219</div>
+      <div class="tpl-kpi-sub">4 estimated IRS installments</div>
+    </div>
+  </div>
+
+  <%- adMidContent1() %>
+
+  <article class="tpl-section">
+    <h2>Stop Confusing Your 1099 Gross Rate With Real Take-Home Pay</h2>
+    <p>New freelancers and independent contractors often compare a <strong>$95/hour</strong> contract offer against a W-2 salary and assume they are making nearly $190,000 a year. In reality, unpaid vacation weeks, unbillable sales time, business software, health insurance, and the full 15.3% self-employment tax shrink take-home pay dramatically.</p>
+    <p>This free <strong>2027 Freelancer Take-Home Pay &amp; Tax Estimator</strong> shows your true hourly rate after every deduction and tax layer—plus exactly how much cash to set aside for each IRS quarterly estimated tax deadline so you never face underpayment penalties.</p>
+
+    <h2>What Is Included Inside the 3-Tab Workbook</h2>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Worksheet Tab</th>
+            <th>What It Calculates</th>
+            <th>Best Used For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Profit &amp; Tax Dashboard</strong></td>
+            <td>Billable hours/week, working weeks/year, hourly rate, retainer income, deductible expenses, self-employed health insurance, Solo 401(k)/SEP contribution, SE tax, progressive federal tax, state tax, net annual/monthly take-home, and true net hourly rate.</td>
+            <td>Setting freelance rates, evaluating W-2 vs. 1099 offers, and forecasting annual profit.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Quarterly Taxes</strong></td>
+            <td>Breaks annual tax obligations into four equal IRS Form 1040-ES installments with exact due dates (<strong>Apr 15, Jun 15, Sep 15, and Jan 18, 2028</strong>) and a Paid / Amount Sent tracker.</td>
+            <td>Moving money automatically into a dedicated tax savings account each quarter.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Expense Log</strong></td>
+            <td>Schedule C-friendly ledger covering software, equipment, home office, mileage, insurance, marketing, and contractor payments that feeds straight into the dashboard.</td>
+            <td>Tracking tax-deductible write-offs all year instead of scrambling every April.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked Example: Pre-Loaded $95/hr Solo Consultant (Single Filer)</h2>
+    <p>The downloaded workbook comes pre-populated with a realistic solo freelancer scenario so you can see how every dollar flows from invoice to pocket:</p>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Line Item</th>
+            <th>Amount</th>
+            <th>Calculation Basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gross Revenue</td>
+            <td><strong>$141,800</strong></td>
+            <td>30 billable hrs/wk &times; 48 wks/yr &times; $95/hr + $5,000 retainer</td>
+          </tr>
+          <tr>
+            <td>Deductible Business Expenses</td>
+            <td>&minus;$14,200</td>
+            <td>Software, laptop, liability insurance, phone/internet, accounting</td>
+          </tr>
+          <tr>
+            <td><strong>Net Profit (Schedule C)</strong></td>
+            <td><strong>$127,600</strong></td>
+            <td>Gross revenue minus ordinary business expenses</td>
+          </tr>
+          <tr>
+            <td>Self-Employment Tax (15.3%)</td>
+            <td>$18,029</td>
+            <td>Calculated on 92.35% of net earnings (half is deducted above-the-line)</td>
+          </tr>
+          <tr>
+            <td>Federal Income Tax</td>
+            <td>$8,081</td>
+            <td>Progressive brackets after 50% SE tax, $6,000 health ins, $12,000 Solo 401(k), QBI, and $16,100 std deduction</td>
+          </tr>
+          <tr>
+            <td>State Income Tax (2.75% sample)</td>
+            <td>$2,766</td>
+            <td>Editable flat/effective state rate cell (set to 0% for TX, FL, WA, etc.)</td>
+          </tr>
+          <tr>
+            <td><strong>Total Estimated Taxes</strong></td>
+            <td><strong>$28,876</strong></td>
+            <td>Equals <strong>$7,219 per quarter</strong> on IRS Form 1040-ES</td>
+          </tr>
+          <tr>
+            <td><strong>Annual / Monthly Take-Home Pay</strong></td>
+            <td><strong>$98,724 / $8,227</strong></td>
+            <td>True after-tax net rate: <strong>$68.56 per billable hour</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tpl-dl-band">
+      <div>
+        <h3>Know your exact quarterly tax bill before the deadline</h3>
+        <p>Download the free 2027 freelancer spreadsheet (.xlsx) and enter your own hourly rate, state tax, and deductions.</p>
+      </div>
+      <a href="/downloads/files/freelancer-tax-take-home-estimator-2027.xlsx" class="tpl-btn-primary" download>
+        <svg class="tpl-btn-icon" viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+        Download Free .XLSX
+      </a>
+    </div>
+
+    <%- adMidContent2() %>
+
+    <h2>Core Tax &amp; Profit Formulas Used in This Workbook</h2>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Excel / Google Sheets Logic</th>
+            <th>Why It Matters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Self-Employment Tax Base</td>
+            <td><code>=Net_Profit * 0.9235</code></td>
+            <td>Mirrors IRS Schedule SE before applying the 15.3% Social Security &amp; Medicare rate.</td>
+          </tr>
+          <tr>
+            <td>Half SE Tax Deduction</td>
+            <td><code>=SE_Tax * 0.5</code></td>
+            <td>Lowers Adjusted Gross Income (AGI) before federal income brackets apply.</td>
+          </tr>
+          <tr>
+            <td>Federal Tax (Progressive)</td>
+            <td>Nested bracket formula on Taxable Income</td>
+            <td>Avoids the common mistake of multiplying all income by your top marginal rate.</td>
+          </tr>
+          <tr>
+            <td>Quarterly Estimated Tax</td>
+            <td><code>=Total_Annual_Tax / 4</code></td>
+            <td>Aligns savings with IRS 1040-ES safe-harbor quarterly installments.</td>
+          </tr>
+          <tr>
+            <td>True Net Hourly Rate</td>
+            <td><code>=Take_Home_Pay / (Hours_Wk * Weeks_Yr)</code></td>
+            <td>Reveals your real after-tax earning power per billable hour worked.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tpl-callout">
+      <h3>How to Open This Template in Google Sheets</h3>
+      <ol>
+        <li>Click <strong>Download Free .XLSX</strong> above to save <code>freelancer-tax-take-home-estimator-2027.xlsx</code>.</li>
+        <li>Upload the file to <strong>Google Drive</strong> via <strong>+ New &rarr; File upload</strong>.</li>
+        <li>Double-click and open in <strong>Google Sheets</strong>. Update your state tax rate, Solo 401(k) goal, and expenses whenever your income shifts.</li>
+      </ol>
+      <p><strong>Tax Planning Note:</strong> This estimator uses simplified single-filer assumptions for planning and cash-flow budgeting—not formal tax advice. Confirm your final filing, QBI eligibility, and state safe-harbor rules with a licensed CPA.</p>
+    </div>
+
+    <h2>Pair With Our Live Paycheck &amp; Freelance Calculators</h2>
+    <div class="tpl-links-grid">
+      <a href="/business/freelance-rate-calculator" class="tpl-link-card">
+        <strong>Freelance Rate Calculator</strong>
+        <span>Reverse-engineer the hourly rate you need to match any W-2 salary goal.</span>
+      </a>
+      <a href="/ohio/paycheck-calculator" class="tpl-link-card">
+        <strong>Ohio Paycheck Calculator</strong>
+        <span>Compare 1099 income against W-2 take-home pay with Ohio &amp; local taxes.</span>
+      </a>
+      <a href="/texas/paycheck-calculator" class="tpl-link-card">
+        <strong>Texas Paycheck Calculator</strong>
+        <span>See net paycheck math in a 0% state income tax state.</span>
+      </a>
+      <a href="/california/paycheck-calculator" class="tpl-link-card">
+        <strong>California Paycheck Calculator</strong>
+        <span>Estimate W-2 federal, FICA, SDI, and state brackets in California.</span>
+      </a>
+    </div>
+  </article>
+
+  <section class="tpl-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+    <div class="tpl-faq-item open">
+      <button type="button" class="tpl-faq-btn" aria-expanded="true">
+        <span>Does this spreadsheet calculate self-employment tax automatically?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Yes. It applies the standard IRS 92.35% net-earnings factor and multiplies by 15.3% (12.4% Social Security + 2.9% Medicare), then automatically subtracts half of the SE tax above the line when calculating federal taxable income.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>How do I adjust it if I live in a state with no income tax?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Change the editable State Tax Rate input cell from 2.75% to 0.00% (for states such as Texas, Florida, Washington, Nevada, Wyoming, South Dakota, Alaska, or Tennessee). All quarterly totals and net hourly rate update immediately.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>When are the 2027 IRS quarterly estimated tax payments due?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">The Quarterly Taxes tab tracks all four IRS Form 1040-ES installments: Q1 on April 15, Q2 on June 15, Q3 on September 15, and Q4 on January 18, 2028 (adjusted when January 15 falls on a weekend/MLK Jr. Day holiday).</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Can I log expenses as I spend them throughout the year?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Yes. The third tab (Expense Log) lets you categorize software, hardware, mileage, insurance, marketing, and contractor costs so you stay organized for Schedule C at year end.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Why is my net hourly rate so much lower than my invoiced rate?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">In the sample $95/hr scenario, business expenses ($14,200) and total taxes ($28,876) bring net take-home to $98,724 across 1,440 billable hours—about $68.56/hr. Seeing that gap early helps you price retainers realistically instead of undercharging.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Does this template require Microsoft Excel or does Google Sheets work?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Both work seamlessly. It is a macro-free .xlsx file using universal formulas compatible with Microsoft Excel, Google Sheets, Apple Numbers, and LibreOffice Calc.</div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="tpl-section">
+    <h2>More Free 2027 Spreadsheet Templates</h2>
+    <div class="tpl-links-grid">
+      <a href="/downloads/free-rental-property-spreadsheet-2027" class="tpl-link-card">
+        <strong>Rental Property Analysis Spreadsheet</strong>
+        <span>Underwrite NOI, Cap Rate, Cash-on-Cash, DSCR, and 10-year projections.</span>
+      </a>
+      <a href="/downloads/diy-home-renovation-material-estimator-2027" class="tpl-link-card">
+        <strong>DIY Renovation &amp; Material Estimator</strong>
+        <span>Budget room remodels with live concrete, drywall, and lumber board-feet formulas.</span>
+      </a>
+      <a href="/downloads/debt-payoff-tracker-snowball-avalanche-2027" class="tpl-link-card">
+        <strong>Debt Payoff Tracker (Snowball vs Avalanche)</strong>
+        <span>Compare payoff months and total interest saved across every debt.</span>
+      </a>
+      <a href="/downloads/" class="tpl-link-card">
+        <strong>Browse All Free Downloads</strong>
+        <span>See all Excel financial models, amortization schedules, and PDF cheat sheets.</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var items = document.querySelectorAll('.tpl-faq-item');
+  items.forEach(function(item) {
+    var btn = item.querySelector('.tpl-faq-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      var isOpen = item.classList.contains('open');
+      items.forEach(function(other) {
+        other.classList.remove('open');
+        var ob = other.querySelector('.tpl-faq-btn');
+        if (ob) ob.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+});
+</script>
+<%- include('../../partials/footer') %>

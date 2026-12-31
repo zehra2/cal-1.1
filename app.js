@@ -38,9 +38,9 @@ function buildAdUnit(slotKey, format = "auto", sizeStyle = "banner") {
     return `<!-- AD SETUP NEEDED: ${slotKey} -->`;
   }
   const styles = {
-    banner: "display:block;max-width:1120px;margin:1.5rem auto;padding:0 12px;text-align:center;min-height:90px;overflow:hidden;box-sizing:border-box;",
-    rect: "display:block;max-width:1120px;margin:1.75rem auto;padding:0 12px;text-align:center;min-height:250px;overflow:hidden;box-sizing:border-box;",
-    square: "display:block;max-width:1120px;margin:1.5rem auto;padding:0 12px;text-align:center;min-height:280px;overflow:hidden;box-sizing:border-box;",
+    banner: "display:block;width:100%;max-width:1120px;margin:1.5rem auto;padding:0 12px;text-align:center;min-height:90px;overflow:hidden;box-sizing:border-box;",
+    rect: "display:block;width:100%;max-width:1120px;margin:1.75rem auto;padding:0 12px;text-align:center;min-height:250px;overflow:hidden;box-sizing:border-box;",
+    square: "display:block;width:100%;max-width:1120px;margin:1.5rem auto;padding:0 12px;text-align:center;min-height:280px;overflow:hidden;box-sizing:border-box;",
     mobile: "display:inline-block;width:320px;height:50px;"
   };
   const style = styles[sizeStyle] ?? styles.banner;
@@ -48,12 +48,12 @@ function buildAdUnit(slotKey, format = "auto", sizeStyle = "banner") {
     <div class="ad-container" aria-label="Advertisement" style="${style}">
         <div style="font-size:10px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin:0 0 6px;">Advertisement</div>
         <ins class="adsbygoogle"
-             style="display:block"
+             style="display:block;width:100%;"
              data-ad-client="${adsensePublisher}"
              data-ad-slot="${slotId}"
              data-ad-format="${format}"
              data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        <script>(function(){var s=document.currentScript,ins=s&&s.previousElementSibling;function tryPush(){if(!ins||ins.getAttribute('data-ac-pushed'))return;var w=ins.getBoundingClientRect().width||ins.offsetWidth||0;if(w>0){ins.setAttribute('data-ac-pushed','1');try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}}else if(!ins.getAttribute('data-ac-waited')){ins.setAttribute('data-ac-waited','1');window.addEventListener('load',tryPush,{once:true});window.addEventListener('resize',tryPush,{once:true});}}tryPush();})();</script>
     </div>`;
 }
 function adAboveHero() {
@@ -81,14 +81,23 @@ function adMobileAnchor() {
              style="display:inline-block;width:320px;height:50px"
              data-ad-client="${adsensePublisher}"
              data-ad-slot="${slotId}"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
     <script>
     (function() {
         if (window.innerWidth < 640) {
             var el = document.getElementById("mobile-anchor-ad");
-            if (el) el.style.display = "block";
-            document.body.style.paddingBottom = "60px";
+            if (el) {
+                el.style.display = "block";
+                document.body.style.paddingBottom = "60px";
+                var ins = el.querySelector('ins.adsbygoogle');
+                if (ins && !ins.getAttribute('data-ac-pushed')) {
+                    var w = ins.getBoundingClientRect().width || ins.offsetWidth || 0;
+                    if (w > 0) {
+                        ins.setAttribute('data-ac-pushed', '1');
+                        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                    }
+                }
+            }
         }
     })();
     </script>`;
@@ -443,10 +452,7 @@ function buildLocals(req, slugKey, extra = {}) {
 }
 var NOINDEX_SLUGS = /* @__PURE__ */ new Set([
   "math/index",
-  "technology/index",
-  "technology/bottleneck-calculator",
   "business/ltv-cac-calculator",
-  "business/automation-roi-calculator",
   "calculators/rref",
   "calculators/determinant",
   "calculators/inverse-matrix",

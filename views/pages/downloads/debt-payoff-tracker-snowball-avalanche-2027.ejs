@@ -1,0 +1,444 @@
+<%- include('../../partials/header') %>
+<style>
+.tpl-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 46px 20px 40px;
+  border-bottom: 1px solid #334155;
+}
+.tpl-hero-inner { max-width: 1080px; margin: 0 auto; }
+.tpl-breadcrumb {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: 0.84rem; color: #94a3b8; margin-bottom: 14px;
+}
+.tpl-breadcrumb a { color: #93c5fd; text-decoration: none; }
+.tpl-breadcrumb a:hover { text-decoration: underline; }
+.tpl-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #ddd6fe; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 6px; margin-bottom: 14px;
+}
+.tpl-hero h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.22; margin: 0 0 14px; color: #ffffff; }
+.tpl-hero-lead { font-size: 1.04rem; line-height: 1.65; color: #cbd5e1; max-width: 820px; margin: 0 0 22px; }
+.tpl-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tpl-btn-primary {
+  display: inline-flex; align-items: center; gap: 9px; background: #7c3aed;
+  color: #ffffff !important; font-weight: 700; font-size: 0.96rem; padding: 13px 24px;
+  border-radius: 8px; text-decoration: none; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.tpl-btn-primary:hover { background: #6d28d9; transform: translateY(-1px); }
+.tpl-btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc !important; font-weight: 600; font-size: 0.92rem; padding: 12px 20px;
+  border-radius: 8px; text-decoration: none;
+}
+.tpl-btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+.tpl-btn-icon { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+.tpl-meta-row {
+  display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 22px; padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.85rem; color: #cbd5e1;
+}
+.tpl-container { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+.tpl-preview-card {
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px;
+  padding: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); margin-bottom: 24px;
+}
+.tpl-preview-img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #e2e8f0; }
+.tpl-preview-caption { font-size: 0.84rem; color: #64748b; margin: 12px 4px 2px; text-align: center; }
+.tpl-kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+.tpl-kpi {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #7c3aed;
+  border-radius: 10px; padding: 16px;
+}
+.tpl-kpi-label { font-size: 0.78rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.tpl-kpi-val { font-size: 1.45rem; font-weight: 800; color: #0f172a; }
+.tpl-kpi-sub { font-size: 0.8rem; color: #475569; margin-top: 3px; }
+.tpl-section {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+  padding: 32px; margin-bottom: 28px;
+}
+.tpl-section h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 14px; line-height: 1.3; }
+.tpl-section h3 { font-size: 1.12rem; font-weight: 700; color: #1e293b; margin: 22px 0 8px; }
+.tpl-section p, .tpl-section li { font-size: 0.96rem; line-height: 1.72; color: #334155; }
+.tpl-section ul, .tpl-section ol { padding-left: 22px; margin: 10px 0 16px; }
+.tpl-table-wrap { overflow-x: auto; margin: 18px 0; }
+.tpl-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+.tpl-table th { background: #0f172a; color: #ffffff; text-align: left; padding: 11px 14px; font-weight: 700; }
+.tpl-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+.tpl-table tr:nth-child(even) td { background: #f8fafc; }
+.tpl-table code {
+  background: #f5f3ff; color: #6d28d9; padding: 2px 6px; border-radius: 4px;
+  font-size: 0.85em; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.tpl-callout {
+  background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid #7c3aed;
+  border-radius: 10px; padding: 20px 22px; margin: 20px 0;
+}
+.tpl-callout h3 { margin: 0 0 8px; color: #4c1d95; font-size: 1.05rem; }
+.tpl-callout p { margin: 0 0 10px; color: #1e293b; font-size: 0.94rem; }
+.tpl-callout p:last-child { margin-bottom: 0; }
+.tpl-dl-band {
+  background: linear-gradient(135deg, #f5f3ff 0%, #f8fafc 100%);
+  border: 1px solid #c4b5fd; border-radius: 12px; padding: 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 24px 0;
+}
+.tpl-dl-band h3 { margin: 0 0 4px; font-size: 1.15rem; color: #4c1d95; }
+.tpl-dl-band p { margin: 0; font-size: 0.92rem; color: #334155; }
+.tpl-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+.tpl-link-card {
+  display: block; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 16px; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tpl-link-card:hover { border-color: #7c3aed; transform: translateY(-2px); }
+.tpl-link-card strong { display: block; color: #0f172a; font-size: 0.96rem; margin-bottom: 5px; }
+.tpl-link-card span { display: block; color: #475569; font-size: 0.85rem; line-height: 1.45; }
+.tpl-faq-item { border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.tpl-faq-btn {
+  width: 100%; text-align: left; background: #ffffff; border: 0; padding: 16px 20px;
+  font-size: 0.98rem; font-weight: 700; color: #0f172a; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.tpl-faq-btn:hover { background: #f8fafc; }
+.tpl-faq-icon { width: 18px; height: 18px; fill: #64748b; flex-shrink: 0; transition: transform 0.2s ease; }
+.tpl-faq-item.open .tpl-faq-icon { transform: rotate(180deg); }
+.tpl-faq-ans { display: none; padding: 0 20px 18px; font-size: 0.93rem; line-height: 1.68; color: #334155; }
+.tpl-faq-item.open .tpl-faq-ans { display: block; }
+@media (max-width: 720px) {
+  .tpl-hero h1 { font-size: 1.7rem; }
+  .tpl-section { padding: 22px 18px; }
+  .tpl-dl-band { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+<section class="tpl-hero">
+  <div class="tpl-hero-inner">
+    <nav class="tpl-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/downloads/">Free Templates</a>
+      <span>/</span>
+      <span>Debt Payoff Tracker (2027)</span>
+    </nav>
+    <span class="tpl-badge">Free 2027 Excel &amp; Google Sheets Template &bull; No Sign-Up</span>
+    <h1>Free Debt Payoff Tracker: Snowball vs. Avalanche (2027 Excel)</h1>
+    <p class="tpl-hero-lead">List every credit card, auto loan, personal loan, or medical bill once and see both payoff timelines side by side. Watch your exact debt-free date move closer, compare rollover payments month by month, and see how much interest the Debt Avalanche saves over the Debt Snowball.</p>
+    <div class="tpl-hero-actions">
+      <a href="/downloads/files/debt-payoff-tracker-snowball-avalanche-2027.xlsx" class="tpl-btn-primary" download>
+        <svg class="tpl-btn-icon" viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+        Download Free .XLSX (13 KB)
+      </a>
+      <a href="/loan-calculators/debt-to-income-calculator" class="tpl-btn-secondary">Open Live DTI Calculator &rarr;</a>
+    </div>
+    <div class="tpl-meta-row">
+      <span><strong>Format:</strong> OpenXML (.xlsx), Macro-Free</span>
+      <span><strong>Tabs:</strong> Comparison + 2 Full Monthly Schedules</span>
+      <span><strong>Compatible With:</strong> Excel, Google Sheets, Apple Numbers, LibreOffice</span>
+      <span><strong>Edition:</strong> 2027 Household Payoff Release</span>
+    </div>
+  </div>
+</section>
+
+<main id="main-content" class="tpl-container">
+  <div class="tpl-preview-card">
+    <img src="/image/templates/debt-payoff-tracker-snowball-avalanche-2027.svg" width="1200" height="675" alt="Preview of the 2027 Debt Payoff Tracker comparing Debt Snowball (38 months, $6,593 interest) versus Debt Avalanche (34 months, $4,775 interest, saving $1,817)" class="tpl-preview-img" loading="eager">
+    <p class="tpl-preview-caption">Preview of the <strong>Strategy Comparison</strong> tab comparing Snowball vs. Avalanche across $34,000 in sample debt.</p>
+  </div>
+
+  <div class="tpl-kpi-strip" aria-label="Sample debt payoff comparison">
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Total Starting Debt</div>
+      <div class="tpl-kpi-val">$34,000</div>
+      <div class="tpl-kpi-sub">12.66% weighted avg APR</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Debt Snowball</div>
+      <div class="tpl-kpi-val">38 Months</div>
+      <div class="tpl-kpi-sub">$6,593 total interest</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Debt Avalanche</div>
+      <div class="tpl-kpi-val">34 Months</div>
+      <div class="tpl-kpi-sub">$4,775 total interest</div>
+    </div>
+    <div class="tpl-kpi">
+      <div class="tpl-kpi-label">Avalanche Savings</div>
+      <div class="tpl-kpi-val">$1,817</div>
+      <div class="tpl-kpi-sub">4 months debt-free sooner</div>
+    </div>
+  </div>
+
+  <%- adMidContent1() %>
+
+  <article class="tpl-section">
+    <h2>Snowball vs. Avalanche: Which Debt Payoff Strategy Actually Wins?</h2>
+    <p>When you are juggling multiple monthly bills, every extra dollar counts—but sending that extra payment to the wrong balance can quietly cost thousands in avoidable interest. With the <strong>Debt Snowball</strong>, you pay off your smallest balance first to score fast psychological wins and knock accounts out quickly. With the <strong>Debt Avalanche</strong>, you attack your highest APR first to cut total interest mathematically.</p>
+    <p>This free <strong>2027 Debt Payoff Tracker</strong> eliminates the guesswork. Enter your balances, interest rates, minimum payments, and extra monthly payoff amount once—then watch two full, automated rollover schedules show the exact dollar and month difference between both strategies.</p>
+
+    <h2>What Is Included Inside the 3-Tab Workbook</h2>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Worksheet Tab</th>
+            <th>What It Tracks &amp; Calculates</th>
+            <th>Best Used For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Strategy Comparison</strong></td>
+            <td>Debt entry table, weighted-average APR, total monthly attack budget (minimums + extra payment), and a side-by-side summary comparing Snowball vs. Avalanche payoff months, total interest, and exact dollars saved.</td>
+            <td>Deciding quickly whether psychological momentum or interest savings matters more for your mix of debts.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Snowball Schedule</strong></td>
+            <td>Month-by-month amortization and payment-rollover table attacking the <strong>lowest balance first</strong> while automatically rolling freed-up minimums into the next balance.</td>
+            <td>Visualizing early milestones and celebrating paid-off accounts month by month.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Avalanche Schedule</strong></td>
+            <td>Month-by-month amortization and rollover schedule attacking the <strong>highest APR first</strong> until every balance reaches $0.00.</td>
+            <td>Maximizing total interest savings and shortening your debt-free timeline.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked Example: $34,000 Sample Debt Portfolio ($450/mo Extra)</h2>
+    <p>The pre-loaded example models a typical US household carrying four distinct balances with minimums totaling <strong>$910/month</strong> plus an extra <strong>$450/month</strong> attack budget (<strong>$1,360/month total</strong>):</p>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Account Name</th>
+            <th>Balance</th>
+            <th>APR</th>
+            <th>Min. Payment</th>
+            <th>Snowball Order</th>
+            <th>Avalanche Order</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Medical Bill</td>
+            <td>$2,800</td>
+            <td>4.00%</td>
+            <td>$95</td>
+            <td><strong>#1</strong> (Smallest)</td>
+            <td>#4 (Lowest APR)</td>
+          </tr>
+          <tr>
+            <td>Personal Loan</td>
+            <td>$5,400</td>
+            <td>12.50%</td>
+            <td>$185</td>
+            <td>#2</td>
+            <td>#2</td>
+          </tr>
+          <tr>
+            <td>Credit Card</td>
+            <td>$9,600</td>
+            <td>24.99%</td>
+            <td>$265</td>
+            <td>#3</td>
+            <td><strong>#1</strong> (Highest APR)</td>
+          </tr>
+          <tr>
+            <td>Auto Loan</td>
+            <td>$16,200</td>
+            <td>6.90%</td>
+            <td>$365</td>
+            <td>#4 (Largest)</td>
+            <td>#3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In this exact scenario, the <strong>Debt Snowball</strong> clears all four accounts in <strong>38 months</strong> with <strong>$6,593</strong> in total interest. Switching to the <strong>Debt Avalanche</strong> wipes out the 24.99% credit card first, finishing in <strong>34 months</strong> with <strong>$4,775</strong> in interest—saving <strong>$1,817</strong> and shaving <strong>4 months</strong> off the journey without spending one extra dollar per month.</p>
+
+    <div class="tpl-dl-band">
+      <div>
+        <h3>See your own debt-free date in under 2 minutes</h3>
+        <p>Download the free 2027 Excel payoff tracker (.xlsx) and test how an extra $100–$500/month accelerates freedom.</p>
+      </div>
+      <a href="/downloads/files/debt-payoff-tracker-snowball-avalanche-2027.xlsx" class="tpl-btn-primary" download>
+        <svg class="tpl-btn-icon" viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+        Download Free .XLSX
+      </a>
+    </div>
+
+    <%- adMidContent2() %>
+
+    <h2>Live Formulas Powering the Rollover Schedules</h2>
+    <div class="tpl-table-wrap">
+      <table class="tpl-table">
+        <thead>
+          <tr>
+            <th>Calculation</th>
+            <th>Spreadsheet Formula Logic</th>
+            <th>What It Automates</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Weighted-Average APR</td>
+            <td><code>=SUMPRODUCT(Balances, APRs) / SUM(Balances)</code></td>
+            <td>Reveals your true blended borrowing cost across every account.</td>
+          </tr>
+          <tr>
+            <td>Monthly Interest Charge</td>
+            <td><code>=Opening_Balance * (APR / 12)</code></td>
+            <td>Accurately computes interest accruing each billing cycle before applying payments.</td>
+          </tr>
+          <tr>
+            <td>Rollover Payment Pool</td>
+            <td><code>=Total_Attack_Budget - Remaining_Minimums</code></td>
+            <td>Automatically redirects freed minimum payments onto your next target debt.</td>
+          </tr>
+          <tr>
+            <td>Ending Balance Floor</td>
+            <td><code>=MAX(0, Opening + Interest - Payment)</code></td>
+            <td>Prevents negative balances once an account hits $0 paid in full.</td>
+          </tr>
+          <tr>
+            <td>Interest Saved (Avalanche vs Snowball)</td>
+            <td><code>=Snowball_Interest - Avalanche_Interest</code></td>
+            <td>Shows the exact dollar reward for tackling your highest APR first.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tpl-callout">
+      <h3>How to Open This Template in Google Sheets</h3>
+      <ol>
+        <li>Click <strong>Download Free .XLSX</strong> above to save <code>debt-payoff-tracker-snowball-avalanche-2027.xlsx</code>.</li>
+        <li>Open <strong>Google Drive</strong>, choose <strong>+ New &rarr; File upload</strong>, and select the file.</li>
+        <li>Open it with <strong>Google Sheets</strong>. Every rollover formula and comparison chart updates live as you replace the sample debts with your own accounts.</li>
+      </ol>
+      <p><strong>Tip:</strong> Whenever you get a tax refund, bonus, or side-hustle windfall, test adding it to a single month on your target balance to see how many months vanish from your timeline.</p>
+    </div>
+
+    <h2>Pair With Our Live Debt &amp; Loan Calculators</h2>
+    <div class="tpl-links-grid">
+      <a href="/loan-calculators/debt-to-income-calculator" class="tpl-link-card">
+        <strong>Debt-to-Income (DTI) Calculator</strong>
+        <span>Measure how monthly debt payments impact mortgage and loan qualification.</span>
+      </a>
+      <a href="/loan-calculators/mortgage-payoff-calculator" class="tpl-link-card">
+        <strong>Mortgage Payoff Calculator</strong>
+        <span>Model extra principal payments on your home loan once high-APR debt is gone.</span>
+      </a>
+      <a href="/loan-calculators/personal-loan-calculator" class="tpl-link-card">
+        <strong>Personal Loan Calculator</strong>
+        <span>Check whether consolidating high-APR credit cards lowers total interest.</span>
+      </a>
+      <a href="/loan-calculators/auto-loan-calculator" class="tpl-link-card">
+        <strong>Auto Loan Calculator</strong>
+        <span>Compare refinancing or accelerated payoff math on your vehicle loan.</span>
+      </a>
+    </div>
+  </article>
+
+  <section class="tpl-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+    <div class="tpl-faq-item open">
+      <button type="button" class="tpl-faq-btn" aria-expanded="true">
+        <span>When is Debt Snowball better than Debt Avalanche?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Debt Avalanche always saves the most interest mathematically ($1,817 in the sample portfolio). However, if wiping out a small bill quickly keeps you motivated to stay consistent—or frees up monthly cash flow during a tight budget—the Debt Snowball can be the better real-world choice.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Can I see what happens when I add more extra money each month?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Yes. Change the Extra Monthly Payment input cell (default $450) to any amount—even $50 or $100—and both the Snowball Schedule and Avalanche Schedule automatically recalculate payoff months and interest saved.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Should I include my mortgage inside this debt payoff tracker?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Most borrowers tackle non-mortgage consumer debt (credit cards, personal loans, auto loans, medical bills, student loans) first, then redirect that entire attack budget into the mortgage using our <a href="/loan-calculators/mortgage-payoff-calculator">Mortgage Payoff Calculator</a>.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Is this tracker free to download without creating an account?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Yes. It is 100% free, macro-free (.xlsx), and requires zero signup or email capture. Your financial balances stay completely private on your own computer or Google Drive.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Does it work with 0% promotional balance transfer cards?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">Yes. Enter 0% as the APR to model the promotional period, or enter the post-promo APR if you want a conservative estimate in case the balance is not cleared before the intro window ends.</div>
+    </div>
+
+    <div class="tpl-faq-item">
+      <button type="button" class="tpl-faq-btn" aria-expanded="false">
+        <span>Why does my payment stay the same every month even as debts disappear?</span>
+        <svg class="tpl-faq-icon" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+      </button>
+      <div class="tpl-faq-ans">That payment rollover is what makes both Snowball and Avalanche so powerful. Once Debt #1 hits $0, its minimum payment automatically rolls into Debt #2 on top of your extra payment—compounding your payoff speed every single month.</div>
+    </div>
+  </section>
+
+  <%- adAfterFAQ() %>
+
+  <section class="tpl-section">
+    <h2>More Free 2027 Spreadsheet Templates</h2>
+    <div class="tpl-links-grid">
+      <a href="/downloads/free-rental-property-spreadsheet-2027" class="tpl-link-card">
+        <strong>Rental Property Analysis Spreadsheet</strong>
+        <span>Underwrite NOI, Cap Rate, Cash-on-Cash, DSCR, and 10-year projections.</span>
+      </a>
+      <a href="/downloads/diy-home-renovation-material-estimator-2027" class="tpl-link-card">
+        <strong>DIY Renovation &amp; Material Estimator</strong>
+        <span>Budget room remodels with live concrete, drywall, and lumber board-feet formulas.</span>
+      </a>
+      <a href="/downloads/freelancer-tax-take-home-estimator-2027" class="tpl-link-card">
+        <strong>Freelancer Tax &amp; Take-Home Estimator</strong>
+        <span>Estimate net profit, SE tax, federal/state tax, and quarterly 1040-ES payments.</span>
+      </a>
+      <a href="/downloads/" class="tpl-link-card">
+        <strong>Browse All Free Downloads</strong>
+        <span>See all Excel financial models, amortization schedules, and PDF cheat sheets.</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var items = document.querySelectorAll('.tpl-faq-item');
+  items.forEach(function(item) {
+    var btn = item.querySelector('.tpl-faq-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      var isOpen = item.classList.contains('open');
+      items.forEach(function(other) {
+        other.classList.remove('open');
+        var ob = other.querySelector('.tpl-faq-btn');
+        if (ob) ob.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+});
+</script>
+<%- include('../../partials/footer') %>

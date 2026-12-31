@@ -441,43 +441,69 @@ ${body}
 }
 
 function cleanLlmsTitle(raw: string): string {
-  const cleaned = raw
+  let cleaned = raw
     .replace(/\{(\d{4})\}/g, '$1')
     .replace(/&mdash;/gi, '—')
     .replace(/&ndash;/gi, '–')
     .replace(/&amp;/gi, '&')
+    .replace(/&quot;|&#34;/gi, '"')
+    .replace(/&#39;/gi, "'")
     .replace(/\s+[“"]\s+/g, ' — ')
     .split('|')[0]
     .split('—')[0]
     .split('–')[0]
     .trim();
-  if (cleaned.length <= 54) return cleaned;
-  return cleaned.slice(0, 54).replace(/\s+\S*$/, '').trim();
+  if (cleaned.length > 60 && cleaned.includes(':')) {
+    const beforeColon = cleaned.split(':')[0].trim();
+    if (beforeColon.length >= 18) cleaned = beforeColon;
+  }
+  if (cleaned.length > 65) {
+    cleaned = cleaned.slice(0, 65).replace(/\s+\S*$/, '').trim();
+  }
+  cleaned = cleaned.replace(/[,;:\-|–—&\s]+$/, '').trim();
+  const opens = (cleaned.match(/\(/g) || []).length;
+  const closes = (cleaned.match(/\)/g) || []).length;
+  if (opens > closes) {
+    cleaned = cleaned.replace(/\s*\([^)]*$/, '').replace(/[,;:\-|–—&\s]+$/, '').trim();
+  }
+  return cleaned;
 }
 
 function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: string }>): string {
   const liveSet = new Set(allSlugs.filter((s) => !NOINDEX_OR_EXCLUDED.has(s) && !s.startsWith('math/')));
 
   const sections: Array<{ heading: string; prefix: string; limit: number }> = [
-    { heading: 'Construction & Materials Calculators (US Imperial)', prefix: 'construction/', limit: 48 },
-    { heading: 'Loan & SBA Financing Calculators (USD)', prefix: 'loan-calculators/', limit: 25 },
-    { heading: 'Real Estate & Closing Cost Calculators (US States)', prefix: 'real-estate/', limit: 25 },
-    { heading: 'Business, Solar & Freight ROI Calculators', prefix: 'business/', limit: 18 },
-    { heading: 'Ohio & US State Paycheck Tax Calculators', prefix: 'ohio/', limit: 10 },
+    { heading: 'Free 2027 Excel & Google Sheets Templates', prefix: 'downloads/', limit: 20 },
+    { heading: 'Construction & Materials Calculators (US Imperial)', prefix: 'construction/', limit: 50 },
+    { heading: 'Loan & SBA Financing Calculators (USD)', prefix: 'loan-calculators/', limit: 35 },
+    { heading: 'Real Estate & Closing Cost Calculators (US States)', prefix: 'real-estate/', limit: 45 },
+    { heading: 'Business, Solar & Freight ROI Calculators', prefix: 'business/', limit: 25 },
+    { heading: 'Ohio & US State Paycheck Tax Calculators', prefix: 'ohio/', limit: 15 },
+    { heading: 'Retirement & Investment Calculators', prefix: 'calculators/', limit: 15 },
   ];
 
   const lines: string[] = [
     '# AmericaCalculator.com',
     '',
-    '> Free US-focused calculators for construction estimating (Imperial units), SBA & specialty loans, real estate investing, state closing costs, and state paycheck taxes (USD).',
+    '> Free US-focused calculators and downloadable 2027 Excel/Google Sheets templates for construction estimating (Imperial units), SBA & specialty loans, real estate investing, state closing costs, retirement planning, and state paycheck taxes (USD).',
     '',
     `- Website: https://americacalculator.com/`,
     `- Sitemap: https://americacalculator.com/sitemap.xml`,
+    `- Free Templates Hub: https://americacalculator.com/downloads/`,
     `- Last Updated: ${todayIso()}`,
+    '',
+    '## Core Category Hubs',
+    '- [Construction Calculators](https://americacalculator.com/construction/)',
+    '- [Loan Calculators](https://americacalculator.com/loan-calculators/)',
+    '- [Real Estate Calculators](https://americacalculator.com/real-estate/)',
+    '- [Business Calculators](https://americacalculator.com/business/)',
+    '- [Ohio Tax & Paycheck Calculators](https://americacalculator.com/ohio/)',
+    '- [Technology & Electrical Calculators](https://americacalculator.com/technology/)',
+    '- [Free Excel & PDF Templates](https://americacalculator.com/downloads/)',
     '',
   ];
 
-  const MAX_BYTES = 18000;
+  const MAX_BYTES = 28000;
 
   for (const sec of sections) {
     lines.push(`## ${sec.heading}`);
@@ -503,13 +529,14 @@ function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: 
     'new-york/paycheck-calculator',
     'pennsylvania/paycheck-calculator',
     'technology/voltage-drop-calculator',
+    'technology/bottleneck-calculator',
   ];
-  lines.push('## Additional State Payroll & Electrical Tools');
+  lines.push('## Additional State Payroll & Technology Tools');
   for (const slug of extraStates) {
     if (liveSet.has(slug)) {
       const title = cleanLlmsTitle(meta[slug]?.pageTitle || slug);
       const entry = `- [${title}](https://americacalculator.com/${slug})`;
-      if (Buffer.byteLength([...lines, entry].join('\n'), 'utf8') < 19500) {
+      if (Buffer.byteLength([...lines, entry].join('\n'), 'utf8') < MAX_BYTES + 2000) {
         lines.push(entry);
       }
     }
