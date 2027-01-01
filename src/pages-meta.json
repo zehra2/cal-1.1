@@ -18728,5 +18728,220 @@
         }
       ]
     }
+  },
+  "insurance/index": {
+    "pageTitle": "US Insurance Calculators & Cost Estimators (2027)",
+    "metaDescription": "Independent 2027 US insurance calculators with verified federal limits. Start with our Health Deductible & Out-of-Pocket Max Calculator — no lead forms.",
+    "metaKeywords": "insurance calculator 2027, us insurance cost estimators, health insurance deductible calculator, aca out of pocket maximum 2027, independent insurance tools",
+    "pageUpdated": "2027-01-01",
+    "schemaData": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://americacalculator.com/insurance/#webpage",
+          "name": "US Insurance Calculators & Cost Estimators (2027)",
+          "description": "Independent 2027 US insurance calculators with verified federal limits. Start with our Health Deductible & Out-of-Pocket Max Calculator — no lead forms.",
+          "url": "https://americacalculator.com/insurance/",
+          "inLanguage": "en-US",
+          "isPartOf": {
+            "@id": "https://americacalculator.com/#website"
+          },
+          "publisher": {
+            "@id": "https://americacalculator.com/#organization"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://americacalculator.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "US Insurance Calculators & Cost Estimators (2027)",
+              "item": "https://americacalculator.com/insurance/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://americacalculator.com/insurance/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are these insurance calculators independent or sponsored by carriers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every calculator in the AmericaCalculator Insurance Suite is 100% independent. We do not sell insurance leads, collect phone numbers, or steer users toward specific insurance carriers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where do your 2027 federal health insurance limits come from?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "All statutory figures come directly from official federal publications, including the Centers for Medicare & Medicaid Services (CMS) 2027 ACA out-of-pocket maximum rules ($12,000 individual / $24,000 family) and IRS Revenue Procedure 2026-24 for 2027 HSA and HDHP thresholds."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Should I compare plans by monthly premium alone?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. A low monthly premium with a high deductible and coinsurance can cost thousands more during a heavy medical year, while a Gold plan can over-insure healthy households. Always compare total annual cost (annual premiums plus expected out-of-pocket minus employer HSA contributions and tax savings)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do these calculators replace a licensed insurance agent or CPA?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Our tools are built for educational budgeting and scenario modeling. Always verify policy exclusions, provider networks, underwriting terms, and tax deductibility with your plan Summary of Benefits and Coverage (SBC), a licensed broker, or a CPA."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "insurance/health-insurance-deductible-calculator": {
+    "pageTitle": "Health Insurance Deductible & OOP Max Calculator (2027)",
+    "metaDescription": "Calculate real 2027 health insurance costs: premiums, deductible, coinsurance, $12k/$24k ACA OOP caps, $4.5k/$9k HSA tax savings & Plan B comparison.",
+    "metaKeywords": "health insurance deductible calculator 2027, out of pocket maximum calculator, 2027 aca out of pocket limit, hdhp vs ppo calculator 2027, hsa contribution limit 2027",
+    "pageUpdated": "2027-01-01",
+    "schemaData": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://americacalculator.com/insurance/health-insurance-deductible-calculator#app",
+          "name": "Health Insurance Deductible & OOP Max Calculator (2027)",
+          "url": "https://americacalculator.com/insurance/health-insurance-deductible-calculator",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "inLanguage": "en-US",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Calculate real 2027 health insurance costs: premiums, deductible, coinsurance, $12k/$24k ACA OOP caps, $4.5k/$9k HSA tax savings & Plan B comparison.",
+          "author": {
+            "@type": "Person",
+            "name": "Sarah Mitchell, CPP",
+            "jobTitle": "Certified Payroll Professional — Ohio & US Tax Compliance",
+            "url": "https://americacalculator.com/about#team"
+          },
+          "reviewedBy": {
+            "@type": "Person",
+            "name": "James Carter",
+            "jobTitle": "Senior Financial Analyst — Loans & SBA Finance",
+            "url": "https://americacalculator.com/about#team"
+          },
+          "publisher": {
+            "@id": "https://americacalculator.com/#organization"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://americacalculator.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Insurance Calculators",
+              "item": "https://americacalculator.com/insurance/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Health Insurance Deductible & OOP Max Calculator (2027)",
+              "item": "https://americacalculator.com/insurance/health-insurance-deductible-calculator"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://americacalculator.com/insurance/health-insurance-deductible-calculator#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the 2027 ACA out-of-pocket maximum limit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For plan year 2027, CMS sets the maximum allowed in-network out-of-pocket limit at $12,000 for self-only coverage and $24,000 for family coverage (up from $10,600 / $21,200 in 2026). Individual plans can set lower caps, but non-grandfathered Marketplace plans cannot exceed these limits."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the 2027 IRS HSA contribution and HDHP limits?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Per IRS Revenue Procedure 2026-24, 2027 HSA contribution limits are $4,500 (self-only) and $9,000 (family), plus $1,000 catch-up if age 55+. Minimum HDHP deductibles are $1,750 / $3,500 , and maximum HDHP out-of-pocket caps are $8,700 / $17,400 ."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do monthly health insurance premiums count toward my deductible or OOP max?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Monthly premiums are your fixed membership cost and never count toward your deductible or out-of-pocket maximum. Only in-network deductibles, copays, and coinsurance for covered essential health benefits count toward the OOP cap."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between deductible, copay, and coinsurance?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your deductible is the flat amount you pay first before cost-sharing begins. A copay is a fixed fee (such as $35 per doctor visit). Coinsurance is your percentage share (e.g., 20%) of bills after meeting your deductible until you reach your annual out-of-pocket maximum."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does employer HSA money count toward the $4,500 / $9,000 IRS cap?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The IRS limit combines both your employer's contribution and your own payroll or personal contributions. If your employer contributes $500 to a self-only HSA in 2027, your remaining personal contribution room is $4,000 ($4,500 - $500)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When is a high-deductible HSA plan better than a low-deductible Gold plan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "HDHPs often win at both ends of the curve — during very low-spend years (because premiums are far lower) and catastrophic years (when premium savings plus employer HSA seed exceed the higher deductible gap). Use the Compare against Plan B toggle above to test your exact numbers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do preventive care visits count toward my deductible?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Under the ACA, standard in-network preventive services (annual wellness exams, routine vaccines, and qualifying screenings) are covered at 100% before you meet your deductible. Enter only non-preventive expected medical spend into this calculator."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are out-of-network medical bills capped by the out-of-pocket maximum?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Generally no. Most ACA Marketplace, HMO, and EPO plans do not cap out-of-network care except for emergencies protected by the federal No Surprises Act. Confirm every hospital and specialist is in-network before scheduled procedures."
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }

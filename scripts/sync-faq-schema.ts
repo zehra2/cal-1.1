@@ -329,6 +329,11 @@ const CATEGORY_MAP: Record<string, { label: string; url: string; appCategory: st
     url: 'https://americacalculator.com/downloads/',
     appCategory: 'UtilitiesApplication',
   },
+  insurance: {
+    label: 'Insurance Calculators',
+    url: 'https://americacalculator.com/insurance/',
+    appCategory: 'FinanceApplication',
+  },
 };
 
 const STATIC_NON_CALC_SLUGS = new Set([
@@ -393,7 +398,7 @@ export function getAuthorReviewerForSlug(slug: string): { author: EditorialPerso
     s.startsWith('florida/') ||
     s.startsWith('new-york/') ||
     s.startsWith('pennsylvania/') ||
-    /paycheck|income-tax|overtime|withholding|salary|payroll|freelancer-tax/.test(s)
+    /paycheck|income-tax|overtime|withholding|salary|payroll|freelancer-tax|health-insurance/.test(s)
   ) {
     return { author: EDITORIAL_TEAM.sarah, reviewer: EDITORIAL_TEAM.james };
   }

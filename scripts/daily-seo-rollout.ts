@@ -474,6 +474,7 @@ function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: 
 
   const sections: Array<{ heading: string; prefix: string; limit: number }> = [
     { heading: 'Free 2027 Excel & Google Sheets Templates', prefix: 'downloads/', limit: 20 },
+    { heading: 'US Insurance Calculators (2027 Limits)', prefix: 'insurance/', limit: 20 },
     { heading: 'Construction & Materials Calculators (US Imperial)', prefix: 'construction/', limit: 50 },
     { heading: 'Loan & SBA Financing Calculators (USD)', prefix: 'loan-calculators/', limit: 35 },
     { heading: 'Real Estate & Closing Cost Calculators (US States)', prefix: 'real-estate/', limit: 45 },
@@ -485,7 +486,7 @@ function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: 
   const lines: string[] = [
     '# AmericaCalculator.com',
     '',
-    '> Free US-focused calculators and downloadable 2027 Excel/Google Sheets templates for construction estimating (Imperial units), SBA & specialty loans, real estate investing, state closing costs, retirement planning, and state paycheck taxes (USD).',
+    '> Free US-focused calculators and downloadable 2027 Excel/Google Sheets templates for construction estimating (Imperial units), SBA & specialty loans, real estate investing, state closing costs, insurance planning, retirement planning, and state paycheck taxes (USD).',
     '',
     `- Website: https://americacalculator.com/`,
     `- Sitemap: https://americacalculator.com/sitemap.xml`,
@@ -496,6 +497,7 @@ function generateLlmsTxt(allSlugs: string[], meta: Record<string, { pageTitle?: 
     '- [Construction Calculators](https://americacalculator.com/construction/)',
     '- [Loan Calculators](https://americacalculator.com/loan-calculators/)',
     '- [Real Estate Calculators](https://americacalculator.com/real-estate/)',
+    '- [Insurance Calculators](https://americacalculator.com/insurance/)',
     '- [Business Calculators](https://americacalculator.com/business/)',
     '- [Ohio Tax & Paycheck Calculators](https://americacalculator.com/ohio/)',
     '- [Technology & Electrical Calculators](https://americacalculator.com/technology/)',
